@@ -105,6 +105,8 @@ body[data-screen=map] #panel{margin-bottom:var(--s6)}
 .lesson .primary{margin-top:var(--s2)}
 .meta{display:flex;gap:var(--s3);flex-wrap:wrap;margin:0 0 var(--s2);font-size:var(--fs-s);color:var(--muted)}
 .meta .review{color:var(--text);background:var(--raised);border-radius:var(--r);padding:0 var(--s2)}
+.meta .poem-source{color:var(--text);font-weight:600;background:var(--raised);border-radius:var(--r);padding:0 var(--s2)}
+.extract-label{margin:var(--s2) 0 0}
 fieldset{border:0;margin:0;padding:0;min-width:0}
 .prompt{display:block;float:left;width:100%;padding:0;margin:0 0 var(--s4);font-size:var(--fs-l);line-height:1.45;text-wrap:pretty}
 .prompt+*{clear:both}
@@ -341,7 +343,7 @@ const LEVELS = [
   M(CONTEXT,"The poem retells...","An Irish folk legend",["A Greek myth","A news report","A Bible parable word for word"],"Yeats drew on Irish folk tales.","",{t:0}),
   M(SPOT,"\"Mavrone\" is an example of...","An Irish dialect word (interjection)",["A simile","A rhyme scheme","An oxymoron"],"An Irish cry of grief.","",{t:2}),
   M(TONE,"The poet's attitude to Father Gilligan is...","Sympathetic",["Mocking","Hostile","Indifferent"],"Yeats presents him kindly.","",{t:3}),
-  S(ESSAY,"How is contrast used in the last stanza?",[["god","he who","purple","planet","mighty","king"],["priest","least","chair","humble","asleep","small"]],"Yeats contrasts the mighty God, wrapped in royal purple with the planets in His care, with the humble priest asleep on a chair, showing that God cares for even the least of His servants.","Mighty God vs humble priest.","",{t:2})
+  S(ESSAY,"How is contrast used in the last stanza?",[["god","he who","purple","planet","mighty","king"],["priest","least","chair","humble","asleep","small"]],"Yeats contrasts the mighty God, wrapped in royal purple with the planets in His care, with the humble priest asleep on a chair, showing that God cares for even the least of His servants.","Mighty God vs humble priest.","",{t:2,ex:["'He Who is wrapped in purple robes,","With planets in His care,","Had pity on the least of things","Asleep upon a chair.'"]})
 ]},
 
 /* ---------- LEVEL 2: REQUIESCAT ---------- */
@@ -406,7 +408,7 @@ const LEVELS = [
   M(INTERP,"What does \"Ah! would that I did too\" reveal about the speaker?","He longs for the same peace she has found",["He is pleased she has died","He wants to forget her","He expects her to return"],"The speaker wishes he could rest too.","The word \"too\" links his wish to hers."),
   M(TONE,"Which words best describe the poem's tone?","Meditative and mournful",["Comic and playful","Angry and triumphant","Carefree and excited"],"The speaker reflects quietly on weariness, death and peace.","It is not a lively or comic poem."),
   T(TONE,"The mood is quiet and ____.",["solemn","sad","sorrowful","mournful","reflective"],"The poem is quiet and solemn.","Think of its subject and measured rhythm."),
-  S(ESSAY,"How does Arnold contrast the woman's life with her death?",[["world","required","mirth","heat","sound","tired"],["peace","rest","death","quiet","vasty"]],"Arnold contrasts a life of expected cheerfulness, noise and weariness with the quiet and peace that surround her in death. The speaker's wish to share that rest makes the ending personal and mournful.","Her demanding life, her rest, and the speaker's wish.","Compare \"the world required\" with \"now peace laps her round\".")
+  S(ESSAY,"How does Arnold contrast the woman's life with her death?",[["world","required","mirth","heat","sound","tired"],["peace","rest","death","quiet","vasty"]],"Arnold contrasts a life of expected cheerfulness, noise and weariness with the quiet and peace that surround her in death. The speaker's wish to share that rest makes the ending personal and mournful.","Her demanding life, her rest, and the speaker's wish.","Compare \"the world required\" with \"now peace laps her round\".",{ex:["Her mirth the world required:","But her heart was tired, tired,","In mazes of heat and sound.","And now peace laps her round."]})
  ]}
 ], boss:[
   M(CONTEXT,"\"Requiescat\" means...","May she rest",["May she return","May she sing","May she be remembered"],"The title is a Latin wish for rest.","It means \"may she ...\"."),
@@ -420,7 +422,7 @@ const LEVELS = [
   M(THEME,"Which contrast is central to the poem?","A tiring, noisy life and the peace of death",["Country and city life","Youth and old age","Wealth and poverty"],"The poem moves from heat and sound to peace.","Compare stanzas 3 and 4."),
   M(CONTEXT,"When was \"Requiescat\" first published?","1853",["1881","1915","1931"],"It first appeared in Arnold's *Poems* in 1853.","The answer is in the poet and title lesson."),
   M(TONE,"The speaker's final wish makes the ending feel...","Mournful and personally longing",["Triumphant","Comic","Indifferent"],"He wants the peace she has found.","Look at \"Ah! would that I did too\"."),
-  S(ESSAY,"Explain how the poem presents the woman's weariness and rest.",[["tired","mirth","required","heat","sound","turning"],["peace","rest","death","quiet","breath"]],"The poem shows that the world expected her cheerful mirth even as her heart grew tired and her life felt full of heat and sound. Death is imagined as a vast, quiet place where her spirit can rest.","Expected cheerfulness, weariness, then peace.","Use the repeated words and the contrast between heat/sound and peace.")
+  S(ESSAY,"Explain how the poem presents the woman's weariness and rest.",[["tired","mirth","required","heat","sound","turning"],["peace","rest","death","quiet","breath"]],"The poem shows that the world expected her cheerful mirth even as her heart grew tired and her life felt full of heat and sound. Death is imagined as a vast, quiet place where her spirit can rest.","Expected cheerfulness, weariness, then peace.","Use the repeated words and the contrast between heat/sound and peace.",{ex:["Her life was turning, turning,","In mazes of heat and sound.","But for peace her soul was yearning,","And now peace laps her round."]})
 ]},
 
 /* ---------- LEVEL 3: THE ROAD NOT TAKEN ---------- */
@@ -509,7 +511,7 @@ const LEVELS = [
   M(THEME,"The title refers to...","The road he did not choose",["The road he took","A road he built","A road he has never seen"],"It focuses on what might have been.","Not taken."),
   M(TONE,"Which word best describes the tone?","Reflective",["Furious","Comic","Hysterical"],"He thinks back on a choice.","He looks back calmly."),
   M(THEME,"Why is the poem often misread?","People take it as simple praise for nonconformity, missing its irony",["People think it is about cars","People think it is an elegy","People think Frost was Irish"],"The roads were really about the same.","Remember the irony."),
-  S(ESSAY,"What does the poem suggest about making choices?",[["choice","choose","decision","decide"],["consequence","difference","cannot","can't","back","regret","wonder","never"]],"Every choice shuts out other paths; we can rarely go back, and we may later wonder about, or tell a neater story about, the road we did not take.","Choices, and that you can't go back.","Think of 'way leads on to way'.")
+  S(ESSAY,"What does the poem suggest about making choices?",[["choice","choose","decision","decide"],["consequence","difference","cannot","can't","back","regret","wonder","never"]],"Every choice shuts out other paths; we can rarely go back, and we may later wonder about, or tell a neater story about, the road we did not take.","Choices, and that you can't go back.","Think of 'way leads on to way'.",{ex:["Though as for that the passing there","Had worn them really about the same,","Yet knowing how way leads on to way,","I doubted if I should ever come back."]})
  ]}
 ], boss:[
   M(STRUCT,"Which describes the form?","Four five-line stanzas rhyming ABAAB",["A sonnet","Five quatrains rhyming ABAB","Twelve quatrains rhyming ABCB"],"Four quintains, ABAAB.","",{t:2}),
@@ -523,7 +525,7 @@ const LEVELS = [
   T(STRUCT,"The poem is mostly in iambic ____ (four beats a line).",["tetrameter"],"Tetra = four.","",{t:2}),
   M(INTERP,"\"Sorry I could not travel both / And be one traveler\" means...","He wishes he could take both, but one person can only take one",["He is sorry he got lost","He is travelling with a friend","He dislikes travelling"],"You can live only one life.","",{t:1}),
   M(TONE,"The tone of the poem is best described as...","Reflective and quietly ironic",["Angry and bitter","Mournful and despairing","Silly"],"He looks back thoughtfully.","",{t:4}),
-  S(ESSAY,"Explain the irony in the poem.",[["same","equal","equally","fair"],["less","claim","later","story","difference","telling"]],"The speaker admits the two roads were worn really about the same, yet he says he will later claim he took the one less traveled by and that it made all the difference.","Same roads vs the story he will tell.","",{t:3})
+  S(ESSAY,"Explain the irony in the poem.",[["same","equal","equally","fair"],["less","claim","later","story","difference","telling"]],"The speaker admits the two roads were worn really about the same, yet he says he will later claim he took the one less traveled by and that it made all the difference.","Same roads vs the story he will tell.","",{t:3,ex:["Had worn them really about the same,","I shall be telling this with a sigh","I took the one less traveled by,","And that has made all the difference."]})
 ]},
 
 /* ---------- LEVEL 4: NOT IN A SILVER CASKET COOL WITH PEARLS ---------- */
@@ -589,7 +591,7 @@ const LEVELS = [
   M(INTERP,"How is the speaker different from \"other girls\"?","She gives her love openly instead of locking it away",["She is richer","She refuses to love","She sends a ring"],"Other girls gave love locked with the key withheld.","Open vs locked."),
   M(TONE,"Which words best describe the tone?","Sincere and tender",["Bitter and cruel","Sad and mournful","Angry"],"A warm, honest declaration.","It is a love poem."),
   M(THEME,"Why does she compare herself to a child at the end?","To show her love is innocent, eager and holds nothing back",["Because she is very young","To mock her lover","Because she is lost"],"Children offer gifts openly and joyfully.","How do children share?"),
-  S(ESSAY,"What kind of love does the speaker offer?",[["open","free","honest","sincere","unconditional","simple"],["not","without","instead","jewel","casket","hidden","lock","gift"]],"She offers open, honest, unconditional love given freely in the open hand, not locked away like jewels or bound by empty vows.","Open and honest, not hidden like treasure.","Compare the casket and the open hand.")
+  S(ESSAY,"What kind of love does the speaker offer?",[["open","free","honest","sincere","unconditional","simple"],["not","without","instead","jewel","casket","hidden","lock","gift"]],"She offers open, honest, unconditional love given freely in the open hand, not locked away like jewels or bound by empty vows.","Open and honest, not hidden like treasure.","Compare the casket and the open hand.",{ex:["Love in the open hand"]})
  ]}
 ], boss:[
   M(STRUCT,"Which describes the form?","A Shakespearean sonnet rhyming ABAB CDCD EFEF GG",["A ballad rhyming ABCB","An elegy in quatrains rhyming ABAB","Four quintains rhyming ABAAB"],"14 lines, three quatrains and a couplet.","",{t:1}),
@@ -603,7 +605,7 @@ const LEVELS = [
   T(FILL,"*Semper fidelis* means \"always ____\".",["faithful","loyal"],"Always faithful.","",{t:2}),
   M(INTERP,"The ring's \"drop of mischief\" suggests that conventional love can...","Hide harm or deceit",["Cure illness","Make you rich","Last for ever"],"A poison ring.","",{t:2}),
   M(TONE,"The ending is...","Joyful and playful",["Bitter","Tragic","Frightened"],"She calls out like a happy child.","",{t:3}),
-  S(ESSAY,"How does Millay use contrast in the poem?",[["casket","jewel","pearl","ring","rich","costly","lock","silver"],["open","cowslip","apple","simple","child","natural","free"]],"She contrasts costly, locked-away gifts (a silver casket of pearls, a ring hiding poison) with simple, open ones (cowslips in a hat, apples in a skirt) to show that her love is honest and freely given.","Costly and hidden vs simple and open.","",{t:2})
+  S(ESSAY,"How does Millay use contrast in the poem?",[["casket","jewel","pearl","ring","rich","costly","lock","silver"],["open","cowslip","apple","simple","child","natural","free"]],"She contrasts costly, locked-away gifts (a silver casket of pearls, a ring hiding poison) with simple, open ones (cowslips in a hat, apples in a skirt) to show that her love is honest and freely given.","Costly and hidden vs simple and open.","",{t:2,ex:["Love in the open hand","cowslips in a hat","apples in her skirt"]})
 ]}
 ];
 
@@ -826,9 +828,7 @@ let paused = false;       // map shown while a round is kept
 let resetArmed = false;
 let reading = null;       // level whose poem is open for reading
 
-const unlocked = li => li === 0 || (S_.boss[li - 1] || 0) >= PASS;
 const missionDone = (li, mi) => !!S_.done[`${li}-${mi}`];
-const bossReady = li => LEVELS[li].missions.every((_, mi) => missionDone(li, mi));
 const allCleared = () => LEVELS.every((_, li) => (S_.boss[li] || 0) >= PASS);
 const currentLevel = () => { const i = LEVELS.findIndex((_, li) => (S_.boss[li] || 0) < PASS); return i < 0 ? LEVELS.length - 1 : i; };
 const accuracy = () => { const n = S_.correct + S_.incorrect; return n ? Math.round(100 * S_.correct / n) : 0; };
@@ -911,7 +911,6 @@ function startSession(mode, extra) {
   viewLevel = null; paused = false; save(); render(); goToPanel();
 }
 function startMission(li, mi) {
-  if (!unlocked(li)) return;
   const m = LEVELS[li].missions[mi];
   // spaced repetition: bring back up to 2 questions on earlier weak topics
   const weak = weakTopics().filter(t => t !== `${li}-${mi}` && Number(t.split("-")[0]) <= li);
@@ -919,11 +918,9 @@ function startMission(li, mi) {
   startSession("mission", {level:li, mission:mi, ids:m.ids.concat(review), review, phase:"lesson"});
 }
 function startBoss(li) {
-  if (!unlocked(li) || !bossReady(li)) return;
   startSession("boss", {level:li, ids:shuffle(LEVELS[li].bossIds).slice(0, BOSS_SIZE)});
 }
 function startFinal() {
-  if (!allCleared()) return;
   let ids = [];
   LEVELS.forEach(L => ids.push(...shuffle(L.bossIds).slice(0, 4)));
   const weakIds = questionsForTopics(weakTopics(), ids, 2);
@@ -933,7 +930,6 @@ function startFinal() {
   startSession("final", {ids:shuffle(ids)});
 }
 function startExam() {
-  if (!allCleared()) return;
   const ids = [];
   LEVELS.forEach((L, li) => {
     const all = Object.values(Q).filter(q => q.level === li);
@@ -1046,6 +1042,13 @@ const onMap = () => !S_.session || paused;
 const meter = (pct, label) => `<div class="bar" role="progressbar" aria-label="${label}" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>`;
 
 const verseHTML = ls => `<blockquote class="verse">${ls.map(esc).join("<br>")}</blockquote>`;
+const poemSourceHTML = q => {
+  const poem = LEVELS[q.level];
+  return `<span class="poem-source">Poem: ${esc(poem.name)} (${esc(poem.poet)})</span>`;
+};
+const questionExtractHTML = q => q.ex
+  ? `<p class="extract-label small muted">Relevant extract</p>${verseHTML(q.ex)}`
+  : "";
 function lessonHTML(lines) {
   let out = "", code = [], list = [], verse = [];
   const codeLine = l => {
@@ -1105,30 +1108,26 @@ function levelRow({attrs, num, name, status, pct, locked}) {
 function renderLevels() {
   if (!onMap()) { $("levels").innerHTML = ""; return; }
   const rows = LEVELS.map((L, li) => {
-    const open = unlocked(li), p = levelProgress(li), passed = (S_.boss[li] || 0) >= PASS, shown = open && viewLevel === li;
+    const p = levelProgress(li), passed = (S_.boss[li] || 0) >= PASS, shown = viewLevel === li;
     return `<li>${levelRow({
-      attrs: `id="level${li}" data-act="level" data-li="${li}"${open ? ` aria-expanded="${shown}"` : ""}`,
-      num: !open ? ICON.lock : li + 1, name: `${L.name} (${L.poet})`, locked: !open,
-      status: !open ? `Locked: beat Level ${li} boss` : passed ? `Mastered ${S_.boss[li]}%` : `${p.done} of ${p.total} done`,
+      attrs: `id="level${li}" data-act="level" data-li="${li}" aria-expanded="${shown}"`,
+      num: li + 1, name: `${L.name} (${L.poet})`, locked: false,
+      status: passed ? `Mastered ${S_.boss[li]}%` : p.done ? `${p.done} of ${p.total} done` : "Available",
       pct: Math.round(100 * p.done / p.total)
     })}${shown ? levelHTML(li) : ""}</li>`;
   });
-  const open = allCleared(), need = `Locked: beat all ${LEVELS.length} level bosses`;
   const finalRow = (act, name, best, bestText, intro) => `<li>${levelRow({
-    attrs: `data-act="${act}"`, num: open ? ICON.star : ICON.lock, name, locked: !open,
-    status: best !== null ? bestText : open ? intro : need, pct: best || 0
+    attrs: `data-act="${act}"`, num: ICON.star, name, locked: false,
+    status: best !== null ? bestText : intro, pct: best || 0
   })}</li>`;
   rows.push(finalRow("final", "Final Boss: The Chief Examiner", S_.finalBest, `Best ${S_.finalBest}%`, `${FINAL_SIZE} mixed questions, no hints`));
   rows.push(finalRow("exam", "Final Mock Examination", S_.examBest, `Best ${S_.examBest}/100`, `${EXAM_SIZE} questions, marked out of 100`));
   $("levels").innerHTML = `<ol class="levels">${rows.join("")}</ol>`;
 }
 function progressRows() {
-  const nextLocked = LEVELS.findIndex((_, i) => !unlocked(i));
-  const nextUnlock = nextLocked >= 0 ? `Level ${nextLocked + 1}: ${LEVELS[nextLocked].name}`
-    : !allCleared() ? "Final Boss and Mock Exam" : "Everything unlocked";
   return [
     ["Accuracy", accuracy() + "%"], ["Correct", S_.correct], ["Incorrect", S_.incorrect], ["Best streak", S_.best],
-    ["Mastered topics", masteredTopics().length], ["Needing revision", weakTopics().length], ["Next unlock", nextUnlock]
+    ["Mastered topics", masteredTopics().length], ["Needing revision", weakTopics().length], ["Availability", "All poems and exams are open"]
   ];
 }
 function renderStats() {
@@ -1146,7 +1145,7 @@ function renderStats() {
                  : `<p class="muted">Nothing to revise. Topics you miss will show up here.</p>`) +
     `<h3>Mastered topics</h3>` +
     (mastered.length ? list(mastered) : `<p class="muted">None yet. Answer a topic well at least 3 times to master it.</p>`) +
-    `<details ${badgesOpen ? "open" : ""}><summary data-focus="badges">Badges: ${earned} of ${BADGES.length} earned</summary><ul class="badges">${BADGES.map(([id, n]) => `<li class="${S_.badges[id] ? "on" : ""}"><span>${n}</span><span>${S_.badges[id] ? "Earned" : "Locked"}</span></li>`).join("")}</ul></details>` +
+    `<details ${badgesOpen ? "open" : ""}><summary data-focus="badges">Badges: ${earned} of ${BADGES.length} earned</summary><ul class="badges">${BADGES.map(([id, n]) => `<li class="${S_.badges[id] ? "on" : ""}"><span>${n}</span><span>${S_.badges[id] ? "Earned" : "Not earned"}</span></li>`).join("")}</ul></details>` +
     `<p class="reset"><button type="button" class="link ${resetArmed ? "warn-text" : ""}" data-act="reset" data-focus="reset">${resetArmed ? "Click again to erase ALL progress" : "Restart / reset game"}</button></p>`;
   if (focused) { const f = el.querySelector(`[data-focus="${focused}"]`); if (f) f.focus({preventScroll:true}); }
 }
@@ -1183,7 +1182,7 @@ function homeHTML() {
     ? `<p>Round paused: <b>${esc(title(S_.session))}</b></p><button type="button" class="primary cta" id="primary" data-act="resume">Resume round</button>`
     : recButton(recommended(), started ? "Continue:" : "Start:");
   return `<h2>${started ? "Welcome back" : "Your quest begins"}</h2>
-    <p>Each level is one poem. <b>Read the poem first</b>, clear its missions, then beat its boss with <b>${PASS}% or more</b> to unlock the next poem.</p>
+    <p>Every poem, mission, boss, the Final Boss, and the Mock Exam is available from the map. Choose what you want to practise in any order.</p>
     <p class="small muted">XP: +10 first try, +5 after a hint or retry, +20 for a perfect mission. Boss battles and exams have no hints and show marks only at the end.</p>
     ${main}`;
 }
@@ -1194,17 +1193,17 @@ function levelHTML(li) {
     S_.perfect[`${li}-${mi}`] ? ICON.star + "Perfect" : missionDone(li, mi) ? ICON.check + "Done" : "Start",
     missionDone(li, mi) ? "ok" : "", false)).join("");
   const poem = `<li><button type="button" class="mission read" data-act="poem" data-li="${li}"><span>Read the poem</span><span class="st ${S_.read[li] ? "ok" : ""}">${S_.read[li] ? ICON.check + "Read" : "Start here"}</span></button></li>`;
-  const ready = bossReady(li), best = S_.boss[li];
+  const best = S_.boss[li];
   const boss = item(`data-act="boss" data-li="${li}"`, `Boss Battle (${BOSS_SIZE} questions, no hints)`,
-    best !== undefined ? `Best ${best}%` : ready ? "Ready" : ICON.lock + "Locked: finish all missions first",
-    best >= PASS ? "ok" : "", !ready);
+    best !== undefined ? `Best ${best}%` : "Available",
+    best >= PASS ? "ok" : "", false);
   return `<div class="missions">
     ${busy() ? `<p class="small warn-text">Starting something here replaces the round you have in progress. <button type="button" class="link" data-act="resume">Resume it instead</button></p>` : ""}
     <ul>${poem}${missions}${boss}</ul></div>`;
 }
 function title(s) {
-  if (s.mode === "mission") return `Level ${s.level + 1} · Mission ${s.mission + 1}: ${LEVELS[s.level].missions[s.mission].title}`;
-  if (s.mode === "boss") return `Level ${s.level + 1} Boss Battle`;
+  if (s.mode === "mission") return `Level ${s.level + 1} · ${LEVELS[s.level].name} · Mission ${s.mission + 1}: ${LEVELS[s.level].missions[s.mission].title}`;
+  if (s.mode === "boss") return `Level ${s.level + 1} · ${LEVELS[s.level].name} · Boss Battle`;
   if (s.mode === "final") return "Final Boss: The Chief Examiner";
   if (s.mode === "exam") return "Final Mock Examination";
   return "Revision Arena";
@@ -1262,8 +1261,8 @@ function questionHTML(s) {
   if (st.status === "right") fb += note("good", `${ICON.check}Correct${st.gain ? `, +${st.gain} XP` : ". XP already earned for this one"}`, `<p>${fmt(q.why)}</p>${q.type === "short" ? `<p class="small muted">Model answer: ${fmt(q.model)}</p>` : ""}${st.note ? `<p class="small warn-text">${fmt(st.note)}</p>` : ""}`);
   if (st.status === "wrong") fb += note("bad", ICON.cross + "Incorrect", `<p>Correct answer: <b>${fmt(answerText(q))}</b></p><p>${fmt(q.why)}</p><p class="small muted">This topic will come back later.</p>${q.type === "short" ? `<p><button type="button" data-act="selfmark" data-i="${s.i}">My answer means the same (+5 XP)</button></p>` : ""}`);
   if (st.status === "locked") fb += note("", ICON.lock + "Answer locked in", `<p>Marks are revealed at the end.</p>`);
-  const panel = `<p class="meta"><span>${esc(sentence(q.kind))}</span>${isReview ? `<span class="review">Review</span>` : ""}</p>
-    ${q.ex ? verseHTML(q.ex) : ""}<form id="form" autocomplete="off" novalidate>${input}</form>`;
+  const panel = `<p class="meta">${poemSourceHTML(q)}<span>${esc(sentence(q.kind))}</span>${isReview ? `<span class="review">Review</span>` : ""}</p>
+    ${questionExtractHTML(q)}<form id="form" autocomplete="off" novalidate>${input}</form>`;
   const actions = open
     ? `<button type="submit" form="form" class="primary" id="submit">Submit</button>` +
       (test ? `<span class="small muted">No hints in this test</span>` : st.hinted ? `<span class="small muted">Hint shown</span>` : `<button type="button" class="link" data-act="hint">Hint</button>`)
@@ -1274,9 +1273,9 @@ function missedHTML(s) {
   return s.results.map((r, i) => {
     const q = Q[r.id];
     if (r.ok && !r.self) return "";
-    if (r.self) return `<div class="miss self"><div class="q"><b>Q${i + 1}.</b> ${fmt(q.q)}</div><div class="small muted">Counted as correct by you</div></div>`;
+    if (r.self) return `<div class="miss self"><p class="meta">${poemSourceHTML(q)}</p>${questionExtractHTML(q)}<div class="q"><b>Q${i + 1}.</b> ${fmt(q.q)}</div><div class="small muted">Counted as correct by you</div></div>`;
     const given = Array.isArray(r.given) ? r.given.join(" , ") : r.given;
-    return `<div class="miss">${q.ex ? verseHTML(q.ex) : ""}<div class="q"><b>Q${i + 1}.</b> ${fmt(q.q)}</div>
+    return `<div class="miss"><p class="meta">${poemSourceHTML(q)}</p>${questionExtractHTML(q)}<div class="q"><b>Q${i + 1}.</b> ${fmt(q.q)}</div>
       <div class="small">Your answer: <code translate="no">${esc(given)}</code></div>
       <div class="small">Correct answer: <b>${fmt(answerText(q))}</b></div>
       <div class="small muted">${fmt(q.why)} (${esc(topicName(q.topic))})</div>
@@ -1314,9 +1313,10 @@ function summaryHTML(s) {
   const right = s.results.filter(r => r.ok).length, pass = s.pct >= PASS;
   const score = s.mode === "exam" ? `${s.pct}/100` : `${s.pct}%`;
   let msg = "";
-  if (s.mode === "boss") msg = pass ? (s.level < LEVELS.length - 1 ? `Boss defeated! Level ${s.level + 2}, ${LEVELS[s.level + 1].name}, is unlocked.` : "Boss defeated! The Final Boss and Mock Exam are unlocked.")
-    : (S_.boss[s.level] >= PASS ? `Below ${PASS}% this time, but your earlier win still counts.` : `You need ${PASS}% to unlock the next level. Revise and rematch: the questions are reshuffled.`);
-  if (s.mode === "final") msg = pass ? "The Chief Examiner is defeated. You are a Literature Master!" : `The Chief Examiner wins this round. You need ${PASS}%.`;
+  if (s.mode === "boss") msg = pass
+    ? "Boss defeated! All poems and final challenges remain available from the map."
+    : "All poems and final challenges remain available. Review and rematch this boss whenever you like.";
+  if (s.mode === "final") msg = pass ? "The Chief Examiner is defeated. You are a Literature Master!" : "You can retry any time; every poem and the Mock Exam remain available.";
   return `<div class="summary"><h2 tabindex="-1">${esc(title(s))}: results</h2><div class="score ${pass ? "" : "low"}" id="score">${score}</div>
     <p>${right} of ${s.results.length} correct. ${esc(msg)}</p>${xpLine}
     ${s.mode === "exam" ? `<div class="note ${pass ? "good" : "warn"}">${fmt(verdict(s.pct))}</div>` : ""}

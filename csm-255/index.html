@@ -967,9 +967,7 @@ let viewLevel = null;     // level whose mission list is open
 let paused = false;       // map shown while a round is kept
 let resetArmed = false;
 
-const unlocked = li => li === 0 || (S_.boss[li - 1] || 0) >= PASS;
 const missionDone = (li, mi) => !!S_.done[`${li}-${mi}`];
-const bossReady = li => LEVELS[li].missions.every((_, mi) => missionDone(li, mi));
 const allCleared = () => LEVELS.every((_, li) => (S_.boss[li] || 0) >= PASS);
 const currentLevel = () => { const i = LEVELS.findIndex((_, li) => (S_.boss[li] || 0) < PASS); return i < 0 ? LEVELS.length - 1 : i; };
 const accuracy = () => { const n = S_.correct + S_.incorrect; return n ? Math.round(100 * S_.correct / n) : 0; };
@@ -1051,7 +1049,6 @@ function startSession(mode, extra) {
   viewLevel = null; paused = false; save(); render(); goToPanel();
 }
 function startMission(li, mi) {
-  if (!unlocked(li)) return;
   const m = LEVELS[li].missions[mi];
   // spaced repetition: bring back up to 2 questions on earlier weak topics
   const weak = weakTopics().filter(t => t !== `${li}-${mi}` && Number(t.split("-")[0]) <= li);
@@ -1059,11 +1056,9 @@ function startMission(li, mi) {
   startSession("mission", {level:li, mission:mi, ids:m.ids.concat(review), review, phase:"lesson"});
 }
 function startBoss(li) {
-  if (!unlocked(li) || !bossReady(li)) return;
   startSession("boss", {level:li, ids:shuffle(LEVELS[li].bossIds).slice(0, BOSS_SIZE)});
 }
 function startFinal() {
-  if (!allCleared()) return;
   let ids = [];
   LEVELS.forEach(L => ids.push(...shuffle(L.bossIds).slice(0, 2)));
   const weakIds = questionsForTopics(weakTopics(), ids, 2);
@@ -1073,7 +1068,6 @@ function startFinal() {
   startSession("final", {ids:shuffle(ids)});
 }
 function startExam() {
-  if (!allCleared()) return;
   const ids = [];
   LEVELS.forEach((L, li) => {
     const all = Object.values(Q).filter(q => q.level === li);
@@ -1238,30 +1232,26 @@ function levelRow({attrs, num, name, status, pct, locked}) {
 function renderLevels() {
   if (!onMap()) { $("levels").innerHTML = ""; return; }
   const rows = LEVELS.map((L, li) => {
-    const open = unlocked(li), p = levelProgress(li), passed = (S_.boss[li] || 0) >= PASS, shown = open && viewLevel === li;
+    const p = levelProgress(li), passed = (S_.boss[li] || 0) >= PASS, shown = viewLevel === li;
     return `<li>${levelRow({
-      attrs: `id="level${li}" data-act="level" data-li="${li}"${open ? ` aria-expanded="${shown}"` : ""}`,
-      num: !open ? ICON.lock : li + 1, name: L.name, locked: !open,
-      status: !open ? `Locked: beat Level ${li} boss` : passed ? `Mastered ${S_.boss[li]}%` : `${p.done} of ${p.total} done`,
+      attrs: `id="level${li}" data-act="level" data-li="${li}" aria-expanded="${shown}"`,
+      num: li + 1, name: L.name, locked: false,
+      status: passed ? `Mastered ${S_.boss[li]}%` : p.done ? `${p.done} of ${p.total} done` : "Available",
       pct: Math.round(100 * p.done / p.total)
     })}${shown ? levelHTML(li) : ""}</li>`;
   });
-  const open = allCleared(), need = `Locked: beat all ${LEVELS.length} level bosses`;
   const finalRow = (act, name, best, bestText, intro) => `<li>${levelRow({
-    attrs: `data-act="${act}"`, num: open ? ICON.star : ICON.lock, name, locked: !open,
-    status: best !== null ? bestText : open ? intro : need, pct: best || 0
+    attrs: `data-act="${act}"`, num: ICON.star, name, locked: false,
+    status: best !== null ? bestText : intro, pct: best || 0
   })}</li>`;
   rows.push(finalRow("final", "Final Boss: The Lecturer", S_.finalBest, `Best ${S_.finalBest}%`, `${FINAL_SIZE} mixed questions, no hints`));
   rows.push(finalRow("exam", "Final Mock Examination", S_.examBest, `Best ${S_.examBest}/100`, `${EXAM_SIZE} questions, marked out of 100`));
   $("levels").innerHTML = `<ol class="levels">${rows.join("")}</ol>`;
 }
 function progressRows() {
-  const nextLocked = LEVELS.findIndex((_, i) => !unlocked(i));
-  const nextUnlock = nextLocked >= 0 ? `Level ${nextLocked + 1}: ${LEVELS[nextLocked].name}`
-    : !allCleared() ? "Final Boss and Mock Exam" : "Everything unlocked";
   return [
     ["Accuracy", accuracy() + "%"], ["Correct", S_.correct], ["Incorrect", S_.incorrect], ["Best streak", S_.best],
-    ["Mastered topics", masteredTopics().length], ["Needing revision", weakTopics().length], ["Next unlock", nextUnlock]
+    ["Mastered topics", masteredTopics().length], ["Needing revision", weakTopics().length], ["Availability", "All levels, bosses, and exams are open"]
   ];
 }
 function renderStats() {
@@ -1279,7 +1269,7 @@ function renderStats() {
                  : `<p class="muted">Nothing to revise. Topics you miss will show up here.</p>`) +
     `<h3>Mastered topics</h3>` +
     (mastered.length ? list(mastered) : `<p class="muted">None yet. Answer a topic well at least 3 times to master it.</p>`) +
-    `<details ${badgesOpen ? "open" : ""}><summary data-focus="badges">Badges: ${earned} of ${BADGES.length} earned</summary><ul class="badges">${BADGES.map(([id, n]) => `<li class="${S_.badges[id] ? "on" : ""}"><span>${n}</span><span>${S_.badges[id] ? "Earned" : "Locked"}</span></li>`).join("")}</ul></details>` +
+    `<details ${badgesOpen ? "open" : ""}><summary data-focus="badges">Badges: ${earned} of ${BADGES.length} earned</summary><ul class="badges">${BADGES.map(([id, n]) => `<li class="${S_.badges[id] ? "on" : ""}"><span>${n}</span><span>${S_.badges[id] ? "Earned" : "Not earned"}</span></li>`).join("")}</ul></details>` +
     `<p class="reset"><button type="button" class="link ${resetArmed ? "warn-text" : ""}" data-act="reset" data-focus="reset">${resetArmed ? "Click again to erase ALL progress" : "Restart / reset game"}</button></p>`;
   if (focused) { const f = el.querySelector(`[data-focus="${focused}"]`); if (f) f.focus({preventScroll:true}); }
 }
@@ -1314,7 +1304,7 @@ function homeHTML() {
     ? `<p>Round paused: <b>${esc(title(S_.session))}</b></p><button type="button" class="primary cta" id="primary" data-act="resume">Resume round</button>`
     : recButton(recommended(), started ? "Continue:" : "Start:");
   return `<h2>${started ? "Welcome back" : "Your quest begins"}</h2>
-    <p>Clear every mission in a level, then beat its boss with <b>${PASS}% or more</b> to unlock the next level.</p>
+    <p>Every level, mission, boss, the Final Boss, and the Mock Exam is available from the map. Choose what you want to practise in any order.</p>
     <p class="small muted">XP: +10 first try, +5 after a hint or retry, +20 for a perfect mission. Boss battles and exams have no hints and show marks only at the end.</p>
     ${main}`;
 }
@@ -1324,10 +1314,10 @@ function levelHTML(li) {
   const missions = L.missions.map((m, mi) => item(`data-act="mission" data-li="${li}" data-mi="${mi}"`, `Mission ${mi + 1}: ${m.title}`,
     S_.perfect[`${li}-${mi}`] ? ICON.star + "Perfect" : missionDone(li, mi) ? ICON.check + "Done" : "Start",
     missionDone(li, mi) ? "ok" : "", false)).join("");
-  const ready = bossReady(li), best = S_.boss[li];
+  const best = S_.boss[li];
   const boss = item(`data-act="boss" data-li="${li}"`, `Boss Battle (${BOSS_SIZE} questions, no hints)`,
-    best !== undefined ? `Best ${best}%` : ready ? "Ready" : ICON.lock + "Locked: finish all missions first",
-    best >= PASS ? "ok" : "", !ready);
+    best !== undefined ? `Best ${best}%` : "Available",
+    best >= PASS ? "ok" : "", false);
   return `<div class="missions">
     ${busy() ? `<p class="small warn-text">Starting something here replaces the round you have in progress. <button type="button" class="link" data-act="resume">Resume it instead</button></p>` : ""}
     <ul>${missions}${boss}</ul></div>`;
@@ -1422,9 +1412,10 @@ function summaryHTML(s) {
   const right = s.results.filter(r => r.ok).length, pass = s.pct >= PASS;
   const score = s.mode === "exam" ? `${s.pct}/100` : `${s.pct}%`;
   let msg = "";
-  if (s.mode === "boss") msg = pass ? (s.level < LEVELS.length - 1 ? `Boss defeated! Level ${s.level + 2}, ${LEVELS[s.level + 1].name}, is unlocked.` : "Boss defeated! The Final Boss and Mock Exam are unlocked.")
-    : (S_.boss[s.level] >= PASS ? `Below ${PASS}% this time, but your earlier win still counts.` : `You need ${PASS}% to unlock the next level. Revise and rematch: the questions are reshuffled.`);
-  if (s.mode === "final") msg = pass ? "The Lecturer is defeated. You are a Terminal Master!" : `The Lecturer wins this round. You need ${PASS}%.`;
+  if (s.mode === "boss") msg = pass
+    ? "Boss defeated! All levels and final challenges remain available from the map."
+    : "All levels and final challenges remain available. Review and rematch this boss whenever you like.";
+  if (s.mode === "final") msg = pass ? "The Lecturer is defeated. You are a Terminal Master!" : "You can retry any time; every level and the Mock Exam remain available.";
   return `<div class="summary"><h2 tabindex="-1">${esc(title(s))}: results</h2><div class="score ${pass ? "" : "low"}" id="score">${score}</div>
     <p>${right} of ${s.results.length} correct. ${esc(msg)}</p>${xpLine}
     ${s.mode === "exam" ? `<div class="note ${pass ? "good" : "warn"}">${fmt(verdict(s.pct))}</div>` : ""}

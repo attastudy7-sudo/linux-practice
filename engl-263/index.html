@@ -345,90 +345,82 @@ const LEVELS = [
 ]},
 
 /* ---------- LEVEL 2: REQUIESCAT ---------- */
-{name:"Requiescat", poet:"Oscar Wilde", missions:[
+{name:"Requiescat", poet:"Matthew Arnold", missions:[
  {title:"The poet, title and occasion", lesson:[
-  "**Oscar Wilde** (1854–1900) was an **Irish** poet, playwright and novelist (*The Importance of Being Earnest*, *The Picture of Dorian Gray*).",
-  "He wrote \"Requiescat\" in memory of his younger sister **Isola**, who died in **1867** aged **nine**. It was published in his *Poems* (1881).",
-  "The title is **Latin** for \"**may she rest**\", from *requiescat in pace*, \"may she rest in peace\" (R.I.P.).",
-  "It is an **elegy**: a poem of mourning for someone who has died.",
-  "The **speaker** is the grieving brother, standing at her grave."
+  "**Matthew Arnold** (1822–1888) was an English poet and critic.",
+  "\"Requiescat\" was first published in *Poems* (1853). Its title is **Latin** for \"**may she rest**\".",
+  "It is an **elegy** for an unnamed woman. The poem does not say how she is related to the speaker.",
+  "The poem contrasts the woman's public cheerfulness and tiring, noisy life with the peace she finds in death.",
+  "The speaker's final wish, \"Ah! would that I did too,\" suggests that he also longs for rest."
  ], qs:[
-  T(CONTEXT,"\"Requiescat\" was written by Oscar ____.",["wilde"],"Oscar Wilde.","Not tame..."),
-  M(CONTEXT,"Whom does the poem mourn?","Wilde's young sister, Isola",["His mother","His wife","A queen"],"His sister Isola died aged nine.","A young girl in his family."),
-  B(FILL,"\"Requiescat in pace\" is Latin for \"may she ____ in ____\".",[["rest"],["peace"]],"Requiescat in pace = may she rest in peace (R.I.P.).","It is written on gravestones as R.I.P."),
+  T(CONTEXT,"\"Requiescat\" was written by Matthew ____.",["arnold"],"Matthew Arnold.","His surname begins with A."),
+  M(CONTEXT,"What was Matthew Arnold's nationality?","English",["Irish","American","Welsh"],"Arnold was an English poet and critic.","He was born in England."),
+  M(CONTEXT,"Who is the woman in the poem?","An unnamed woman whose relationship to the speaker is not given",["The speaker's sister","A queen","A child"],"The poem gives no name or family relationship for her.","The poem describes her, but never names her."),
+  B(FILL,"The title \"Requiescat\" means \"may she ____\".",[["rest"]],"The Latin title means \"may she rest\".","It is a wish for rest."),
   T(FILL,"A poem of mourning for someone who has died is an ____.",["elegy"],"An elegy.","Starts with 'e'."),
-  M(CONTEXT,"Where is the speaker as he speaks?","At her grave",["In a church choir","On a battlefield","At her wedding"],"He speaks over her grave under the snow.","She is 'Under the snow'."),
-  M(CONTEXT,"In what language is the title?","Latin",["French","Greek","Irish"],"It is the Latin prayer for the dead.","The language of the old church.")
+  M(INTERP,"What does the speaker wish for in \"Ah! would that I did too\"?","The same peace and rest that she has found",["To become famous","To bring her back to life","To forget who she was"],"The speaker envies her rest and longs for it too.","The line ends with \"I did too\".")
  ]},
  {title:"Stanza by stanza", lesson:[
-  "> Tread lightly, she is near",
-  "> Under the snow,",
-  "> Speak gently, she can hear",
-  "> The daisies grow.",
-  "- **Stanza 1:** walk and speak quietly: she lies under the snow and can (he imagines) hear the daisies grow.",
-  "- **Stanza 2:** her bright **golden hair** is now \"Tarnished with rust\"; the young, fair girl has \"Fallen to dust\".",
-  "- **Stanza 3:** she was pure, \"Lily-like, white as snow\"; she died so young she \"hardly knew / She was a woman\".",
-  "- **Stanza 4:** he tells the coffin-board and heavy stone to lie on her breast. \"I vex my heart alone, / She is at rest.\"",
-  "- **Stanza 5:** \"Peace, Peace, she cannot hear / Lyre or sonnet\". His whole life is buried with her: \"Heap earth upon it.\""
+  "> Strew on her roses, roses,",
+  "> And never a spray of yew.",
+  "> In quiet she reposes:",
+  "> Ah! would that I did too.",
+  "- **Stanza 1:** roses are offered instead of yew; the woman rests in quiet, while the speaker wishes he could rest too.",
+  "- **Stanza 2:** the world expected her **mirth**, but her heart was \"tired, tired\"; now she is left in peace.",
+  "- **Stanza 3:** her life kept \"turning, turning\" in \"mazes of heat and sound\"; her soul yearned for peace.",
+  "- **Stanza 4:** her \"cabined\" spirit had struggled for breath; the \"vasty hall of Death\" imagines death as a vast place of release."
  ], qs:[
-  M(INTERP,"Why does the speaker say \"Tread lightly\" and \"Speak gently\"?","Out of tenderness, as if not to disturb her",["Because the ice is thin","Because he is afraid of a guard","Because she is asleep at home"],"He treats her grave with gentle respect.","How do you behave near a sleeping child?"),
-  T(FILL,"She lies \"Under the ____\".",["snow"],"Snow covers her grave.","It is white and cold."),
-  B(FILL,"\"All her bright ____ hair / Tarnished with ____\"",[["golden"],["rust"]],"Her golden hair has decayed.","A precious metal, and what spoils iron."),
-  M(INTERP,"\"She hardly knew / She was a woman\" suggests that she...","Died very young, before growing up",["Was confused","Lived to old age","Did not want to marry"],"Isola died at nine.","How old was she?"),
-  M(INTERP,"\"I vex my heart alone, / She is at rest\" contrasts...","His lonely suffering with her peace",["Her pain with his happiness","Two sisters","Morning and night"],"He suffers; she rests.","Who is troubled, and who is at peace?"),
-  M(INTERP,"\"All my life's buried here, / Heap earth upon it\" suggests that...","His life feels over: his hope is buried with her",["He wants to be a gravedigger","He is planting a garden","He has hidden treasure"],"Grief has taken everything from him.","What is buried?")
+  M(INTERP,"Why does the speaker ask for roses, not yew?","He imagines her with love and beauty rather than emphasizing mourning",["He is decorating a wedding","He wants to hide the grave","He is describing a forest"],"Roses suggest a loving tribute; yew is associated with mourning and graveyards.","One is a flower often given as a tribute."),
+  M(INTERP,"What does \"Her mirth the world required\" suggest?","Others expected her to provide cheer, even though she felt tired",["She never smiled","She demanded applause","She disliked being with people"],"The world relied on her cheerfulness, but her heart was weary.","The next lines contrast smiles with tiredness."),
+  M(SPOT,"The repeated \"tired, tired\" emphasizes her...","Exhaustion",["Excitement","Anger","Confusion"],"The repetition stresses how deeply tired she feels.","The same word appears twice."),
+  M(INTERP,"What does \"And now peace laps her round\" suggest?","Peace seems to surround and comfort her",["She is travelling by water","She is still overwhelmed by noise","The speaker is angry"],"The image makes peace seem to gently enclose her.","What does \"round\" tell you about the peace?"),
+  M(INTERP,"What does \"mazes of heat and sound\" suggest about her life?","It felt busy, confusing and overwhelming",["It was always calm and quiet","She lived in a maze","She enjoyed loud music"],"The maze image suggests a life full of pressure and noise.","A maze is hard to find your way through."),
+  M(INTERP,"What does the last stanza suggest about the speaker's view of death?","He imagines it as a release from the strain of life",["It is a punishment for the woman","It is a joyful celebration","It has no meaning"],"The strained spirit inherits a vast place of rest.","Look at \"failed for breath\" and \"vasty hall\".")
  ]},
  {title:"Form and devices", lesson:[
-  "- **Five quatrains**, rhyme scheme **ABAB** (*near / snow / hear / grow*).",
-  "- Very **short lines** (three beats, then two) give a slow, hushed, broken rhythm, like quiet weeping.",
-  "- **Simple, plain words** suit a child's death and private grief.",
-  "- **Imperatives (commands)**: \"Tread lightly\", \"Speak gently\", \"Heap earth upon it\".",
-  "- **Simile**: \"Lily-like, white as snow\": purity and innocence.",
-  "- **Metaphor**: golden hair \"Tarnished with rust\": decay (gold cannot really rust).",
-  "- **Apostrophe**: \"Coffin-board, heavy stone, / Lie on her breast\": speaking to objects.",
-  "- **Paradox / contrast**: \"she can hear / The daisies grow\", but later \"she cannot hear / Lyre or sonnet\".",
-  "- **Hyperbole**: \"All my life's buried here\".",
-  "- **Euphemism**: \"Fallen to dust\", \"She is at rest\".",
-  "- **Repetition**: \"Peace, Peace\". **Alliteration**: \"**f**air / **F**allen\".",
-  "- **Symbolism**: lily and snow = purity; daisies = innocence and new life."
+  "- **Four quatrains** (four-line stanzas), with an **ABAB** rhyme scheme (*roses / reposes*, *yew / too*).",
+  "- The short, regular lines are in **iambic trimeter**, giving the poem a measured, song-like movement.",
+  "- **Repetition**: \"roses, roses\", \"tired, tired\" and \"turning, turning\" draw attention to tribute, exhaustion and restless activity.",
+  "- **Contrast**: the world's demand for her mirth is set against her tired heart and her peace in death.",
+  "- **Metaphor**: \"peace laps her round\" makes peace seem to gently surround her.",
+  "- **Metaphor**: the \"vasty hall of Death\" presents death as an immense place.",
+  "- The phrase \"cabined, ample Spirit\" contrasts a large spirit with the limits that confined it."
  ], qs:[
-  M(STRUCT,"What is the rhyme scheme of each stanza?","ABAB",["ABCB","AABB","ABBA"],"near / snow / hear / grow.","Lines 1 and 3 rhyme, and so do 2 and 4."),
-  T(STRUCT,"The poem has ____ quatrains.",["five","5"],"Five four-line stanzas.","Count the stanzas."),
-  M(SPOT,"\"Lily-like, white as snow\" is a...","Simile",["Metaphor","Apostrophe","Oxymoron"],"It compares using 'like' and 'as'.","Look for 'like' or 'as'."),
-  M(SPOT,"\"Coffin-board, heavy stone, / Lie on her breast\" is an example of...","Apostrophe",["Euphemism","Onomatopoeia","Simile"],"He speaks directly to objects that cannot hear.","He addresses things that can't answer."),
-  M(SPOT,"\"Tarnished with rust\" (of her golden hair) is a...","Metaphor",["Simile","Pun","Onomatopoeia"],"Her hair is described as rusted metal.","No 'like' or 'as'."),
-  M(SPOT,"\"She can hear / The daisies grow\" and later \"she cannot hear / Lyre or sonnet\" form a...","Paradox / contrast",["Rhyme scheme","Simile","Refrain"],"She hears what no one can hear, yet cannot hear poetry or music.","They seem to contradict each other."),
-  M(STRUCT,"What is the effect of the very short lines?","A slow, hushed rhythm, like quiet weeping",["A fast, cheerful beat","A loud, angry tone","A comic effect"],"Short lines slow us down.","How do you speak at a grave?"),
-  B(SPOT,"The lily and the snow symbolise ____ and innocence.",[["purity","pureness"]],"Both are white and pure.","What does white stand for?")
+  M(STRUCT,"What is the rhyme scheme of each stanza?","ABAB",["ABCB","AABB","ABBA"],"roses / reposes; yew / too.","Lines 1 and 3 rhyme, and so do 2 and 4."),
+  T(STRUCT,"The poem has ____ quatrains.",["four","4"],"Four four-line stanzas.","Count the stanzas."),
+  M(STRUCT,"The poem's regular lines are mainly in...","Iambic trimeter",["Iambic pentameter","Trochaic tetrameter","Free verse"],"The poem is arranged in iambic trimeter quatrains.","The name means three iambic feet per line."),
+  M(SPOT,"\"Tired, tired\" is an example of...","Repetition",["Simile","Apostrophe","Onomatopoeia"],"The repeated word emphasizes exhaustion.","The same word is used twice."),
+  M(SPOT,"\"Peace laps her round\" is a metaphorical image of...","Peace surrounding and comforting her",["A storm approaching","A person drowning","The woman travelling"],"Peace is pictured as something that gently encloses her.","Notice the word \"round\"."),
+  M(SPOT,"\"The vasty hall of Death\" presents death as...","An immense hall or space",["A small room","A busy street","A garden"],"The image makes death seem vast.","A hall is a large interior space."),
+  M(INTERP,"What tension is suggested by \"cabined, ample Spirit\"?","Her expansive spirit was confined during life",["She was afraid of open spaces","Her body was physically large","She wanted to be famous"],"\"Ample\" suggests breadth; \"cabined\" suggests confinement.","The two adjectives pull in opposite directions.")
  ]},
  {title:"Themes and tone", lesson:[
-  "- **Death and grief**: the pain of losing a loved one, and the finality of death.",
-  "- **Innocence and purity**: she died young and pure.",
-  "- **Youth and beauty fade**: golden hair turns to rust, the fair girl to dust.",
-  "- **The mourner's loneliness**: she is at rest; he suffers alone.",
-  "- **The limits of art**: she cannot hear \"Lyre or sonnet\", so even this poem cannot reach her.",
-  "**Tone:** tender, gentle and sorrowful, ending in despair. **Mood:** quiet and solemn."
+  "- **Weariness and social expectations**: the world expected her mirth, while her own heart was tired.",
+  "- **Peace and release**: death is imagined as an end to the noisy, demanding life she endured.",
+  "- **The speaker's longing**: \"Ah! would that I did too\" turns the wish for her rest into a wish of his own.",
+  "- **Mortality**: the poem is sorrowful, but it also imagines death as a vast place of quiet.",
+  "**Tone:** meditative, compassionate and mournful, with a personal note of longing. **Mood:** quiet and solemn."
  ], qs:[
-  M(THEME,"What is the main theme?","Grief at the death of a loved one",["The joy of winter","Ambition","Romantic love"],"An elegy for his sister.","Why was it written?"),
-  M(THEME,"\"She that was young and fair / Fallen to dust\" shows that...","Youth and beauty do not last",["Dust is beautiful","She fell over","Beauty lasts for ever"],"Beauty and youth end in death.","What happens to the 'young and fair'?"),
-  M(TONE,"Which word best describes the tone?","Tender and sorrowful",["Angry and bitter","Humorous","Excited"],"A gentle, grieving voice.","'Tread lightly', 'Speak gently'."),
-  M(THEME,"\"Lyre or sonnet\" refers to...","Music and poetry",["Flowers","Church bells","Gravestones"],"A lyre is a harp-like instrument; a sonnet is a poem.","One is played, one is written."),
-  T(TONE,"The mood of the poem is quiet and ____.",["solemn","sad","sorrowful","mournful","gloomy","melancholy"],"Quiet and solemn, like a funeral.","Think of a graveside."),
-  S(ESSAY,"How does Wilde present his sister in the poem?",[["young","child","girl"],["pure","innocent","lily","snow","beautiful","fair","golden"]],"He presents her as a young, beautiful and pure girl (golden hair, 'Lily-like, white as snow') who died before she grew into a woman.","Her youth, beauty and purity.","Look at stanzas 2 and 3.")
+  M(THEME,"What is a central concern of the poem?","Weariness and the longing for peace",["The joy of competition","Ambition and fame","Romantic courtship"],"The poem contrasts a tiring life with the peace of death.","What did her soul yearn for?"),
+  M(THEME,"\"Her mirth the world required\" points to...","The pressure to appear cheerful for others",["A life without responsibilities","Her wish to entertain on stage","The speaker's anger at her"],"The world expected her to be cheerful, despite her tired heart.","Who required her mirth?"),
+  M(INTERP,"What does \"Ah! would that I did too\" reveal about the speaker?","He longs for the same peace she has found",["He is pleased she has died","He wants to forget her","He expects her to return"],"The speaker wishes he could rest too.","The word \"too\" links his wish to hers."),
+  M(TONE,"Which words best describe the poem's tone?","Meditative and mournful",["Comic and playful","Angry and triumphant","Carefree and excited"],"The speaker reflects quietly on weariness, death and peace.","It is not a lively or comic poem."),
+  T(TONE,"The mood is quiet and ____.",["solemn","sad","sorrowful","mournful","reflective"],"The poem is quiet and solemn.","Think of its subject and measured rhythm."),
+  S(ESSAY,"How does Arnold contrast the woman's life with her death?",[["world","required","mirth","heat","sound","tired"],["peace","rest","death","quiet","vasty"]],"Arnold contrasts a life of expected cheerfulness, noise and weariness with the quiet and peace that surround her in death. The speaker's wish to share that rest makes the ending personal and mournful.","Her demanding life, her rest, and the speaker's wish.","Compare \"the world required\" with \"now peace laps her round\".")
  ]}
 ], boss:[
-  T(SPOT,"\"Coffin-board, heavy stone, / Lie on her breast\" is an example of ____.",["apostrophe"],"Addressing objects directly.","",{t:2}),
-  M(CONTEXT,"The title \"Requiescat\" comes from the prayer...","Requiescat in pace (may she rest in peace)",["Ave Maria","Gloria in excelsis","Carpe diem"],"R.I.P.","",{t:0}),
-  M(SPOT,"\"All my life's buried here\" is mainly...","Hyperbole",["Simile","Onomatopoeia","Alliteration"],"An exaggeration of his grief.","",{t:2}),
-  B(FILL,"\"Lily-like, white as ____, / She hardly knew / She was a ____\"",[["snow"],["woman"]],"Pure, and too young to grow up.","",{t:1}),
-  M(STRUCT,"Which describes the form?","Five short quatrains rhyming ABAB",["A sonnet","Four quintains rhyming ABAAB","Twelve quatrains rhyming ABCB"],"Five quatrains, ABAB.","",{t:2}),
-  M(INTERP,"\"Fallen to dust\" is a euphemism for...","Death and decay",["Tripping","Cleaning","Growing up"],"She has died and decays.","",{t:2}),
-  M(THEME,"\"I vex my heart alone\" shows the theme of...","The mourner's loneliness",["Ambition","Revenge","Friendship"],"He grieves alone.","",{t:3}),
-  M(CONTEXT,"Isola Wilde died at the age of...","Nine",["Nineteen","Two","Forty"],"She died in 1867, aged nine.","",{t:0}),
-  T(FILL,"\"Speak gently, she can hear / The ____ grow.\"",["daisies"],"Daisies on her grave.","",{t:1}),
-  M(SPOT,"\"Tread lightly\" and \"Heap earth upon it\" are...","Imperatives (commands)",["Questions","Similes","Euphemisms"],"They give orders.","",{t:2}),
-  M(TONE,"The poem ends in a tone of...","Despair",["Joy","Hope of reunion","Anger at God"],"'Heap earth upon it': he gives up.","",{t:3}),
-  S(ESSAY,"Explain the contrast between stanza 1 and stanza 5.",[["hear","daisies"],["cannot","can't","lyre","sonnet"]],"In stanza 1 he imagines she can hear the daisies grow, as if still alive; in stanza 5 he admits she cannot hear lyre or sonnet: she is truly dead and beyond his words.","Can hear vs cannot hear.","",{t:2})
+  M(CONTEXT,"\"Requiescat\" means...","May she rest",["May she return","May she sing","May she be remembered"],"The title is a Latin wish for rest.","It means \"may she ...\"."),
+  M(STRUCT,"Which describes the poem's form?","Four quatrains with an ABAB rhyme scheme",["A sonnet with an octave and sestet","Five quatrains with an AABB scheme","Free verse with no stanza pattern"],"Four four-line stanzas, each rhyming ABAB.","There are four stanzas."),
+  M(SPOT,"The repeated \"tired, tired\" is...","Repetition",["A simile","An apostrophe","An oxymoron"],"The repetition emphasizes her exhaustion.","The same word occurs twice."),
+  T(FILL,"\"Ah! would that I did ____\" shows the speaker shares her wish for rest.",["too"],"The speaker wishes he could rest too.","The word completes the quoted line."),
+  M(INTERP,"\"The world required\" her mirth suggests...","Others expected her to be cheerful",["She disliked everyone","She lived in isolation","She demanded that others entertain her"],"Her cheerfulness was expected by the world around her.","The next line mentions her smiles."),
+  M(SPOT,"\"The vasty hall of Death\" is a metaphor for...","Death as an immense space",["A crowded theatre","A small bedroom","A country road"],"The image makes death seem vast.","A hall is a large space."),
+  T(FILL,"\"In mazes of heat and ____\" describes the life she leaves behind.",["sound"],"Heat and sound suggest a busy, overwhelming life.","It rhymes with \"round\"."),
+  M(INTERP,"\"Her cabin'd, ample Spirit\" suggests that...","A large spirit was confined during life",["She feared travelling","She had no imagination","She wanted to be famous"],"The contrast between \"ample\" and \"cabin'd\" suggests confinement.","One word means spacious; the other means restricted."),
+  M(THEME,"Which contrast is central to the poem?","A tiring, noisy life and the peace of death",["Country and city life","Youth and old age","Wealth and poverty"],"The poem moves from heat and sound to peace.","Compare stanzas 3 and 4."),
+  M(CONTEXT,"When was \"Requiescat\" first published?","1853",["1881","1915","1931"],"It first appeared in Arnold's *Poems* in 1853.","The answer is in the poet and title lesson."),
+  M(TONE,"The speaker's final wish makes the ending feel...","Mournful and personally longing",["Triumphant","Comic","Indifferent"],"He wants the peace she has found.","Look at \"Ah! would that I did too\"."),
+  S(ESSAY,"Explain how the poem presents the woman's weariness and rest.",[["tired","mirth","required","heat","sound","turning"],["peace","rest","death","quiet","breath"]],"The poem shows that the world expected her cheerful mirth even as her heart grew tired and her life felt full of heat and sound. Death is imagined as a vast, quiet place where her spirit can rest.","Expected cheerfulness, weariness, then peace.","Use the repeated words and the contrast between heat/sound and peace.")
 ]},
 
 /* ---------- LEVEL 3: THE ROAD NOT TAKEN ---------- */
@@ -446,7 +438,7 @@ const LEVELS = [
  ], qs:[
   T(CONTEXT,"\"The Road Not Taken\" was written by Robert ____.",["frost"],"Robert Frost.","Ice on a window."),
   M(CONTEXT,"What nationality was Frost?","American",["Irish","English","Canadian"],"He was an American poet of New England.","He wrote about New England."),
-  M(CONTEXT,"Which friend partly inspired the poem?","Edward Thomas",["W. B. Yeats","Oscar Wilde","Edna St. Vincent Millay"],"The English poet Edward Thomas, who worried over choices on walks.","An English poet he walked with."),
+  M(CONTEXT,"Which friend partly inspired the poem?","Edward Thomas",["W. B. Yeats","Matthew Arnold","Edna St. Vincent Millay"],"The English poet Edward Thomas, who worried over choices on walks.","An English poet he walked with."),
   M(CONTEXT,"How many times did Frost win the Pulitzer Prize?","Four",["Once","Twice","Never"],"Four times.","More than three."),
   T(FILL,"\"Two roads ____ in a yellow wood\"",["diverged"],"Diverged: split apart.","They go different ways."),
   M(INTERP,"What does \"diverged\" mean?","Split and went in different directions",["Joined together","Ended suddenly","Were blocked"],"The road forked.","The opposite of 'converged'.")
@@ -526,7 +518,7 @@ const LEVELS = [
   M(INTERP,"\"Yet knowing how way leads on to way, / I doubted if I should ever come back\" shows...","Choices lead on to other choices, so you can't easily return",["He forgot the way home","He did return","He hated walking"],"Choices can't be undone.","",{t:1}),
   M(CONTEXT,"The poem was collected in...","Mountain Interval (1916)",["Poems (1881)","Fatal Interview (1931)","The Wild Swans at Coole"],"Mountain Interval, 1916.","",{t:0}),
   B(FILL,"\"And both that morning equally lay / In ____ no step had trodden ____.\"",[["leaves"],["black"]],"Fresh fallen leaves.","",{t:1}),
-  M(THEME,"Which is NOT a theme of the poem?","The death of a child",["Choice","Regret","Individuality"],"That is 'Requiescat'.","",{t:4}),
+  M(THEME,"Which is NOT a theme of the poem?","The wish to find peace after a tiring life",["Choice","Regret","Individuality"],"That is 'Requiescat'.","",{t:4}),
   M(SPOT,"The statements \"about the same\" and \"less traveled by\" together show...","Irony",["Simile","Personification","Onomatopoeia"],"The roads were equal; the story changes.","",{t:3}),
   T(STRUCT,"The poem is mostly in iambic ____ (four beats a line).",["tetrameter"],"Tetra = four.","",{t:2}),
   M(INTERP,"\"Sorry I could not travel both / And be one traveler\" means...","He wishes he could take both, but one person can only take one",["He is sorry he got lost","He is travelling with a friend","He dislikes travelling"],"You can live only one life.","",{t:1}),
@@ -641,28 +633,30 @@ LEVELS[0].missions.push({title:"Extract practice and vocabulary", lesson:[
   M(INTERP,"\"spake\" is an old form of...","spoke",["spat","speak","sparked"],"Archaic past tense of speak.","Past tense of 'speak'.")
  ]});
 
-const R2 = ["All her bright golden hair","Tarnished with rust,","She that was young and fair","Fallen to dust."];
-const R3 = ["Lily-like, white as snow,","She hardly knew","She was a woman, so","Sweetly she grew."];
-const R4 = ["Coffin-board, heavy stone,","Lie on her breast,","I vex my heart alone,","She is at rest."];
-const R5 = ["Peace, Peace, she cannot hear","Lyre or sonnet,","All my life's buried here,","Heap earth upon it."];
+const R1 = ["Strew on her roses, roses,","And never a spray of yew.","In quiet she reposes:","Ah! would that I did too."];
+const R2 = ["Her mirth the world required:","She bathed it in smiles of glee.","But her heart was tired, tired,","And now they let her be."];
+const R3 = ["Her life was turning, turning,","In mazes of heat and sound.","But for peace her soul was yearning,","And now peace laps her round."];
+const R4 = ["Her cabin'd, ample Spirit,","It flutter'd and fail'd for breath.","To-night it doth inherit","The vasty hall of Death."];
 LEVELS[1].missions.push({title:"Extract practice and vocabulary", lesson:[
   "Each question below gives you a stanza. Read it, then answer.",
   "**Words to know:**",
-  "- **tread**: walk, step",
-  "- **tarnished**: dulled and discoloured",
-  "- **vex**: trouble or torment",
-  "- **lyre**: a small, harp-like stringed instrument (a symbol of poetry and music)",
-  "- **sonnet**: a 14-line poem",
+  "- **mirth**: laughter and cheerful behaviour",
+  "- **reposes**: rests",
+  "- **yew**: an evergreen tree often associated with graveyards",
+  "- **mazes**: winding or confusing paths",
+  "- **cabined**: confined or restricted",
+  "- **inherit**: receive; here, enter or come into",
   "- **requiescat**: Latin, \"may she rest\""
  ], qs:[
-  M(INTERP,"The main contrast in this stanza is between...","Youth and beauty, and decay and death",["Summer and winter","Rich and poor","Two sisters"],"Golden hair and youth turn to rust and dust.","Before and after death.",{ex:R2}),
-  M(INTERP,"\"Tarnished\" means...","Dulled and discoloured",["Polished","Cut short","Hidden"],"Metal tarnishes as it loses its shine.","What happens to old silver?",{ex:R2}),
-  M(SPOT,"\"young and fair / Fallen\" repeats the 'f' sound. This is...","Alliteration",["Assonance","Onomatopoeia","Rhyme"],"Repeated first consonants.","Starts with 'a'.",{ex:R2}),
-  M(SPOT,"The sentence runs on from \"so\" into the next line. This is...","Enjambment",["Caesura","Refrain","Euphemism"],"The sense carries over the line break.","No pause at the line end.",{ex:R3}),
-  M(INTERP,"\"I vex my heart\" means...","I torment myself with grief",["I am angry with her","I am in love","I am ill"],"To vex is to trouble or torment.","'Vex' = trouble.",{ex:R4}),
-  M(INTERP,"\"Coffin-board, heavy stone\" suggest...","The heavy finality of death",["A building site","A comfortable bed","A celebration"],"Weight presses down on her: she will not return.","Things that hold a body in the grave.",{ex:R4}),
-  M(INTERP,"Why does he say she cannot hear \"Lyre or sonnet\"?","His music and poetry can no longer reach her",["She disliked poetry","She was deaf in life","The church is too far away"],"Even this poem cannot reach her now.","What is a sonnet?",{ex:R5}),
-  M(INTERP,"\"Peace, Peace\" at the start of the stanza suggests...","He is trying to calm himself and accept her death",["He is ending a war","He is shouting at mourners","She has woken up"],"He hushes his own grief.","Who needs peace?",{ex:R5})
+  M(INTERP,"What does \"the world required\" her mirth suggest?","Others expected her to bring them cheer",["She wanted to live alone","She disliked laughter","She was a professional singer"],"The line shows that people expected her cheerfulness.","Who required her mirth?",{ex:R2}),
+  M(SPOT,"The repeated \"tired, tired\" is...","Repetition",["Alliteration","A simile","An apostrophe"],"The repeated word emphasizes exhaustion.","The same word appears twice.",{ex:R2}),
+  M(INTERP,"What contrast appears in stanza 2?","Her public smiles and her tired heart",["Her wealth and her poverty","Her anger and her fear","Her childhood and old age"],"She gives the world smiles while privately feeling tired.","Look at lines 2 and 3.",{ex:R2}),
+  M(SPOT,"The repeated \"turning, turning\" emphasizes...","Restless, ongoing activity",["A sudden stop","A single happy event","A quiet landscape"],"The repetition makes the motion feel continuous.","The word describes something happening again and again.",{ex:R3}),
+  M(INTERP,"\"In mazes of heat and sound\" suggests a life that felt...","Busy and overwhelming",["Silent and empty","Simple and restful","Cold and lonely"],"The maze image suggests confusion and pressure.","A maze can be difficult to navigate.",{ex:R3}),
+  M(INTERP,"What does \"peace laps her round\" mean?","Peace seems to surround and comfort her",["She is surrounded by a crowd","She is swimming","The speaker is lost"],"The image presents peace as gently enclosing her.","Notice the word \"round\".",{ex:R3}),
+  M(INTERP,"\"Cabined\" most nearly means...","Confined",["Celebrated","Forgotten","Exhausted"],"A cabined spirit is restricted or enclosed.","Think of being kept in a cabin or small space.",{ex:R4}),
+  M(SPOT,"\"The vasty hall of Death\" is a metaphor for...","An immense space associated with death",["A crowded town","A small room","A church service"],"The image makes death seem vast.","A hall is a large interior space.",{ex:R4}),
+  M(INTERP,"What does the speaker's \"Ah! would that I did too\" reveal?","He longs for the same rest",["He wants the woman to return","He is glad she is gone","He is afraid of roses"],"The speaker wishes he could rest as she does.","The word \"too\" connects his wish to hers.",{ex:R1})
  ]});
 
 const F1 = ["Two roads diverged in a yellow wood,","And sorry I could not travel both","And be one traveler, long I stood","And looked down one as far as I could","To where it bent in the undergrowth;"];
@@ -726,10 +720,9 @@ const POEMS = [
   G11,
   ["'He Who is wrapped in purple robes,","With planets in His care,","Had pity on the least of things","Asleep upon a chair.'"]
  ], tip:"Notice the time words as you read: the moth-hour (dusk), the stars (night) and sparrow-chirp (dawn)."},
- {year:"published in Poems (1881)", stanzas:[
-  ["Tread lightly, she is near","Under the snow,","Speak gently, she can hear","The daisies grow."],
-  R2, R3, R4, R5
- ], tip:"Read it slowly, as if standing at the grave. Notice how the short lines make you pause."},
+ {year:"first published in Poems (1853)", stanzas:[
+  R1, R2, R3, R4
+ ], tip:"Notice how the poem moves from the world's demands and noise to the peace she has found, while the speaker longs for rest too."},
  {year:"first published 1915; collected in Mountain Interval (1916)", stanzas:[
   F1, F2, F3,
   ["I shall be telling this with a sigh","Somewhere ages and ages hence:","Two roads diverged in a wood, and I—","I took the one less traveled by,","And that has made all the difference."]
@@ -748,10 +741,12 @@ LEVELS.forEach((L, li) => { L.poem = POEMS[li]; });
 /* ===================== INDEX THE BANK ===================== */
 const Q = {};
 LEVELS.forEach((L, li) => {
+  // Version the replaced poem's bank so old active sessions are discarded.
+  const bankId = li === 1 ? "1-matthew-arnold" : String(li);
   L.missions.forEach((m, mi) => {
-    m.ids = m.qs.map((q, qi) => addQ(`${li}m${mi}.${qi}`, q, li, mi));
+    m.ids = m.qs.map((q, qi) => addQ(`${bankId}m${mi}.${qi}`, q, li, mi));
   });
-  L.bossIds = L.boss.map((q, qi) => addQ(`${li}b.${qi}`, q, li, q.t));
+  L.bossIds = L.boss.map((q, qi) => addQ(`${bankId}b.${qi}`, q, li, q.t));
 });
 function addQ(id, q, li, mi) {
   q.id = id; q.level = li; q.topic = `${li}-${mi}`; Q[id] = q; return id;

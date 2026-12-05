@@ -1,24 +1,33 @@
-# Linux Quest: Rise of the Terminal Master
+# Semester Study Quests
 
-A study game for learning Linux and open-source basics. Work through short lessons and questions across 8 levels, beat each level's boss to unlock the next, then take the Final Boss and a mock exam.
+A single study site for the semester's courses. Choose a course from the home page and open its quiz when one is available. The quizzes run in the browser and save progress in local storage.
 
-## Play
+## Courses
 
-Download `index.html` and open it in a browser. There is nothing to install or build.
+| Course | Title | Status |
+| --- | --- | --- |
+| CSM 251 | Digital Electronics | Coming soon |
+| CSM 255 | Opensource Operating Systems — Linux Quest | Live |
+| CSM 265 | Ethical and Legal Implications of Computing | Coming soon |
+| CSM 273 | Linear Algebra — Linear Algebra Quest | Live |
+| CSM 281 | Programming in Java | Coming soon |
+| CSM 291 | Systems Design and Analysis | Coming soon |
+| CSM 296 | Database Concepts and Technology | Coming soon |
+| ENGL 263 | Literature — Poetry Quest | Live |
 
-## Features
+## Run locally
 
-- Fill-in-the-blank, multiple-choice, typed-command and short-answer questions
-- Hints, retries and XP, with weak topics brought back for revision
-- Badges, ranks and a progress panel
-- Works on phones and desktops, with keyboard support
+Open [`index.html`](./index.html) in a browser. No installation, server, or build step is required.
 
-Progress is saved in your browser's local storage.
+## GitHub Pages
 
-## Source and credits
+GitHub Pages is available at <https://attastudy7-sudo.github.io/linux-practice/>.
 
-The lessons and questions are based on course study notes. The original author of those notes has not been identified, and this repository does not claim authorship of them.
+## Add a course quiz
 
-If you wrote the source material or know who did, please open an issue so it can be credited properly or removed.
+1. Create a folder named for the course code, such as `csm-251/`, and put the quiz page at `csm-251/index.html`.
+2. Add the course to the `courses` array in the root [`index.html`](./index.html), setting `available: true`, its path (for example `./csm-251/index.html`), quiz name, progress key if present, and course accent.
+3. Load `../assets/theme.js` and `../assets/theme.css` from the quiz page's `<head>`, and set its `--accent`, `--accent-hover`, and `--on-accent` on `<body>`.
+4. Add an `All courses` link to the quiz header with `href="../index.html"`.
 
-Fonts: IBM Plex Sans and IBM Plex Mono, loaded from Google Fonts, with system fonts as a fallback.
+The menu's progress indicator only reads a quiz's existing local-storage key; it does not modify quiz progress. The shared light/dark preference is saved as `courses.theme`.

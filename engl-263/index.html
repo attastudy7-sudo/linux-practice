@@ -105,6 +105,8 @@ body[data-screen=map] #panel{margin-bottom:var(--s6)}
 .lesson .primary{margin-top:var(--s2)}
 .meta{display:flex;gap:var(--s3);flex-wrap:wrap;margin:0 0 var(--s2);font-size:var(--fs-s);color:var(--muted)}
 .meta .review{color:var(--text);background:var(--raised);border-radius:var(--r);padding:0 var(--s2)}
+.meta .poem-source{color:var(--text);font-weight:600;background:var(--raised);border-radius:var(--r);padding:0 var(--s2)}
+.extract-label{margin:var(--s2) 0 0}
 fieldset{border:0;margin:0;padding:0;min-width:0}
 .prompt{display:block;float:left;width:100%;padding:0;margin:0 0 var(--s4);font-size:var(--fs-l);line-height:1.45;text-wrap:pretty}
 .prompt+*{clear:both}
@@ -341,7 +343,7 @@ const LEVELS = [
   M(CONTEXT,"The poem retells...","An Irish folk legend",["A Greek myth","A news report","A Bible parable word for word"],"Yeats drew on Irish folk tales.","",{t:0}),
   M(SPOT,"\"Mavrone\" is an example of...","An Irish dialect word (interjection)",["A simile","A rhyme scheme","An oxymoron"],"An Irish cry of grief.","",{t:2}),
   M(TONE,"The poet's attitude to Father Gilligan is...","Sympathetic",["Mocking","Hostile","Indifferent"],"Yeats presents him kindly.","",{t:3}),
-  S(ESSAY,"How is contrast used in the last stanza?",[["god","he who","purple","planet","mighty","king"],["priest","least","chair","humble","asleep","small"]],"Yeats contrasts the mighty God, wrapped in royal purple with the planets in His care, with the humble priest asleep on a chair, showing that God cares for even the least of His servants.","Mighty God vs humble priest.","",{t:2})
+  S(ESSAY,"How is contrast used in the last stanza?",[["god","he who","purple","planet","mighty","king"],["priest","least","chair","humble","asleep","small"]],"Yeats contrasts the mighty God, wrapped in royal purple with the planets in His care, with the humble priest asleep on a chair, showing that God cares for even the least of His servants.","Mighty God vs humble priest.","",{t:2,ex:["'He Who is wrapped in purple robes,","With planets in His care,","Had pity on the least of things","Asleep upon a chair.'"]})
 ]},
 
 /* ---------- LEVEL 2: REQUIESCAT ---------- */
@@ -406,7 +408,7 @@ const LEVELS = [
   M(INTERP,"What does \"Ah! would that I did too\" reveal about the speaker?","He longs for the same peace she has found",["He is pleased she has died","He wants to forget her","He expects her to return"],"The speaker wishes he could rest too.","The word \"too\" links his wish to hers."),
   M(TONE,"Which words best describe the poem's tone?","Meditative and mournful",["Comic and playful","Angry and triumphant","Carefree and excited"],"The speaker reflects quietly on weariness, death and peace.","It is not a lively or comic poem."),
   T(TONE,"The mood is quiet and ____.",["solemn","sad","sorrowful","mournful","reflective"],"The poem is quiet and solemn.","Think of its subject and measured rhythm."),
-  S(ESSAY,"How does Arnold contrast the woman's life with her death?",[["world","required","mirth","heat","sound","tired"],["peace","rest","death","quiet","vasty"]],"Arnold contrasts a life of expected cheerfulness, noise and weariness with the quiet and peace that surround her in death. The speaker's wish to share that rest makes the ending personal and mournful.","Her demanding life, her rest, and the speaker's wish.","Compare \"the world required\" with \"now peace laps her round\".")
+  S(ESSAY,"How does Arnold contrast the woman's life with her death?",[["world","required","mirth","heat","sound","tired"],["peace","rest","death","quiet","vasty"]],"Arnold contrasts a life of expected cheerfulness, noise and weariness with the quiet and peace that surround her in death. The speaker's wish to share that rest makes the ending personal and mournful.","Her demanding life, her rest, and the speaker's wish.","Compare \"the world required\" with \"now peace laps her round\".",{ex:["Her mirth the world required:","But her heart was tired, tired,","In mazes of heat and sound.","And now peace laps her round."]})
  ]}
 ], boss:[
   M(CONTEXT,"\"Requiescat\" means...","May she rest",["May she return","May she sing","May she be remembered"],"The title is a Latin wish for rest.","It means \"may she ...\"."),
@@ -420,7 +422,7 @@ const LEVELS = [
   M(THEME,"Which contrast is central to the poem?","A tiring, noisy life and the peace of death",["Country and city life","Youth and old age","Wealth and poverty"],"The poem moves from heat and sound to peace.","Compare stanzas 3 and 4."),
   M(CONTEXT,"When was \"Requiescat\" first published?","1853",["1881","1915","1931"],"It first appeared in Arnold's *Poems* in 1853.","The answer is in the poet and title lesson."),
   M(TONE,"The speaker's final wish makes the ending feel...","Mournful and personally longing",["Triumphant","Comic","Indifferent"],"He wants the peace she has found.","Look at \"Ah! would that I did too\"."),
-  S(ESSAY,"Explain how the poem presents the woman's weariness and rest.",[["tired","mirth","required","heat","sound","turning"],["peace","rest","death","quiet","breath"]],"The poem shows that the world expected her cheerful mirth even as her heart grew tired and her life felt full of heat and sound. Death is imagined as a vast, quiet place where her spirit can rest.","Expected cheerfulness, weariness, then peace.","Use the repeated words and the contrast between heat/sound and peace.")
+  S(ESSAY,"Explain how the poem presents the woman's weariness and rest.",[["tired","mirth","required","heat","sound","turning"],["peace","rest","death","quiet","breath"]],"The poem shows that the world expected her cheerful mirth even as her heart grew tired and her life felt full of heat and sound. Death is imagined as a vast, quiet place where her spirit can rest.","Expected cheerfulness, weariness, then peace.","Use the repeated words and the contrast between heat/sound and peace.",{ex:["Her life was turning, turning,","In mazes of heat and sound.","But for peace her soul was yearning,","And now peace laps her round."]})
 ]},
 
 /* ---------- LEVEL 3: THE ROAD NOT TAKEN ---------- */
@@ -509,7 +511,7 @@ const LEVELS = [
   M(THEME,"The title refers to...","The road he did not choose",["The road he took","A road he built","A road he has never seen"],"It focuses on what might have been.","Not taken."),
   M(TONE,"Which word best describes the tone?","Reflective",["Furious","Comic","Hysterical"],"He thinks back on a choice.","He looks back calmly."),
   M(THEME,"Why is the poem often misread?","People take it as simple praise for nonconformity, missing its irony",["People think it is about cars","People think it is an elegy","People think Frost was Irish"],"The roads were really about the same.","Remember the irony."),
-  S(ESSAY,"What does the poem suggest about making choices?",[["choice","choose","decision","decide"],["consequence","difference","cannot","can't","back","regret","wonder","never"]],"Every choice shuts out other paths; we can rarely go back, and we may later wonder about, or tell a neater story about, the road we did not take.","Choices, and that you can't go back.","Think of 'way leads on to way'.")
+  S(ESSAY,"What does the poem suggest about making choices?",[["choice","choose","decision","decide"],["consequence","difference","cannot","can't","back","regret","wonder","never"]],"Every choice shuts out other paths; we can rarely go back, and we may later wonder about, or tell a neater story about, the road we did not take.","Choices, and that you can't go back.","Think of 'way leads on to way'.",{ex:["Though as for that the passing there","Had worn them really about the same,","Yet knowing how way leads on to way,","I doubted if I should ever come back."]})
  ]}
 ], boss:[
   M(STRUCT,"Which describes the form?","Four five-line stanzas rhyming ABAAB",["A sonnet","Five quatrains rhyming ABAB","Twelve quatrains rhyming ABCB"],"Four quintains, ABAAB.","",{t:2}),
@@ -523,7 +525,7 @@ const LEVELS = [
   T(STRUCT,"The poem is mostly in iambic ____ (four beats a line).",["tetrameter"],"Tetra = four.","",{t:2}),
   M(INTERP,"\"Sorry I could not travel both / And be one traveler\" means...","He wishes he could take both, but one person can only take one",["He is sorry he got lost","He is travelling with a friend","He dislikes travelling"],"You can live only one life.","",{t:1}),
   M(TONE,"The tone of the poem is best described as...","Reflective and quietly ironic",["Angry and bitter","Mournful and despairing","Silly"],"He looks back thoughtfully.","",{t:4}),
-  S(ESSAY,"Explain the irony in the poem.",[["same","equal","equally","fair"],["less","claim","later","story","difference","telling"]],"The speaker admits the two roads were worn really about the same, yet he says he will later claim he took the one less traveled by and that it made all the difference.","Same roads vs the story he will tell.","",{t:3})
+  S(ESSAY,"Explain the irony in the poem.",[["same","equal","equally","fair"],["less","claim","later","story","difference","telling"]],"The speaker admits the two roads were worn really about the same, yet he says he will later claim he took the one less traveled by and that it made all the difference.","Same roads vs the story he will tell.","",{t:3,ex:["Had worn them really about the same,","I shall be telling this with a sigh","I took the one less traveled by,","And that has made all the difference."]})
 ]},
 
 /* ---------- LEVEL 4: NOT IN A SILVER CASKET COOL WITH PEARLS ---------- */
@@ -589,7 +591,7 @@ const LEVELS = [
   M(INTERP,"How is the speaker different from \"other girls\"?","She gives her love openly instead of locking it away",["She is richer","She refuses to love","She sends a ring"],"Other girls gave love locked with the key withheld.","Open vs locked."),
   M(TONE,"Which words best describe the tone?","Sincere and tender",["Bitter and cruel","Sad and mournful","Angry"],"A warm, honest declaration.","It is a love poem."),
   M(THEME,"Why does she compare herself to a child at the end?","To show her love is innocent, eager and holds nothing back",["Because she is very young","To mock her lover","Because she is lost"],"Children offer gifts openly and joyfully.","How do children share?"),
-  S(ESSAY,"What kind of love does the speaker offer?",[["open","free","honest","sincere","unconditional","simple"],["not","without","instead","jewel","casket","hidden","lock","gift"]],"She offers open, honest, unconditional love given freely in the open hand, not locked away like jewels or bound by empty vows.","Open and honest, not hidden like treasure.","Compare the casket and the open hand.")
+  S(ESSAY,"What kind of love does the speaker offer?",[["open","free","honest","sincere","unconditional","simple"],["not","without","instead","jewel","casket","hidden","lock","gift"]],"She offers open, honest, unconditional love given freely in the open hand, not locked away like jewels or bound by empty vows.","Open and honest, not hidden like treasure.","Compare the casket and the open hand.",{ex:["Love in the open hand"]})
  ]}
 ], boss:[
   M(STRUCT,"Which describes the form?","A Shakespearean sonnet rhyming ABAB CDCD EFEF GG",["A ballad rhyming ABCB","An elegy in quatrains rhyming ABAB","Four quintains rhyming ABAAB"],"14 lines, three quatrains and a couplet.","",{t:1}),
@@ -603,7 +605,7 @@ const LEVELS = [
   T(FILL,"*Semper fidelis* means \"always ____\".",["faithful","loyal"],"Always faithful.","",{t:2}),
   M(INTERP,"The ring's \"drop of mischief\" suggests that conventional love can...","Hide harm or deceit",["Cure illness","Make you rich","Last for ever"],"A poison ring.","",{t:2}),
   M(TONE,"The ending is...","Joyful and playful",["Bitter","Tragic","Frightened"],"She calls out like a happy child.","",{t:3}),
-  S(ESSAY,"How does Millay use contrast in the poem?",[["casket","jewel","pearl","ring","rich","costly","lock","silver"],["open","cowslip","apple","simple","child","natural","free"]],"She contrasts costly, locked-away gifts (a silver casket of pearls, a ring hiding poison) with simple, open ones (cowslips in a hat, apples in a skirt) to show that her love is honest and freely given.","Costly and hidden vs simple and open.","",{t:2})
+  S(ESSAY,"How does Millay use contrast in the poem?",[["casket","jewel","pearl","ring","rich","costly","lock","silver"],["open","cowslip","apple","simple","child","natural","free"]],"She contrasts costly, locked-away gifts (a silver casket of pearls, a ring hiding poison) with simple, open ones (cowslips in a hat, apples in a skirt) to show that her love is honest and freely given.","Costly and hidden vs simple and open.","",{t:2,ex:["Love in the open hand","cowslips in a hat","apples in her skirt"]})
 ]}
 ];
 
@@ -1046,6 +1048,13 @@ const onMap = () => !S_.session || paused;
 const meter = (pct, label) => `<div class="bar" role="progressbar" aria-label="${label}" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>`;
 
 const verseHTML = ls => `<blockquote class="verse">${ls.map(esc).join("<br>")}</blockquote>`;
+const poemSourceHTML = q => {
+  const poem = LEVELS[q.level];
+  return `<span class="poem-source">Poem: ${esc(poem.name)} (${esc(poem.poet)})</span>`;
+};
+const questionExtractHTML = q => q.ex
+  ? `<p class="extract-label small muted">Relevant extract</p>${verseHTML(q.ex)}`
+  : "";
 function lessonHTML(lines) {
   let out = "", code = [], list = [], verse = [];
   const codeLine = l => {
@@ -1203,8 +1212,8 @@ function levelHTML(li) {
     <ul>${poem}${missions}${boss}</ul></div>`;
 }
 function title(s) {
-  if (s.mode === "mission") return `Level ${s.level + 1} · Mission ${s.mission + 1}: ${LEVELS[s.level].missions[s.mission].title}`;
-  if (s.mode === "boss") return `Level ${s.level + 1} Boss Battle`;
+  if (s.mode === "mission") return `Level ${s.level + 1} · ${LEVELS[s.level].name} · Mission ${s.mission + 1}: ${LEVELS[s.level].missions[s.mission].title}`;
+  if (s.mode === "boss") return `Level ${s.level + 1} · ${LEVELS[s.level].name} · Boss Battle`;
   if (s.mode === "final") return "Final Boss: The Chief Examiner";
   if (s.mode === "exam") return "Final Mock Examination";
   return "Revision Arena";
@@ -1262,8 +1271,8 @@ function questionHTML(s) {
   if (st.status === "right") fb += note("good", `${ICON.check}Correct${st.gain ? `, +${st.gain} XP` : ". XP already earned for this one"}`, `<p>${fmt(q.why)}</p>${q.type === "short" ? `<p class="small muted">Model answer: ${fmt(q.model)}</p>` : ""}${st.note ? `<p class="small warn-text">${fmt(st.note)}</p>` : ""}`);
   if (st.status === "wrong") fb += note("bad", ICON.cross + "Incorrect", `<p>Correct answer: <b>${fmt(answerText(q))}</b></p><p>${fmt(q.why)}</p><p class="small muted">This topic will come back later.</p>${q.type === "short" ? `<p><button type="button" data-act="selfmark" data-i="${s.i}">My answer means the same (+5 XP)</button></p>` : ""}`);
   if (st.status === "locked") fb += note("", ICON.lock + "Answer locked in", `<p>Marks are revealed at the end.</p>`);
-  const panel = `<p class="meta"><span>${esc(sentence(q.kind))}</span>${isReview ? `<span class="review">Review</span>` : ""}</p>
-    ${q.ex ? verseHTML(q.ex) : ""}<form id="form" autocomplete="off" novalidate>${input}</form>`;
+  const panel = `<p class="meta">${poemSourceHTML(q)}<span>${esc(sentence(q.kind))}</span>${isReview ? `<span class="review">Review</span>` : ""}</p>
+    ${questionExtractHTML(q)}<form id="form" autocomplete="off" novalidate>${input}</form>`;
   const actions = open
     ? `<button type="submit" form="form" class="primary" id="submit">Submit</button>` +
       (test ? `<span class="small muted">No hints in this test</span>` : st.hinted ? `<span class="small muted">Hint shown</span>` : `<button type="button" class="link" data-act="hint">Hint</button>`)
@@ -1274,9 +1283,9 @@ function missedHTML(s) {
   return s.results.map((r, i) => {
     const q = Q[r.id];
     if (r.ok && !r.self) return "";
-    if (r.self) return `<div class="miss self"><div class="q"><b>Q${i + 1}.</b> ${fmt(q.q)}</div><div class="small muted">Counted as correct by you</div></div>`;
+    if (r.self) return `<div class="miss self"><p class="meta">${poemSourceHTML(q)}</p>${questionExtractHTML(q)}<div class="q"><b>Q${i + 1}.</b> ${fmt(q.q)}</div><div class="small muted">Counted as correct by you</div></div>`;
     const given = Array.isArray(r.given) ? r.given.join(" , ") : r.given;
-    return `<div class="miss">${q.ex ? verseHTML(q.ex) : ""}<div class="q"><b>Q${i + 1}.</b> ${fmt(q.q)}</div>
+    return `<div class="miss"><p class="meta">${poemSourceHTML(q)}</p>${questionExtractHTML(q)}<div class="q"><b>Q${i + 1}.</b> ${fmt(q.q)}</div>
       <div class="small">Your answer: <code translate="no">${esc(given)}</code></div>
       <div class="small">Correct answer: <b>${fmt(answerText(q))}</b></div>
       <div class="small muted">${fmt(q.why)} (${esc(topicName(q.topic))})</div>

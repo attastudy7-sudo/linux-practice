@@ -1,0 +1,119 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;1,400&family=STIX+Two+Text:wght@400&display=swap");
+
+:root {
+  color-scheme: light;
+  --ui: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --verse: "IBM Plex Serif", Georgia, serif;
+  --math: "STIX Two Text", "Cambria Math", Cambria, Georgia, serif;
+  --fs-s: .875rem;
+  --fs-m: 1rem;
+  --fs-l: 1.25rem;
+  --fs-xl: 2rem;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --r: 8px;
+  --accent: light-dark(#14734d, #34d399);
+  --accent-hover: light-dark(#0d5f3d, #6ee7b7);
+  --on-accent: light-dark(#ffffff, #04241a);
+}
+
+:root,
+:root[data-theme="light"] {
+  --bg: #f3f5fa;
+  --surface: #ffffff;
+  --raised: #e8edf7;
+  --text: #192541;
+  --muted: #586887;
+  --green: #176b48;
+  --on-green: #ffffff;
+  --red: #a63243;
+  --amber: #80560b;
+  --focus: #1d4ed8;
+  --field: #ffffff;
+  --edge: #c9d2e3;
+  --gold: #a9822f;
+  --good-bg: #e6efe2;
+  --good-edge: #bcd3b8;
+  --bad-bg: #f6e2dc;
+  --bad-edge: #e2bcb3;
+  --warn-bg: #f5e9cc;
+  --warn-edge: #e0cb98;
+  --shade: rgba(25, 37, 65, .45);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a1128;
+  --surface: #131c39;
+  --raised: #1d2850;
+  --text: #e8edfb;
+  --muted: #a9b6d6;
+  --green: #34d399;
+  --on-green: #04241a;
+  --red: #fca5a5;
+  --amber: #fbbf24;
+  --focus: #7cb7ff;
+  --field: #060b1c;
+  --edge: #6675a8;
+  --gold: #fbbf24;
+  --good-bg: #0f2b36;
+  --good-edge: #24515c;
+  --bad-bg: #2a1a30;
+  --bad-edge: #59374f;
+  --warn-bg: #2a2523;
+  --warn-edge: #655129;
+  --shade: rgba(3, 6, 18, .72);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font: var(--fs-m)/1.6 var(--ui);
+  overflow-wrap: break-word;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: var(--ui);
+}
+
+button {
+  min-height: 44px;
+  padding: var(--s2) var(--s4);
+  border: 1px solid transparent;
+  border-radius: var(--r);
+  background: var(--raised);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+}
+
+button:hover {
+  border-color: var(--edge);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}

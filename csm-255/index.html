@@ -6,28 +6,14 @@
 <meta name="theme-color" content="#0a1128">
 <title>LINUX QUEST: Rise of the Terminal Master</title>
 <link rel="icon" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/theme.css">
 <style>
-:root{
-  color-scheme:dark;
-  --bg:#0a1128;--surface:#131c39;--raised:#1d2850;--text:#e8edfb;--muted:#a9b6d6;--green:#34d399;
-  --red:#fca5a5;--amber:#fbbf24;--focus:#7cb7ff;
-  --field:#060b1c;--edge:#6675a8;--on-green:#04241a;
-  --sans:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif;
-  --mono:"IBM Plex Mono",Consolas,"Cascadia Mono",Menlo,monospace;
-  --fs-s:.875rem;--fs-m:1rem;--fs-l:1.25rem;--fs-xl:2rem;
-  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;
-  --r:8px;
-}
-*{box-sizing:border-box}
 [hidden]{display:none!important}
-html{background:var(--bg);-webkit-tap-highlight-color:transparent}
 @media(pointer:fine){html{overscroll-behavior:none}}
 html:has(dialog[open]){overflow:hidden}
 #main{scroll-margin-top:var(--s4)}
-body{margin:0;color:var(--text);font:var(--fs-m)/1.6 var(--sans);overflow-wrap:break-word}
+body{overflow-wrap:break-word}
 .wrap{max-width:calc(720px + 2 * var(--s4));margin:0 auto;padding:var(--s5) max(var(--s4),env(safe-area-inset-right)) var(--s7) max(var(--s4),env(safe-area-inset-left))}
 body[data-screen=focus] .wrap{max-width:calc(70ch + 2 * var(--s4))}
 h1,h2,h3{margin:0;line-height:1.3;font-weight:600;text-wrap:balance}
@@ -57,8 +43,8 @@ button:hover{border-color:var(--edge)}
 button:active{transform:scale(.98)}
 button[aria-disabled=true]{cursor:not-allowed;color:var(--muted);transform:none}
 button[aria-disabled=true]:hover{border-color:transparent}
-button.primary{background:var(--green);color:var(--on-green);font-weight:600}
-button.primary:hover{background:#6ee7b7;border-color:transparent}
+button.primary{background:var(--accent);color:var(--on-accent);font-weight:600}
+button.primary:hover{background:var(--accent-hover);border-color:transparent}
 button.link{background:none;border:0;padding:var(--s1);color:var(--muted);text-decoration:underline;text-underline-offset:3px;min-height:32px}
 button.link:hover{color:var(--text)}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
@@ -69,6 +55,7 @@ button.link:hover{color:var(--text)}
 
 /* map header: title and the single status row */
 .top{margin-bottom:var(--s6)}
+.all-courses{display:inline-block;margin-bottom:var(--s2);color:var(--accent);font-size:var(--fs-s)}
 .status{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);align-items:center;margin:var(--s4) 0 var(--s2)}
 #hud{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);flex:1;min-width:0;font-size:var(--fs-s);color:var(--muted);font-variant-numeric:tabular-nums}
 #hud b{color:var(--text);font-weight:600}
@@ -135,11 +122,11 @@ input:disabled,textarea:disabled{border-color:var(--raised);opacity:1;-webkit-te
 .note{border-radius:var(--r);background:var(--surface);padding:var(--s3) var(--s4)}
 .note p{margin:var(--s2) 0 0}
 .note>b:first-child{display:inline-flex;gap:var(--s2);align-items:center}
-.note.good{background:#0f2b36}
+.note.good{background:var(--good-bg);border:1px solid var(--good-edge)}
 .note.good>b:first-child{color:var(--green)}
-.note.bad{background:#2a1a30}
+.note.bad{background:var(--bad-bg);border:1px solid var(--bad-edge)}
 .note.bad>b:first-child{color:var(--red)}
-.note.warn{background:#2a2523}
+.note.warn{background:var(--warn-bg);border:1px solid var(--warn-edge)}
 .note.warn>b:first-child{color:var(--amber)}
 .note code{background:var(--field)}
 #actions:not(:empty){display:flex;gap:var(--s3) var(--s5);flex-wrap:wrap;align-items:center;padding-top:var(--s4)}
@@ -159,7 +146,7 @@ input:disabled,textarea:disabled{border-color:var(--raised);opacity:1;-webkit-te
 
 /* progress drawer */
 dialog{position:fixed;inset:0 0 0 auto;margin:0;padding:0;border:0;width:min(420px,100%);max-width:100%;height:100%;max-height:100%;background:var(--surface);color:var(--text);overflow-y:auto;overscroll-behavior:contain}
-dialog::backdrop{background:rgba(3,6,18,.72)}
+dialog::backdrop{background:var(--shade)}
 .sheet{min-height:100%;padding:var(--s4) max(var(--s5),env(safe-area-inset-right)) max(var(--s6),env(safe-area-inset-bottom)) var(--s5)}
 .sheet .head{position:sticky;top:0;background:var(--surface);display:flex;justify-content:space-between;align-items:center;padding:var(--s2) 0;z-index:1}
 .sheet h3{margin-top:var(--s6)}
@@ -181,7 +168,7 @@ dialog::backdrop{background:rgba(3,6,18,.72)}
 @media(max-width:600px){
   .wrap{padding-top:var(--s4)}
   .top{position:relative}
-  #progressBtn{position:absolute;top:0;right:0}
+  .status .row{position:absolute;top:0;right:0;flex-direction:column;align-items:flex-end}
   .top h1,.top .sub{padding-right:7rem}
   #hud{column-gap:var(--s3)}
   #hud span:first-child{flex-basis:100%}
@@ -205,15 +192,16 @@ dialog::backdrop{background:rgba(3,6,18,.72)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body data-screen="map">
+<body style="--accent:light-dark(#14734d,#34d399);--accent-hover:light-dark(#0d5f3d,#6ee7b7);--on-accent:light-dark(#fff,#04241a)" data-screen="map">
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
   <header class="top" id="top">
+    <a class="all-courses" href="../index.html">All courses</a>
     <h1 translate="no">Linux Quest</h1>
     <p class="sub">Rise of the Terminal Master</p>
     <div class="status">
       <div id="hud"></div>
-      <button type="button" id="progressBtn" data-act="progress" aria-haspopup="dialog">Progress</button>
+      <div class="row"><button type="button" id="themeBtn" data-act="theme"></button><button type="button" id="progressBtn" data-act="progress" aria-haspopup="dialog">Progress</button></div>
     </div>
     <div id="overall"></div>
   </header>
@@ -1449,7 +1437,7 @@ function render() {
   const map = onMap();
   document.body.dataset.screen = map ? "map" : "focus";
   $("top").hidden = !map; $("focusbar").hidden = map; $("levels").hidden = !map;
-  renderHeader(); renderPanel(); renderLevels(); renderStats();
+  renderHeader(); renderPanel(); renderLevels(); renderStats(); window.syncCoursesTheme();
 }
 
 /* ===================== EVENTS ===================== */
@@ -1550,6 +1538,7 @@ document.addEventListener("click", e => {
     case "final": startFinal(); focusPrimary(); break;
     case "exam": startExam(); focusPrimary(); break;
     case "progress": openProgress(); break;
+    case "theme": window.toggleCoursesTheme(); render(); break;
     case "close-progress": drawer.close(); break;
     case "revise": drawer.close(); startRevision(); focusPrimary(); break;
     case "begin": S_.session.phase = "q"; save(); render(); focusPrimary(); goToPanel(); break;

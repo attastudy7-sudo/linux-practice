@@ -6,7 +6,7 @@ A single study site for the semester's courses. Choose a course from the home pa
 
 | Course | Title | Status |
 | --- | --- | --- |
-| CSM 251 | Digital Electronics | Coming soon |
+| CSM 251 | Digital Electronics — Basic Electronics Midsem 2024 | Live |
 | CSM 255 | Opensource Operating Systems — Linux Quest | Live |
 | CSM 265 | Ethical and Legal Implications of Computing | Coming soon |
 | CSM 273 | Linear Algebra — Linear Algebra Quest | Live |

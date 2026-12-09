@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EE 152 Basic Electronics — Midsem 2024 Practice</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#000;font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:700px;margin:0 auto;padding:32px 20px 80px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid #ddd;padding-bottom:14px;margin-bottom:32px}
+header h1{margin:0;font-size:15px;font-weight:600}
+header .sub{display:block;font-weight:400;color:#666;font-size:13px}
+#progress{font-size:14px;color:#444;white-space:nowrap;font-variant-numeric:tabular-nums}
+.passage{border-left:2px solid #ddd;padding:2px 0 2px 16px;margin:0 0 28px;color:#222}
+.passage p{margin:0 0 8px}
+.passage .label{font-weight:600}
+figure{margin:16px 0 8px;text-align:center}
+figure svg{max-width:100%;height:auto}
+figcaption{font-size:13px;color:#555;margin-top:4px}
+.q{font-size:17px;margin:0 0 18px}
+.q .n{font-weight:600;margin-right:6px}
+ul.opts{list-style:none;margin:0 0 20px;padding:0}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-top:1px solid #e6e6e6;padding:11px 4px;font:inherit;color:inherit;cursor:pointer;min-height:44px}
+li:last-child .opt{border-bottom:1px solid #e6e6e6}
+.opt:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #000;outline-offset:2px}
+.radio{flex:none;width:16px;height:16px;border:1.5px solid #000;border-radius:50%;margin-top:5px;position:relative}
+.opt[aria-checked=true] .radio::after{content:"";position:absolute;inset:3px;background:#000;border-radius:50%}
+.letter{flex:none;width:1.2em;color:#555}
+.otext{flex:1;min-width:0}
+.mark{flex:none;font-size:13px;min-width:4.5em;text-align:right;padding-top:2px}
+.opt.good{background:#f3faf4}.opt.good .mark{color:#1a7f37}
+.opt.bad{background:#fdf3f3}.opt.bad .mark{color:#b42318}
+.locked .opt{cursor:default}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+button.btn{font:inherit;font-size:15px;background:#fff;color:#000;border:1px solid #000;padding:9px 16px;min-height:44px;cursor:pointer;border-radius:3px}
+button.btn.quiet{border-color:#bbb;color:#333}
+button.btn:disabled{opacity:.35;cursor:default}
+.hint{font-size:14px;color:#666;min-height:22px;margin:4px 0 12px}
+.expl{border-top:1px solid #ddd;margin-top:20px;padding-top:16px}
+.expl h2{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:#555;margin:0 0 8px}
+.expl p{margin:0 0 10px}
+.expl ol{margin:0 0 10px;padding-left:22px}
+.expl li{margin-bottom:6px}
+.expl .note{color:#555;font-size:14px}
+nav.nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
+details{margin-top:36px;font-size:14px;color:#555}
+summary{cursor:pointer;min-height:32px}
+.jump{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:4px;margin-top:10px}
+.jump button{font:inherit;font-size:13px;background:none;border:1px solid #e0e0e0;color:#555;padding:6px 0;min-height:36px;cursor:pointer;border-radius:3px}
+.jump button.cur{border-color:#000;color:#000;font-weight:600}
+.jump button.ok{color:#1a7f37}.jump button.no{color:#b42318}.jump button.peek{color:#888;text-decoration:line-through}
+.summary h2{font-size:20px;margin:0 0 4px}
+.score{font-size:44px;font-weight:600;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+.summary p{color:#444;margin:4px 0}
+[hidden]{display:none!important}
+@media(max-width:480px){.wrap{padding:20px 16px 64px}.mark{min-width:3.6em}.q{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>EE 152 Basic Electronics<span class="sub">Midsemester Examination, June 2024 · Set A · practice</span></h1>
+    <div id="progress" aria-live="polite"></div>
+  </header>
+  <main id="app"></main>
+  <details id="jumpbox"><summary>Jump to question</summary><div class="jump" id="jump"></div></details>
+</div>
+
+<script>
+/* ---------- Figures (redrawn as inline SVG) ---------- */
+const STROKE='stroke="#000" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+const FIG1=`<svg viewBox="0 0 470 220" width="470" role="img" aria-label="Half-wave rectifier: AC source, diode D1 in series with load resistor R_L = 800 ohms">
+<g ${STROKE}>
+<circle cx="70" cy="110" r="30"/><path d="M52 110 q9 -16 18 0 t18 0"/>
+<path d="M70 80 V40 H165 M215 40 H330 V75 M330 145 V190 H70 V140"/>
+<path d="M165 25 V55 L195 40 Z" fill="#000"/><path d="M198 26 V54"/>
+<path d="M330 75 l-12 6 24 12 -24 12 24 12 -24 12 12 6"/>
+</g>
+<g font-family="Inter,system-ui,sans-serif" font-size="17" fill="#000">
+<text x="178" y="20" text-anchor="middle">D1</text>
+<text x="112" y="116">V<tspan font-size="12" dy="3">in</tspan><tspan dy="-3"> = 50 sin ωt</tspan></text>
+<text x="352" y="118">R<tspan font-size="12" dy="3">L</tspan><tspan dy="-3"> = 800 Ω</tspan></text>
+</g></svg>`;
+const FIG2=`<svg viewBox="0 0 480 220" width="480" role="img" aria-label="12 V battery in series with diodes D1 (silicon) and D2 (germanium) and a 5000 ohm load">
+<g ${STROKE}>
+<path d="M60 50 H105 M240 50 H340 V80 M340 150 V190 H60 V135 M60 95 V50"/>
+<path d="M35 95 H85 M48 113 H72 M35 128 H85" stroke-width="2"/>
+<path d="M60 128 V135"/><path d="M60 95 V90"/>
+<path d="M105 35 V65 L135 50 Z" fill="#000"/><path d="M138 36 V64"/>
+<path d="M160 50 H175"/>
+<path d="M175 35 V65 L205 50 Z" fill="#000"/><path d="M208 36 V64"/><path d="M208 50 H240"/>
+<path d="M340 80 l-12 6 24 12 -24 12 24 12 -24 12 12 6"/>
+</g>
+<g font-family="Inter,system-ui,sans-serif" font-size="17" fill="#000">
+<text x="122" y="28" text-anchor="middle">D1</text><text x="192" y="28" text-anchor="middle">D2</text>
+<text x="14" y="118" >12 V</text>
+<text x="362" y="122">R<tspan font-size="12" dy="3">L</tspan><tspan dy="-3"> = 5000 Ω</tspan></text>
+</g></svg>`;
+const FIG3=`<svg viewBox="0 0 640 230" width="640" role="img" aria-label="Half-wave rectifier with transformer: sinusoidal input, transformer, diode D1, load resistor, and half-wave output waveform">
+<g ${STROKE}>
+<path d="M30 20 V210" stroke-width="1.2"/><path d="M30 115 H165" stroke-width="1.2"/>
+<path d="M30 40 H80 M30 190 H80" stroke-width="1" stroke-dasharray="3 3"/>
+<path d="M30 115 C45 115 50 40 65 40 S85 190 100 190 S120 40 135 40 S150 115 160 115" stroke-width="1.6"/>
+<circle cx="182" cy="75" r="3"/><circle cx="182" cy="165" r="3"/>
+<path d="M185 75 H205 V90 M185 165 H205 V150"/>
+<path d="M205 90 c14 0 14 8 0 8 s14 8 0 8 14 8 0 8 14 8 0 8 14 8 0 8 14 8 0 8"/>
+<path d="M270 90 c-14 0 -14 8 0 8 s-14 8 0 8 -14 8 0 8 -14 8 0 8 -14 8 0 8 -14 8 0 8" stroke-width="1.4"/>
+<path d="M235 78 V150" stroke-width="1.4"/><path d="M240 78 V150" stroke-width="1.4"/>
+<path d="M270 90 V75 H300 M340 75 H380 V90 M380 140 V165 H205"/>
+<path d="M300 62 V88 L322 75 Z" fill="#000"/><path d="M325 62 V88"/><path d="M322 75 H340"/>
+<path d="M380 90 l-9 5 18 10 -18 10 18 10 -18 10 9 5"/>
+<path d="M440 20 V210" stroke-width="1.2"/><path d="M440 190 H620" stroke-width="1.2"/>
+<path d="M440 40 H620" stroke-width="1" stroke-dasharray="3 3"/>
+<path d="M440 190 C455 190 465 40 480 40 S495 190 505 190 M520 190 C535 190 545 40 560 40 S575 190 585 190" stroke-width="1.6"/>
+</g>
+<g font-family="Inter,system-ui,sans-serif" font-size="24" fill="#000">
+<text x="38" y="14">v<tspan font-size="16" dy="3">s</tspan></text><text x="146" y="132">t</text>
+<text x="38" y="40">+V<tspan font-size="16" dy="3">m</tspan></text><text x="36" y="208">−V<tspan font-size="16" dy="3">m</tspan></text>
+<text x="311" y="52" text-anchor="middle">D1</text><text x="398" y="125">R<tspan font-size="16" dy="3">L</tspan></text>
+<text x="448" y="14">v<tspan font-size="16" dy="3">o</tspan></text><text x="624" y="186" text-anchor="end">t</text>
+</g></svg>`;
+
+/* ---------- Shared passages ---------- */
+const P={
+ p8:{html:`<p><span class="label">Questions 8 and 9:</span> An intrinsic silicon bar is 8mm long and has a rectangular cross-section $80\\times100\\,(\\mu\\mathrm{m})^2$. Given that the resistivity of intrinsic silicon at 300K is $4.6\\times10^{3}\\ \\Omega\\cdot\\mathrm{m}$</p>`},
+ p11:{fig:FIG1,cap:'Figure 1',html:`<p><span class="label">Questions 11–14:</span> A crystal diode having internal resistance $r_f=20\\ \\Omega$ is used for half wave rectification as shown in fig 1. If the applied voltage $v=50\\sin\\omega t$ at a frequency of 50Hz and load resistance $R_L=800\\ \\Omega$. Find</p>`},
+ p15:{html:`<p><span class="label">Questions 15 and 16:</span> A rod of intrinsic silicon is 1 cm long and has a diameter of 1 mm. At room temperature, the intrinsic concentration in the silicon is $n_i=1.5\\times10^{16}\\ \\mathrm{per}\\ \\mathrm{m}^3$. The electron and hole mobilities are $\\mu_e=0.13\\ \\mathrm{m^2V^{-1}s^{-1}}$ and $\\mu_h=0.05\\ \\mathrm{m^2V^{-1}s^{-1}}$.</p>`},
+ p18:{fig:FIG2,cap:'Figure 2',html:`<p><span class="label">Questions 18 and 19:</span> Two actual diodes D1 and D2 made of silicon and germanium semiconductor materials respectively are connected in the circuit in figure 2 below. The source voltage is 12V and the load resistance is 5000 ohms. Assuming only the internal resistances of the diodes to be negligible, find</p>`},
+ p23:{fig:FIG3,cap:'Figure 3',html:`<p>For the half-wave rectifier shown in Figure 3, the load resistance $R_L$ is $100\\ \\Omega$ and the peak voltage at the secondary terminal of the transformer is 300V. Assume the diode to be ideal. Use the above information to answer <span class="label">questions 23-25</span></p>`,
+  note:`The printed figure labels the input peak as ±200; the question text says 300 V, so the working below uses $V_m=300\\ \\mathrm{V}$.`},
+ p26:{html:`<p>A half-wave rectifier is used to supply 50V d.c. to a resistive load of $800\\ \\Omega$. The diode has an internal resistance of $25\\ \\Omega$. Assume the diode forward voltage to be zero and use the information to answer <span class="label">questions 26-30</span></p>`}
+};
+
+/* ---------- Questions: ans = index 0..4 (a..e) ---------- */
+const Q=[
+{t:`The ripple frequency of a half-wave rectifier circuit is`,o:[`half that of the input ac voltage`,`equal to that of the input ac voltage`,`twice that of the input ac voltage`,`thrice that of the input ac voltage`,`none of the above`],a:1,
+ e:`<p>A half-wave rectifier produces exactly one output pulse per input cycle, so the ripple frequency equals the input frequency. (A full-wave rectifier is the one that doubles it, option c.)</p>`},
+{t:`Peak inverse voltage for a diode is the`,o:[`maximum voltage that can be applied across the diode in the non-conducting direction`,`minimum voltage in the reverse direction`,`voltage corresponding to rated maximum voltage`,`maximum voltage that can be applied across the diode in the conducting direction`,`None of the above`],a:0,
+ e:`<p>PIV is the largest reverse (non-conducting) voltage the diode can withstand without breaking down. Option d describes the conducting direction, which is limited by current, not PIV.</p>`},
+{t:`An ideal diode`,o:[`Should have zero resistance in the forward bias as well as in the reverse bias`,`Should have an infinitely large resistance in the forward bias and zero resistance in the reverse bias`,`Should have infinitely large resistance in forward as well as reverse bias`,`Should have zero resistance in forward bias and an infinitely large resistance in reverse bias`,`None of the above`],a:3,
+ e:`<p>An ideal diode is a perfect switch: a short circuit when forward biased and an open circuit when reverse biased. Option b has the two cases swapped.</p>`},
+{t:`Which of the following is a property of the forbidden band of a semiconductor?`,o:[`It has relatively high energy compared to that of conductors and insulators.`,`It has relatively low energy compared to that of conductors and insulators`,`It has theoretically zero energy.`,`Magnitude of the energy is between that of conductors and insulators.`,`None of the above`],a:3,
+ e:`<p>A semiconductor's energy gap is larger than that of a conductor (≈ zero, bands overlap) and smaller than that of an insulator, so it lies in between (about $1.1\\ \\mathrm{eV}$ for silicon). Option a describes an insulator-like gap.</p>`},
+{t:`The amount of time between the creation and disappearance of a free electron is`,o:[`Recombination time`,`Lifetime`,`Propagation time`,`Bonding time`,`None of the above`],a:1,
+ e:`<p>The time a free electron exists between generation and recombination is its <em>lifetime</em>. "Recombination time" is not the standard term for this quantity.</p>`},
+{t:`A silicon sample ‘A’ is doped with $10^{18}$ atoms/cm$^{3}$ of Boron. Another sample ‘B’ of identical dimensions is doped with $10^{18}$ atoms/cm$^{-3}$ of Phosphorus. The ratio of electron to hole mobility is 1/3. The ratio of conductivity of the sample A to B is`,o:[`$2/3$`,`$3/2$`,`$3$`,`$1/3$`,`$3/4$`],a:2,
+ e:`<ol><li>Boron is trivalent, so A is p-type: $\\sigma_A\\approx q\\,p\\,\\mu_h$ with $p\\approx 10^{18}$.</li><li>Phosphorus is pentavalent, so B is n-type: $\\sigma_B\\approx q\\,n\\,\\mu_e$ with $n\\approx 10^{18}$.</li><li>Equal doping, so $\\dfrac{\\sigma_A}{\\sigma_B}=\\dfrac{\\mu_h}{\\mu_e}=\\dfrac{1}{1/3}=3.00$.</li></ol><p>Option <b>c</b>.</p>`},
+{t:`The output RMS value of a half-wave rectifier current is 10 A. What would be its DC output voltage <i>in volts</i> if the rectifier is connected to a load of 20 ohms`,o:[`$400/\\pi$`,`$20/\\pi$`,`$14.14/\\pi$`,`$10/\\pi$`,`$30/\\pi$`],a:0,
+ e:`<ol><li>For a half-wave rectifier, $I_{rms}=\\dfrac{I_m}{2}$, so $I_m=2\\times10=20\\ \\mathrm{A}$.</li><li>$I_{dc}=\\dfrac{I_m}{\\pi}=\\dfrac{20}{\\pi}\\ \\mathrm{A}$.</li><li>$V_{dc}=I_{dc}R_L=\\dfrac{20}{\\pi}\\times20=\\dfrac{400}{\\pi}\\ \\mathrm{V}\\approx127.32\\ \\mathrm{V}$.</li></ol><p>Option <b>a</b>.</p>`},
+{p:'p8',t:`Find the conductivity of the silicon bar`,o:[`$0.22\\times10^{-3}$`,`$1.92\\times10^{-3}$`,`$0.43\\times10^{-3}$`,`$0.54\\times10^{-3}$`,`None of the above`],a:0,
+ e:`<p>Conductivity is the reciprocal of resistivity.</p><ol><li>$\\sigma=\\dfrac{1}{\\rho}$</li><li>$\\sigma=\\dfrac{1}{4.6\\times10^{3}}=2.17\\times10^{-4}\\ \\mathrm{S/m}$</li><li>$=0.22\\times10^{-3}\\ \\mathrm{S/m}$ (2 d.p.)</li></ol><p>Option <b>a</b>.</p>`},
+{p:'p8',t:`Find the voltage across the bar <i>(in volts)</i> when a steady state current of $2\\ \\mu\\mathrm{A}$ flows through`,o:[`$6.13\\times10^{3}$`,`$4.60\\times10^{3}$`,`$9.2\\times10^{3}$`,`$1.53\\times10^{3}$`,`None of the above`],a:2,
+ e:`<ol><li>Cross-section: $A=80\\ \\mu\\mathrm{m}\\times100\\ \\mu\\mathrm{m}=8\\times10^{-9}\\ \\mathrm{m^2}$; length $L=8\\times10^{-3}\\ \\mathrm{m}$.</li><li>$R=\\dfrac{\\rho L}{A}=\\dfrac{4.6\\times10^{3}\\times8\\times10^{-3}}{8\\times10^{-9}}=4.60\\times10^{9}\\ \\Omega$.</li><li>$V=IR=2\\times10^{-6}\\times4.60\\times10^{9}=9.20\\times10^{3}\\ \\mathrm{V}$.</li></ol><p>Option <b>c</b>. (Equivalent: $V=I/(\\sigma\\cdot A/L)$ using Q8's $\\sigma$.)</p>`},
+{t:`Which of the following is a reason for doping intrinsic semiconductors to form extrinsic semiconductors?`,o:[`To increase the tensile strength of the semiconductor.`,`To reduce the temperature of the intrinsic semiconductor.`,`To increase the temperature of the intrinsic semiconductor.`,`To increase and control conductivity levels for specific purposes.`,`None of the above`],a:3,
+ e:`<p>Doping adds a controlled number of donor or acceptor atoms, which raises and sets the carrier concentration and therefore the conductivity. It has nothing to do with mechanical strength or temperature.</p>`},
+{p:'p11',t:`The dc output voltage`,o:[`$30.56$`,`$17.35$`,`$15.27$`,`$15.52$`,`None of the above`],a:3,
+ e:`<p><b>Given:</b> $V_m=50\\ \\mathrm{V}$, $r_f=20\\ \\Omega$ (unit missing in the paper; $\\Omega$ assumed), $R_L=800\\ \\Omega$.</p><ol><li>$I_m=\\dfrac{V_m}{r_f+R_L}=\\dfrac{50}{820}=0.0610\\ \\mathrm{A}$ (0.060976 A unrounded).</li><li>$I_{dc}=\\dfrac{I_m}{\\pi}=\\dfrac{0.060976}{\\pi}=0.01941\\ \\mathrm{A}$.</li><li>$V_{dc}=I_{dc}R_L=0.01941\\times800=15.5273\\ \\mathrm{V}$.</li></ol><p>This is $15.53$ rounded, and $15.52$ truncated to 2 d.p. The paper's option d, $15.52$, is the truncated value, so it is taken as the match: option <b>d</b>.</p><p class="note">Assumption: the exam's answers appear to truncate rather than round (same pattern in Q27).</p>`},
+{p:'p11',t:`The rectification efficiency <i>in percent</i>`,o:[`$38.51$`,`$39.51$`,`$76.91$`,`$63.51$`,`None of the above`],a:4,
+ e:`<p>Reusing $I_m$, $I_{dc}$ from Q11.</p><ol><li>$I_{rms}=\\dfrac{I_m}{2}=\\dfrac{0.060976}{2}=0.030488\\ \\mathrm{A}$.</li><li>$P_{dc}=I_{dc}^2R_L=(0.01941)^2\\times800=0.3014\\ \\mathrm{W}$.</li><li>$P_{ac}=I_{rms}^2(r_f+R_L)=(0.030488)^2\\times820=0.7622\\ \\mathrm{W}$.</li><li>$\\eta=\\dfrac{P_{dc}}{P_{ac}}\\times100=\\dfrac{0.3014}{0.7622}\\times100=39.54\\%$.</li></ol><p>$39.54$ is not among a–d, so the answer is option <b>e</b>.</p><p class="note">Using the rounded textbook value $\\eta_{max}=40.5\\%$ gives $\\dfrac{40.5}{1+20/800}=39.51\\%$, which is option b. The exact calculation gives 39.54, so e is marked here. This one is worth checking against your lecturer's key.</p>`},
+{p:'p11',t:`The rms output voltage <i>in volts</i>`,o:[`$33.94$`,`$35.35$`,`$24$`,`$15.27$`,`None of the above`],a:4,
+ e:`<ol><li>From Q12, $I_{rms}=\\dfrac{I_m}{2}=0.030488\\ \\mathrm{A}$.</li><li>$V_{rms}=I_{rms}R_L=0.030488\\times800=24.39\\ \\mathrm{V}$.</li></ol><p>Option c ($24$) differs from $24.39$, so none of a–d matches: option <b>e</b>.</p>`},
+{p:'p11',t:`Find the rms output current <i>in amperes</i>`,o:[`$0.09$`,`$0.12$`,`$0.04$`,`$0.03$`,`None of the above`],a:3,
+ e:`<ol><li>$I_m=\\dfrac{50}{20+800}=0.060976\\ \\mathrm{A}$ (Q11).</li><li>$I_{rms}=\\dfrac{I_m}{2}=0.030488\\ \\mathrm{A}\\approx0.03\\ \\mathrm{A}$ (2 d.p.).</li></ol><p>Option <b>d</b>.</p>`},
+{p:'p15',t:`Calculate the conductivity of the silicon <i>in $\\mu\\mathrm{S/m}$</i>`,o:[`$232$`,`$433$`,`$344$`,`$443$`,`None of the above`],a:1,
+ e:`<ol><li>For an intrinsic semiconductor, $\\sigma=q\\,n_i(\\mu_e+\\mu_h)$, with $q=1.602\\times10^{-19}\\ \\mathrm{C}$.</li><li>$\\mu_e+\\mu_h=0.13+0.05=0.18\\ \\mathrm{m^2V^{-1}s^{-1}}$.</li><li>$\\sigma=1.602\\times10^{-19}\\times1.5\\times10^{16}\\times0.18=4.325\\times10^{-4}\\ \\mathrm{S/m}$.</li><li>$=432.54\\ \\mu\\mathrm{S/m}\\approx433\\ \\mu\\mathrm{S/m}$.</li></ol><p>Option <b>b</b> (the options are whole numbers, so $432.54$ rounds to $433$).</p>`},
+{p:'p15',t:`The resistance R of the rod.`,o:[`$29.1\\ \\mathrm{M\\Omega}$`,`$29.4\\ \\mathrm{M\\Omega}$`,`$21.9\\ \\mathrm{M\\Omega}$`,`$24.9\\ \\mathrm{M\\Omega}$`,`None of the above`],a:1,
+ e:`<ol><li>Area: $A=\\pi r^2=\\pi(0.5\\times10^{-3})^2=7.854\\times10^{-7}\\ \\mathrm{m^2}$; length $L=0.01\\ \\mathrm{m}$.</li><li>Using $\\sigma=4.325\\times10^{-4}\\ \\mathrm{S/m}$ from Q15: $R=\\dfrac{L}{\\sigma A}=\\dfrac{0.01}{4.325\\times10^{-4}\\times7.854\\times10^{-7}}$.</li><li>$R=2.944\\times10^{7}\\ \\Omega=29.44\\ \\mathrm{M\\Omega}\\approx29.4\\ \\mathrm{M\\Omega}$.</li></ol><p>Option <b>b</b>.</p>`},
+{t:`A pn junction acts as __________`,o:[`Controlled switch`,`Bidirectional switch`,`Unidirectional switch`,`All of the above`,`None of the above`],a:2,
+ e:`<p>A pn junction conducts in forward bias and blocks in reverse bias, so it passes current in one direction only: a unidirectional switch. It is not controlled by a third terminal (that would be a transistor/thyristor).</p>`},
+{p:'p18',t:`The Load current <i>in mA</i>`,o:[`$2.2$`,`$4.0$`,`$7.0$`,`$2.6$`,`$1.5$`],a:0,
+ e:`<p><b>Assumption:</b> Figure 2 gives no drop values, so standard ones are used: silicon $V_{D1}=0.7\\ \\mathrm{V}$ and germanium $V_{D2}=0.3\\ \\mathrm{V}$. Both diodes are forward biased and their internal resistances are negligible.</p><ol><li>Total diode drop: $0.7+0.3=1.0\\ \\mathrm{V}$.</li><li>$I_L=\\dfrac{12-1.0}{5000}=\\dfrac{11}{5000}=2.2\\times10^{-3}\\ \\mathrm{A}$.</li><li>$I_L=2.20\\ \\mathrm{mA}$.</li></ol><p>Option <b>a</b>.</p>`},
+{p:'p18',t:`The output voltage <i>in volts</i>`,o:[`$13$`,`$10$`,`$35$`,`$11$`,`$25$`],a:3,
+ e:`<p>With the same diode drops ($0.7\\ \\mathrm{V}+0.3\\ \\mathrm{V}$) as Q18:</p><ol><li>$V_{out}=V_L=I_LR_L=2.2\\times10^{-3}\\times5000=11.00\\ \\mathrm{V}$.</li><li>Check: $12-1.0=11.00\\ \\mathrm{V}$.</li></ol><p>Option <b>d</b>.</p>`},
+{t:`A P-type semiconductor results when`,o:[`Either a pentavalent or trivalent impurity is added to an intrinsic semiconductor`,`An electric field is applied across a semiconductor material`,`A pentavalent impurity is added to an intrinsic semiconductor`,`A trivalent impurity is added to an intrinsic semiconductor`,`None of the above`],a:3,
+ e:`<p>Trivalent atoms (B, Al, Ga) leave a missing bond, a hole, which makes holes the majority carriers. A pentavalent impurity (option c) gives n-type, and option a is wrong because it allows either.</p>`},
+{t:`Junction diodes are commonly rated by its`,o:[`Maximum current handling capability and PIV`,`Inductance and PIV`,`Capacitance and maximum reverse current`,`Circuits resistance and maximum forward current`,`Breakdown voltage and knee-voltage`],a:0,
+ e:`<p>Datasheet ratings of a junction diode are its maximum forward current and its peak inverse voltage. Capacitance and leakage are secondary characteristics, and inductance is not a diode rating.</p>`},
+{t:`In an ideal diode there is no breakdown, no __________ current, and no forward __________.`,o:[`reverse, voltage drop`,`forward, voltage drop`,`forward, current`,`reverse, current`,`none of the above`],a:0,
+ e:`<p>An ideal diode never breaks down, passes no reverse current, and has no forward voltage drop (zero forward resistance). The only combination that fills both blanks correctly is "reverse, voltage drop".</p>`},
+{p:'p23',t:`Find the peak inverse voltage <i>in volts</i>`,o:[`$200$`,`$100$`,`$50$`,`$300$`,`None of the above`],a:3,
+ e:`<ol><li>In a half-wave rectifier with an ideal diode, the diode is reverse biased during the negative half-cycle with the whole secondary voltage across it.</li><li>$\\mathrm{PIV}=V_m=300\\ \\mathrm{V}$.</li></ol><p>Option <b>d</b>.</p>`},
+{p:'p23',t:`Find the RMS output current <i>in amperes</i>`,o:[`$1.5$`,`$150$`,`$50$`,`$60$`,`None of the above`],a:0,
+ e:`<ol><li>$I_m=\\dfrac{V_m}{R_L}=\\dfrac{300}{100}=3.00\\ \\mathrm{A}$ (ideal diode).</li><li>$I_{rms}=\\dfrac{I_m}{2}=\\dfrac{3.00}{2}=1.50\\ \\mathrm{A}$.</li></ol><p>Option <b>a</b>.</p>`},
+{p:'p23',t:`Find the dc output voltage <i>in volts</i>`,o:[`$150$`,`$95.49$`,`$135.05$`,`$1.55$`,`None of the above`],a:1,
+ e:`<ol><li>$V_{dc}=\\dfrac{V_m}{\\pi}$.</li><li>$V_{dc}=\\dfrac{300}{\\pi}=95.49\\ \\mathrm{V}$.</li></ol><p>Option <b>b</b>. (Check: $I_{dc}R_L=\\dfrac{3}{\\pi}\\times100=95.49\\ \\mathrm{V}$.)</p>`},
+{p:'p26',t:`What is the maximum efficiency that can be derived from the rectifier <i>in percent</i>`,o:[`$81.05$`,`$40.5$`,`$39.88$`,`$38.66$`,`None of the above`],a:1,
+ e:`<ol><li>The maximum efficiency of a half-wave rectifier occurs when the diode resistance is negligible compared to the load ($r_d/R_L\\to0$).</li><li>$\\eta_{max}=\\dfrac{4}{\\pi^2}\\times100=40.53\\%\\approx40.5\\%$.</li></ol><p>Option <b>b</b>. ($81.05\\%$, option a, is the full-wave value.)</p><p class="note">Assumption: "maximum" is read as the theoretical limit. The actual efficiency with $r_d=25\\ \\Omega$ is lower, $\\approx39.30\\%$, which is not in the list.</p>`},
+{p:'p26',t:`Find the peak output voltage <i>in volts</i>`,o:[`$157.07$`,`$78.54$`,`$125.5$`,`$35.36$`,`None of the above`],a:0,
+ e:`<p><b>Given:</b> $V_{dc}=50\\ \\mathrm{V}$, $R_L=800\\ \\Omega$, $r_d=25\\ \\Omega$.</p><ol><li>$I_{dc}=\\dfrac{V_{dc}}{R_L}=\\dfrac{50}{800}=0.0625\\ \\mathrm{A}$.</li><li>$I_m=\\pi I_{dc}=\\pi\\times0.0625=0.19635\\ \\mathrm{A}$.</li><li>Peak output voltage (across the load) $V_m=I_mR_L=0.19635\\times800=157.0796\\ \\mathrm{V}$.</li></ol><p>$157.08$ rounded, $157.07$ truncated. Option a is the truncated value, so option <b>a</b> (same truncation as Q11). Equivalent: $V_m=\\pi V_{dc}$.</p>`},
+{p:'p26',t:`Find the r.m.s value of the output voltage <i>in volts</i>`,o:[`$111.07$`,`$55.15$`,`$50$`,`$78.54$`,`None of the above`],a:3,
+ e:`<ol><li>For a half-wave output, $V_{rms}=\\dfrac{V_m}{2}$.</li><li>With $V_m=157.08\\ \\mathrm{V}$ (Q27): $V_{rms}=\\dfrac{157.08}{2}=78.54\\ \\mathrm{V}$.</li></ol><p>Option <b>d</b>.</p>`},
+{p:'p26',t:`Find the DC output current <i>in milliamps</i>`,o:[`$60.80$`,`$62.50$`,`$200.01$`,`$18.19$`,`None of the above`],a:1,
+ e:`<ol><li>$I_{dc}=\\dfrac{V_{dc}}{R_L}=\\dfrac{50}{800}=0.0625\\ \\mathrm{A}$ (as found in Q27).</li><li>$I_{dc}=62.50\\ \\mathrm{mA}$.</li></ol><p>Option <b>b</b>.</p>`},
+{p:'p26',t:`Calculate the maximum value of input a.c. voltage required <i>in volts</i>.`,o:[`$126$`,`$162$`,`$182$`,`$128$`,`None of the above`],a:1,
+ e:`<p>The input must drive the peak current through the diode and load in series.</p><ol><li>$I_m=0.19635\\ \\mathrm{A}$ (Q27).</li><li>$V_{m(in)}=I_m(r_d+R_L)=0.19635\\times(25+800)=0.19635\\times825$.</li><li>$V_{m(in)}=161.99\\ \\mathrm{V}\\approx162\\ \\mathrm{V}$.</li></ol><p>Option <b>b</b>. (Check: $157.08+0.19635\\times25=157.08+4.91=161.99\\ \\mathrm{V}$.)</p>`}
+];
+const N=Q.length, L='abcde';
+
+/* ---------- State ---------- */
+let cur=0;
+const S=Q.map(()=>({sel:null,status:null})); // status: null | 'ok' | 'no' | 'peek'
+let showSummary=false;
+
+const $=s=>document.querySelector(s);
+const app=$('#app');
+
+function typeset(el){
+  if(window.renderMathInElement){
+    renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+  }
+}
+
+function render(){
+  $('#progress').textContent = showSummary ? 'Done' : `${cur+1} / ${N}`;
+  buildJump();
+  showSummary ? renderSummary() : renderQuestion();
+  typeset(app); typeset($('#jumpbox'));
+}
+
+function renderQuestion(){
+  const q=Q[cur], st=S[cur], done=st.status!==null;
+  let h='';
+  if(q.p){
+    const p=P[q.p];
+    h+=`<div class="passage">${p.html}`;
+    if(p.fig) h+=`<figure>${p.fig}<figcaption>${p.cap}</figcaption></figure>`;
+    if(p.note) h+=`<p class="note" style="font-size:13px;color:#555">${p.note}</p>`;
+    h+=`</div>`;
+  }
+  h+=`<p class="q"><span class="n">${cur+1}.</span>${q.t}</p><ul class="opts ${done?'locked':''}" role="radiogroup" aria-label="Options">`;
+  q.o.forEach((o,i)=>{
+    let cls='opt', mark='';
+    if(done){
+      if(i===q.a){cls+=' good'; mark='✓ correct';}
+      else if(i===st.sel && st.status==='no'){cls+=' bad'; mark='✗ wrong';}
+    }
+    h+=`<li><button class="${cls}" role="radio" aria-checked="${st.sel===i}" data-i="${i}"><span class="radio"></span><span class="letter">${L[i]}.</span><span class="otext">${o}</span><span class="mark">${mark}</span></button></li>`;
+  });
+  h+=`</ul><div class="actions"><button class="btn" id="check" ${done?'disabled':''}>Check answer</button><button class="btn quiet" id="show" ${done?'disabled':''}>Show answer</button></div><div class="hint" id="hint"></div>`;
+  if(done) h+=`<div class="expl"><h2>Explanation · answer ${L[q.a]}</h2>${q.e}</div>`;
+  h+=`<nav class="nav"><button class="btn" id="prev" ${cur===0?'disabled':''}>Previous</button><button class="btn" id="next">${cur===N-1?'Finish':'Next'}</button></nav>`;
+  app.innerHTML=h;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ if(S[cur].status===null){S[cur].sel=+b.dataset.i;$('#hint').textContent='';render();} });
+  $('#check').onclick=()=>{
+    if(S[cur].sel===null){$('#hint').textContent='Select an option first.';return;}
+    S[cur].status=S[cur].sel===Q[cur].a?'ok':'no'; render();
+  };
+  $('#show').onclick=()=>{S[cur].status='peek';render();};
+  $('#prev').onclick=()=>go(cur-1);
+  $('#next').onclick=()=>{ if(cur===N-1){showSummary=true;render();scrollTo(0,0);} else go(cur+1); };
+}
+
+function renderSummary(){
+  const ok=S.filter(s=>s.status==='ok').length, no=S.filter(s=>s.status==='no').length,
+        pk=S.filter(s=>s.status==='peek').length, un=N-ok-no-pk;
+  app.innerHTML=`<div class="summary"><h2>Score</h2><div class="score">${ok} / ${N}</div>
+  <p>${ok} correct · ${no} wrong · ${pk} revealed with Show answer · ${un} not attempted</p>
+  <p>Open “Jump to question” below to review any question. Correct answers are green, wrong are red, and revealed ones are struck through.</p>
+  <div class="actions" style="margin-top:24px"><button class="btn" id="restart">Restart</button><button class="btn quiet" id="back">Back to questions</button></div></div>`;
+  $('#restart').onclick=()=>{S.forEach(s=>{s.sel=null;s.status=null;});cur=0;showSummary=false;render();scrollTo(0,0);};
+  $('#back').onclick=()=>{showSummary=false;cur=N-1;render();};
+}
+
+function go(i){ if(i<0||i>=N)return; cur=i; showSummary=false; render(); scrollTo(0,0); }
+
+function buildJump(){
+  $('#jump').innerHTML=Q.map((_,i)=>{
+    const s=S[i].status, c=[i===cur&&!showSummary?'cur':'',s==='ok'?'ok':s==='no'?'no':s==='peek'?'peek':''].join(' ');
+    return `<button class="${c}" data-i="${i}" aria-label="Question ${i+1}">${i+1}</button>`;
+  }).join('');
+  $('#jump').querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.i));
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('summary'))return;
+  if(e.key==='ArrowLeft')go(cur-1); else if(e.key==='ArrowRight'&&!showSummary)go(cur+1);
+});
+
+render();
+window.addEventListener('load',()=>render());
+</script>
+</body>
+</html>

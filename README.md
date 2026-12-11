@@ -12,7 +12,7 @@ A single study site for the semester's courses. Choose a course from the home pa
 | CSM 273 | Linear Algebra — Linear Algebra Quest | Live |
 | CSM 281 | Programming in Java | Coming soon |
 | CSM 291 | Systems Design and Analysis | Coming soon |
-| CSM 296 | Database Concepts and Technology | Coming soon |
+| CSM 296 | Database Concepts and Technology — Database Quest | Live |
 | ENGL 263 | Literature — Poetry Quest | Live |
 
 ## Run locally

@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1128">
+<title>Database Quest</title>
+<link rel="icon" href="data:,">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/theme.css">
+<style>
+[hidden]{display:none!important}
+@media(pointer:fine){html{overscroll-behavior:none}}
+html:has(dialog[open]){overflow:hidden}
+#main{scroll-margin-top:var(--s4)}
+body{overflow-wrap:break-word}
+.wrap{max-width:calc(720px + 2 * var(--s4));margin:0 auto;padding:var(--s5) max(var(--s4),env(safe-area-inset-right)) var(--s7) max(var(--s4),env(safe-area-inset-left))}
+body[data-screen=focus] .wrap{max-width:calc(70ch + 2 * var(--s4))}
+h1,h2,h3{margin:0;line-height:1.3;font-weight:600;text-wrap:balance}
+h1{font-size:var(--fs-l)}
+h2{font-size:var(--fs-l)}
+h3{font-size:var(--fs-m)}
+p{margin:var(--s3) 0;text-wrap:pretty}
+ul{margin:var(--s2) 0;padding-left:var(--s5)}
+.muted{color:var(--muted)}
+.small{font-size:var(--fs-s)}
+.warn-text{color:var(--amber)}
+.sub{margin:0;color:var(--muted);font-size:var(--fs-s)}
+svg.i{width:1em;height:1em;flex:none;vertical-align:-.125em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.skip{position:absolute;left:var(--s2);top:-100px;background:var(--raised);color:var(--text);padding:var(--s2) var(--s4);border-radius:var(--r);z-index:3}
+.skip:focus{top:var(--s2)}
+
+/* code */
+code,pre{font-family:var(--mono)}
+code{background:var(--raised);border-radius:var(--r);padding:0 var(--s1);font-size:.925em;overflow-wrap:anywhere}
+pre{background:var(--field);border-radius:var(--r);padding:var(--s3) var(--s4);margin:var(--s3) 0;font-size:var(--fs-s);line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+pre .ln{display:block;padding-left:2ch;text-indent:-2ch}
+pre .cm{color:var(--muted)}
+
+/* controls */
+button{font:inherit;color:var(--text);cursor:pointer;background:var(--raised);border:1px solid transparent;border-radius:var(--r);padding:var(--s2) var(--s4);min-height:44px;touch-action:manipulation;transition:background-color .15s,border-color .15s,transform .1s}
+button:hover{border-color:var(--edge)}
+button:active{transform:scale(.98)}
+button[aria-disabled=true]{cursor:not-allowed;color:var(--muted);transform:none}
+button[aria-disabled=true]:hover{border-color:transparent}
+button.primary{background:var(--accent);color:var(--on-accent);font-weight:600}
+button.primary:hover{background:var(--accent-hover);border-color:transparent}
+button.link{background:none;border:0;padding:var(--s1);color:var(--muted);text-decoration:underline;text-underline-offset:3px;min-height:32px}
+button.link:hover{color:var(--text)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+[tabindex="-1"]:focus:not(:focus-visible){outline:0}
+.row{display:flex;gap:var(--s3);flex-wrap:wrap;align-items:center}
+.bar{height:4px;background:var(--raised);border-radius:var(--r);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green)}
+
+/* map header: title and the single status row */
+.top{margin-bottom:var(--s6)}
+.all-courses{display:inline-block;margin-bottom:var(--s2);color:var(--accent);font-size:var(--fs-s)}
+.status{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);align-items:center;margin:var(--s4) 0 var(--s2)}
+#hud{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);flex:1;min-width:0;font-size:var(--fs-s);color:var(--muted);font-variant-numeric:tabular-nums}
+#hud b{color:var(--text);font-weight:600}
+
+/* focus bar */
+.focusbar{margin-bottom:var(--s6)}
+.focusbar .head{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s4);align-items:center;margin-bottom:var(--s2)}
+.focusbar h1{grid-column:1;font-size:var(--fs-s);font-variant-numeric:tabular-nums}
+.focusbar .sub{grid-column:1}
+.focusbar .row{grid-column:2;grid-row:1/span 2;justify-content:flex-end}
+
+/* map */
+body[data-screen=map] #panel{margin-bottom:var(--s6)}
+.cta{max-width:100%;text-align:left}
+.levels{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.levels>li{background:var(--surface);border-radius:var(--r)}
+.lv{width:100%;display:grid;grid-template-columns:2ch minmax(0,1fr) auto;gap:var(--s1) var(--s3);align-items:center;text-align:left;background:none;padding:var(--s3) var(--s4)}
+.lv:hover{background:var(--raised);border-color:transparent}
+.lv[aria-disabled=true]:hover{background:none}
+.lv .n{color:var(--muted);font-variant-numeric:tabular-nums;display:flex;justify-content:center}
+.lv .t{font-weight:600}
+.lv .st{font-size:var(--fs-s);color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.lv .bar{grid-column:2/-1;height:2px}
+.lv[aria-expanded=true] .t{color:var(--green)}
+.missions{padding:0 var(--s2) var(--s2)}
+.missions ul{list-style:none;margin:0;padding:0}
+.missions p{margin:var(--s2) var(--s2) var(--s3)}
+.mission{width:100%;display:flex;justify-content:space-between;gap:var(--s1) var(--s3);flex-wrap:wrap;align-items:center;text-align:left;background:none;padding:var(--s2) var(--s3)}
+.mission:hover{background:var(--raised)}
+.mission[aria-disabled=true]:hover{background:none}
+.mission>span:first-child{flex:1 1 16ch;min-width:0}
+.mission .st{font-size:var(--fs-s);color:var(--muted);display:inline-flex;gap:var(--s1);align-items:center;margin-left:auto}
+.mission .st.ok{color:var(--green)}
+
+/* lesson and question */
+.lesson h2{margin-bottom:var(--s4)}
+.lesson li{margin:var(--s1) 0}
+.lesson .primary{margin-top:var(--s2)}
+.meta{display:flex;gap:var(--s3);flex-wrap:wrap;margin:0 0 var(--s2);font-size:var(--fs-s);color:var(--muted)}
+.meta .review{color:var(--text);background:var(--raised);border-radius:var(--r);padding:0 var(--s2)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.prompt{display:block;float:left;width:100%;padding:0;margin:0 0 var(--s4);font-size:var(--fs-l);line-height:1.45;text-wrap:pretty}
+.prompt+*{clear:both}
+.opts{display:grid;gap:var(--s2)}
+.opt{display:flex;gap:var(--s3);align-items:flex-start;background:var(--surface);border:1px solid transparent;border-radius:var(--r);padding:var(--s3) var(--s4);cursor:pointer;touch-action:manipulation;transition:background-color .15s,border-color .15s}
+.opt:hover{background:var(--raised)}
+.opt:has(:checked){background:var(--raised);border-color:var(--text)}
+.opt:has(:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
+.opt:has(:disabled){cursor:default}
+.opt:has(:disabled):not(:has(:checked)):hover{background:var(--surface)}
+.opt input{margin:.3em 0 0;width:1em;height:1em;flex:none;accent-color:var(--green)}
+.opt input:focus-visible{outline:0}
+.opt span{min-width:0}
+input[type=text],textarea{display:block;width:100%;background:var(--field);color:var(--text);border:1px solid var(--edge);border-radius:var(--r);padding:var(--s3) var(--s4);font:var(--fs-m)/1.5 var(--mono)}
+textarea{min-height:7rem;resize:vertical}
+::placeholder{color:var(--muted);opacity:1}
+input:disabled,textarea:disabled{border-color:var(--raised);opacity:1;-webkit-text-fill-color:var(--text)}
+[aria-invalid=true]{border-color:var(--amber)!important}
+.blank{margin-bottom:var(--s3)}
+.blank label{display:block;font-size:var(--fs-s);color:var(--muted);margin-bottom:var(--s1)}
+
+/* the one feedback area */
+#fb:not(:empty){margin-top:var(--s4);display:grid;gap:var(--s2)}
+.note{border-radius:var(--r);background:var(--surface);padding:var(--s3) var(--s4)}
+.note p{margin:var(--s2) 0 0}
+.note>b:first-child{display:inline-flex;gap:var(--s2);align-items:center}
+.note.good{background:var(--good-bg);border:1px solid var(--good-edge)}
+.note.good>b:first-child{color:var(--green)}
+.note.bad{background:var(--bad-bg);border:1px solid var(--bad-edge)}
+.note.bad>b:first-child{color:var(--red)}
+.note.warn{background:var(--warn-bg);border:1px solid var(--warn-edge)}
+.note.warn>b:first-child{color:var(--amber)}
+.note code{background:var(--field)}
+#actions:not(:empty){display:flex;gap:var(--s3) var(--s5);flex-wrap:wrap;align-items:center;padding-top:var(--s4)}
+#actions .primary{min-width:10rem}
+
+/* summary */
+.score{font-size:var(--fs-xl);font-weight:600;color:var(--green);line-height:1.2;margin-top:var(--s3);font-variant-numeric:tabular-nums}
+.score.low{color:var(--amber)}
+.summary h3{margin-top:var(--s6)}
+.summary .note{margin:var(--s4) 0}
+.summary .actions{margin-top:var(--s5)}
+.miss{background:var(--surface);border-radius:var(--r);padding:var(--s3) var(--s4);margin:var(--s3) 0}
+.miss>div{margin:var(--s1) 0}
+.miss .q b{color:var(--red)}
+.miss.self .q b{color:var(--green)}
+.miss button{margin-top:var(--s2)}
+
+/* progress drawer */
+dialog{position:fixed;inset:0 0 0 auto;margin:0;padding:0;border:0;width:min(420px,100%);max-width:100%;height:100%;max-height:100%;background:var(--surface);color:var(--text);overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:var(--shade)}
+.sheet{min-height:100%;padding:var(--s4) max(var(--s5),env(safe-area-inset-right)) max(var(--s6),env(safe-area-inset-bottom)) var(--s5)}
+.sheet .head{position:sticky;top:0;background:var(--surface);display:flex;justify-content:space-between;align-items:center;padding:var(--s2) 0;z-index:1}
+.sheet h3{margin-top:var(--s6)}
+.sheet dl{display:grid;grid-template-columns:1fr auto;gap:var(--s2) var(--s4);margin:var(--s3) 0}
+.sheet dt{color:var(--muted)}
+.sheet dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.sheet details{margin-top:var(--s6)}
+.sheet summary{cursor:pointer;font-weight:600;padding:var(--s2) 0;touch-action:manipulation}
+.sheet summary:hover{color:var(--green)}
+.badges{list-style:none;padding:0}
+.badges li{display:flex;justify-content:space-between;gap:var(--s3);padding:var(--s1) 0;color:var(--muted)}
+.badges li.on{color:var(--text)}
+.badges li.on span:last-child{color:var(--green)}
+.sheet .reset{margin-top:var(--s7)}
+
+.toast{position:fixed;left:50%;bottom:max(var(--s5),env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--green);color:var(--on-green);font-weight:600;border-radius:var(--r);padding:var(--s2) var(--s5);opacity:0;pointer-events:none;transition:opacity .3s;text-align:center;width:max-content;max-width:90vw;z-index:2}
+.toast.show{opacity:1}
+
+@media(max-width:600px){
+  .wrap{padding-top:var(--s4)}
+  .top{position:relative}
+  .status .row{position:absolute;top:0;right:0;flex-direction:column;align-items:flex-end}
+  .top h1,.top .sub{padding-right:7rem}
+  #hud{column-gap:var(--s3)}
+  #hud span:first-child{flex-basis:100%}
+  .focusbar h1{grid-column:1/-1}
+  .focusbar .row{grid-row:2}
+  .focusbar h1+.row{grid-column:1/-1}
+  .cta{width:100%;text-align:center}
+  .lv{grid-template-columns:2ch minmax(0,1fr)}
+  .lv .st{grid-column:2;text-align:left}
+  .lv .n{grid-row:1/span 2}
+  .lv{row-gap:0;padding-block:var(--s2)}
+  .lv .bar{margin-top:var(--s1)}
+  html:has(body[data-screen=focus]){scroll-padding-bottom:96px}
+  .toast{top:max(var(--s3),env(safe-area-inset-top));bottom:auto}
+  body[data-screen=focus] .wrap{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding-bottom:0}
+  body[data-screen=focus] main{flex:1;display:flex;flex-direction:column}
+  #actions:not(:empty){position:sticky;bottom:0;margin-top:auto;background:var(--bg);padding:var(--s3) 0 max(var(--s3),env(safe-area-inset-bottom))}
+  #actions .primary{flex:1}
+  body[data-screen=focus] main:has(#actions:empty){padding-bottom:var(--s6)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body style="--accent:light-dark(#9a3412,#fb923c);--accent-hover:light-dark(#7c2d12,#fdba74);--on-accent:light-dark(#fff,#2a1204)" data-screen="map">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="top" id="top">
+    <a class="all-courses" href="../index.html">All courses</a>
+    <h1 translate="no">Database Quest</h1>
+    <p class="sub">CSM 296 · Database Concepts and Technology</p>
+    <div class="status">
+      <div id="hud"></div>
+      <div class="row"><button type="button" id="themeBtn" data-act="theme"></button><button type="button" id="progressBtn" data-act="progress" aria-haspopup="dialog">Progress</button></div>
+    </div>
+    <div id="overall"></div>
+  </header>
+  <header class="focusbar" id="focusbar" hidden></header>
+  <p class="small warn-text" id="notice" role="status"></p>
+  <main id="main" tabindex="-1">
+    <div id="panel"></div>
+    <div id="fb" aria-live="polite"></div>
+    <div id="actions"></div>
+    <nav id="levels" aria-label="Levels"></nav>
+  </main>
+</div>
+<dialog id="progress" aria-labelledby="progressTitle"><div class="sheet" id="stats"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<noscript>This game needs JavaScript.</noscript>
+
+<script>
+"use strict";
+
+/* ===================== QUESTION BUILDERS ===================== */
+// T: typed answer   M: multiple choice   B: several blanks
+const T = (kind, q, a, why, hint, o) => Object.assign({type:"text", kind, q, a, why, hint}, o);
+const M = (kind, q, right, wrong, why, hint, o) => Object.assign({type:"mc", kind, q, right, wrong, why, hint}, o);
+const B = (kind, q, blanks, why, hint, o) => Object.assign({type:"blanks", kind, q, blanks, why, hint}, o);
+const FILL = "Fill in the Blank", STMT = "Complete the Statement", THEORY = "Concept Check";
+
+/* ===================== CONTENT ===================== */
+const LEVELS = [
+{name:"Database Basics",missions:[
+{title:"Data, databases and the DBMS",lesson:["**Data** are known facts that can be recorded and that have **implicit meaning**.","A **database** is a collection of **related** data. It represents some aspect of the real world, called the **miniworld** (or universe of discourse). It is logically coherent and designed for a purpose.","A **DBMS** (database management system) is a general-purpose collection of programs that lets you create and maintain a database.","- Database + DBMS software = a **database system**.","- Where the data is physically stored is not part of its definition."],qs:[
+  T(FILL,"Data are known facts that can be recorded and that have ____ meaning.",["implicit"],"The course's first definition: data are known facts with implicit meaning.","It starts with \"i\" (8 letters)."),
+  T(FILL,"A database is a collection of ____ data.",["related"],"A database is a collection of related data.","It starts with \"r\" (7 letters)."),
+  M(THEORY,"Which is NOT one of the implicit properties of a database?","It must be stored on one computer",["It represents some aspect of the real world","It is logically coherent","It is designed for a purpose"],"A database represents the miniworld, is logically coherent and has an intended purpose. Where it is stored doesn't matter.","Rule out “It represents some aspect of the real world” first."),
+  M(THEORY,"A DBMS is:","A general-purpose collection of programs to create and maintain a database",["A collection of related data","A single table","A query result"],"The database plus the DBMS software together form a database system.","Rule out “A collection of related data” first."),
+  T(FILL,"A ____ is a general-purpose software system that facilitates defining, constructing, manipulating and sharing databases.",["DBMS","database management system"],"The DBMS is the software; the database is the data it manages.","It starts with \"D\" (4 letters)."),
+  T(FILL,"Entities are specific objects or things in the ____ that are represented in the database.",["miniworld","mini-world","mini world","universe of discourse","UoD"],"The miniworld (universe of discourse) is the part of the real world the database represents.","It starts with \"m\" (9 letters).")
+ ]},
+{title:"Defining, constructing, manipulating",lesson:["A DBMS supports four activities:","- **Defining**: specifying data types, structures and constraints.","- **Constructing**: storing the data on a medium the DBMS controls.","- **Manipulating**: querying, updating and generating reports.","- **Sharing**: letting many users and programs access the data at once.","The definition is kept in the **catalog** (the data dictionary). Data that describes other data is **meta-data**.","A **view** is a subset of the database, or virtual data derived from it, shown to one user group."],qs:[
+  M(THEORY,"Specifying the data types, structures and constraints of a database is called:","Defining",["Constructing","Manipulating","Sharing"],"Defining. Constructing stores the data; manipulating queries and updates it; sharing allows simultaneous access.","Rule out “Constructing” first."),
+  T(FILL,"Defining a database means specifying its data types, structures and ____.",["constraints"],"Defining = types, structures and constraints. Constructing stores the data; manipulating queries and updates it.","It starts with \"c\" (11 letters)."),
+  T(FILL,"Retrieving data, updating it and generating reports from it is called ____ the database.",["manipulating","manipulation"],"Manipulating covers querying, updating and reporting.","It starts with \"m\" (12 letters)."),
+  T(FILL,"The DBMS stores the database definition in the ____, also called the data dictionary.",["catalog","catalogue"],"The catalog holds the meta-data.","It starts with \"c\" (7 letters)."),
+  M(THEORY,"A subset of the database, or virtual data derived from it, shown to one user group is a:","View",["Schema","Domain","Tuple"],"Multiple views: each user sees only what they need.","Rule out “Schema” first."),
+  T(FILL,"A ____ is a subset of the database, or virtual data derived from it, tailored to one user group.",["view"],"Multiple views let each user group see only what it needs.","It starts with \"v\" (4 letters).")
+ ]},
+{title:"File processing vs the database approach",lesson:["In **traditional file processing** each application keeps its own files.","- The same fact stored in several places is **redundancy**.","- Copies that are updated separately can disagree: **inconsistency**.","- Early hierarchical and network systems navigated **pointers** between records, so programs depended on the physical structure.","The database approach fixes this:","- The catalog describes the structure, so the system is **self-describing**.","- Structure lives in the catalog, not in the programs: **program-data independence**."],qs:[
+  M(THEORY,"In traditional file processing, the grades office and the accounts office each keep a student's address. This causes:","Redundancy, which can lead to inconsistency",["Data independence","Concurrency control","Data abstraction"],"The same fact stored twice must be updated twice; if one copy is missed, the copies disagree.","Rule out “Data independence” first."),
+  T(FILL,"Storing the same fact in several places is called data ____.",["redundancy"],"Redundancy wastes space and risks inconsistency.","It starts with \"r\" (10 letters)."),
+  M(THEORY,"Early hierarchical and network systems made programs depend on the physical structure because they:","Navigated pointers between records",["Used SQL","Had no files","Used views"],"Programs had to know how records were linked by pointers.","Rule out “Used SQL” first."),
+  T(FILL,"Early hierarchical and network systems made programs depend on physical structure because they navigated ____ between records.",["pointers","links"],"Programs had to know how records were linked.","It starts with \"p\" (8 letters)."),
+  T(FILL,"A database system is ____-describing because its catalog holds the structure of the database it serves.",["self"],"The DBMS reads the catalog to learn the structure, so one DBMS can serve many databases.","It starts with \"s\" (4 letters)."),
+  M(THEORY,"Changing how a file is stored without having to change the programs that use it is:","Program-data independence",["Redundancy","A view","Normalisation"],"The structure lives in the catalog, not in the programs.","Rule out “Redundancy” first."),
+  T(FILL,"Data values must satisfy certain consistency ____ that are specified in the application programs.",["constraints"],"In file systems, consistency constraints live in the programs, so they are hard to enforce and change. A DBMS stores them in the catalog.","It starts with \"c\" (11 letters)."),
+  T(FILL,"Data ____ may lead to data inconsistency if redundant data are not updated simultaneously.",["redundancy","duplication"],"Storing the same fact twice means both copies must change together.","It starts with \"r\" (10 letters).")
+ ]},
+{title:"ACID, users and history",lesson:["**ACID** properties of a transaction: **A**tomicity, **C**onsistency, **I**solation, **D**urability.","**Concurrency control** lets many users update shared data and still leave it correct.","The **DBA** (database administrator) authorises access, coordinates use and acquires resources.","History:","- Hierarchical and network models came first (mid 1960s).","- **E. F. Codd** proposed the **relational model** in **1970**.","- Peter Chen proposed the ER model in 1976.","- Relational DBMS products emerged in the early **1980s**, yet much processing still runs on the older hierarchical and network models.","**OLTP** (Online Transaction Processing) applications run hundreds of concurrent transactions per second. The **backup and recovery** subsystem makes committed transactions permanent (durability)."],qs:[
+  M(THEORY,"What does the I in ACID stand for?","Isolation",["Integrity","Independence","Indexing"],"Atomicity, Consistency, Isolation, Durability.","Rule out “Integrity” first."),
+  T(FILL,"ACID stands for Atomicity, Consistency, ____ and Durability.",["isolation"],"Isolation: concurrent transactions do not interfere with each other.","It starts with \"i\" (9 letters)."),
+  M(THEORY,"The person responsible for authorising access, coordinating use and acquiring resources for the database is the:","Database administrator (DBA)",["End user","Application programmer","System analyst"],"The DBA administers the database and the DBMS.","Rule out “End user” first."),
+  T(FILL,"The ____ authorises access, coordinates use and acquires software and hardware resources for the database.",["database administrator","DBA"],"The DBA administers the database and the DBMS.","It starts with \"d\" (22 letters)."),
+  T(FILL,"E. F. Codd proposed the ____ model in 1970.",["relational"],"Chen proposed the ER model in 1976.","It starts with \"r\" (10 letters)."),
+  T(FILL,"The four ACID properties stand for Atomicity, Consistency, Isolation and ____.",["durability"],"Durability: once committed, a transaction's effects are permanent.","It starts with \"d\" (10 letters)."),
+  T(FILL,"The ____ subsystem ensures that each completed transaction has its effect permanently recorded in the database.",["recovery","backup and recovery","backup","recovery manager"],"The backup and recovery subsystem guarantees durability: committed changes survive failures.","It starts with \"r\" (8 letters)."),
+  T(FILL,"The Relational Model was first proposed by Dr. E.F. Codd of IBM Research in ____.",["1970"],"Codd proposed the relational model in 1970.","It starts with \"1\" (4 digits)."),
+  T(FILL,"OLTP stands for Online Transaction ____, a major part of database applications allowing hundreds of concurrent transactions per second.",["processing"],"Online Transaction Processing.","It starts with \"p\" (10 letters)."),
+  T(FILL,"Relational DBMS products emerged in the early ____.",["1980s","1980's","80s","1980"],"Relational DBMS products appeared in the early 1980s.","It starts with \"1\" (5 letters).")
+ ]}
+],boss:[
+  M(THEORY,"The part of the real world a database represents is called the:","Miniworld (universe of discourse)",["Catalog","Schema","Domain"],"Also called the universe of discourse (UoD). Changes to it are reflected in the database.","Rule out “Catalog” first.",{t:0}),
+  T(FILL,"The database together with the DBMS software is called a database ____.",["system"],"Database + DBMS = database system.","It starts with \"s\" (6 letters).",{"t":0}),
+  T(FILL,"A database is designed, built and populated with data for a ____ purpose, with an intended group of users and preconceived applications.",["specific","particular"],"A database has an intended purpose, user group and applications.","It starts with \"s\" (8 letters).",{"t":0}),
+  T(FILL,"Storing the data itself on a medium controlled by the DBMS is called ____ the database.",["constructing"],"Constructing = populating the database with data.","It starts with \"c\" (12 letters).",{"t":1}),
+  T(FILL,"Data that describes other data is called ____.",["meta-data","metadata","meta data"],"Meta-data, stored in the catalog.","It starts with \"m\" (9 letters).",{"t":1}),
+  T(FILL,"In file processing, a student's address kept by two offices can disagree after one office updates it. This is called ____.",["inconsistency"],"Duplicate copies updated separately drift apart: inconsistent data.","It starts with \"i\" (13 letters).",{"t":2}),
+  M(THEORY,"Because the catalog describes the structure of the database, a database system is said to be:","Self-describing",["Redundant","Hierarchical","Centralised"],"The self-describing nature: the DBMS reads the catalog to learn the structure, so one DBMS can serve many databases.","Rule out “Redundant” first.",{t:2}),
+  T(FILL,"The limitation of file-based systems where file structure is defined in the program code is called data ____.",["dependence","dependency"],"In file systems the structure lives in the programs (program-data dependence), so changing a file means changing every program that uses it.","It starts with \"d\" (10 letters).",{"t":2}),
+  M(THEORY,"Which component makes sure that two users updating the same data at once leave it correct?","Concurrency control",["The catalog","A view","The schema diagram"],"Concurrency control lets many users share data safely.","Rule out “The catalog” first.",{t:3}),
+  M(THEORY,"Who proposed the relational model, and when?","Codd, 1970",["Chen, 1976","Bachman, 1960s","Stallman, 1983"],"E. F. Codd in 1970. Chen proposed the ER model in 1976; Bachman led the network (CODASYL) model.","Rule out “Chen, 1976” first.",{t:3}),
+  T(FILL,"____ is the ability of the database to allow multiple users access to the same record without adversely affecting transaction processing.",["concurrency","sharing","data sharing"],"A multi-user DBMS lets many users work on the same data at once (concurrency, controlled by concurrency control).","It starts with \"c\" (11 letters).",{"t":3}),
+  T(FILL,"The relational model was originally introduced in ____ and was heavily researched within IBM Research and several universities.",["1970"],"Introduced by Codd in 1970.","It starts with \"1\" (4 digits).",{"t":3}),
+  T(FILL,"A bulk of worldwide database processing still occurs using early models, particularly the ____ model.",["hierarchical","network","hierarchical and network"],"Legacy systems still run on the hierarchical (and network) models.","It starts with \"h\" (12 letters).",{"t":3})
+]},
+
+{name:"Models and Architecture",missions:[
+{title:"Data models",lesson:["A **data model** is a collection of concepts that describes the structure of a database, its constraints and (usually) its operations.","- **Conceptual (high-level)**: close to how users see data. Example: the **ER model**.","- **Representational (implementation)**: understood by users yet not far from storage. Example: the **relational model**.","- **Physical (low-level)**: record formats, orderings and access paths."],qs:[
+  M(THEORY,"A data model is a collection of concepts to describe:","The structure of a database, its constraints and (usually) operations",["Only the data values","The hardware","The users"],"Structure (data types, relationships), constraints, and basic operations.","Rule out “Only the data values” first."),
+  M(THEORY,"The ER model is an example of which category of data model?","Conceptual (high-level)",["Physical","Representational","Hierarchical"],"ER: conceptual. Relational: representational (implementation). Record formats: physical.","Rule out “Physical” first."),
+  T(FILL,"A ____ (high-level) data model, such as the ER model, uses concepts close to how users perceive data.",["conceptual"],"Conceptual = close to the user. Physical = close to storage. Representational sits between them.","It starts with \"c\" (10 letters)."),
+  T(FILL,"The relational model is a ____ (or implementation) data model.",["representational"],"Representational models are understood by users yet not far from how data is stored.","It starts with \"r\" (16 letters).")
+ ]},
+{title:"Schema and state",lesson:["The **database schema** is the description of the database, specified at design time and rarely changed. It is also called the **intension**.","Each object in a schema, such as STUDENT or COURSE, is a **schema construct**.","The data in the database at a moment in time is the **database state** (a snapshot, also called the **extension**).","The state right after the data is first loaded is the **initial state**."],qs:[
+  M(THEORY,"The description of a database, specified in design and rarely changed, is the:","Database schema",["Database state","Snapshot","Extension"],"The schema (intension). The state (extension) is the data at one moment.","Rule out “Database state” first."),
+  T(FILL,"The database schema is also called the ____; a database state is also called the extension.",["intension"],"Schema = intension; state = extension.","It starts with \"i\" (9 letters)."),
+  M(THEORY,"The database state when data is first loaded is the:","Initial state",["Empty state","Current state","Valid state"],"Empty (schema only) → initial (first load) → current (after each update).","Rule out “Empty state” first."),
+  T(FILL,"The description of a database, specified during design and rarely changed, is the database ____.",["schema"],"The schema is the intension; the data at one moment is the state.","It starts with \"s\" (6 letters).")
+ ]},
+{title:"The three-schema architecture",lesson:["The **three-schema architecture** (also called **ANSI-SPARC**) separates:","- **Internal level**: physical storage structures and access paths.","- **Conceptual level**: the whole database for a community of users, hiding storage details.","- **External level**: user **views**.","Requests and results are transformed between levels by **mappings**."],qs:[
+  M(THEORY,"The three-schema architecture is also called the:","ANSI-SPARC architecture",["Client/server architecture","CODASYL architecture","n-tier architecture"],"ANSI-SPARC.","Rule out “Client/server architecture” first."),
+  M(THEORY,"Which level describes the whole database for a community of users, hiding storage details?","Conceptual",["External","Internal","Physical"],"Conceptual. External = user views; internal = physical storage and access paths.","Rule out “External” first."),
+  M(THEORY,"Requests and results passing between levels are transformed by:","Mappings",["Views","Domains","Triggers"],"The external/conceptual and conceptual/internal mappings.","Rule out “Views” first."),
+  T(FILL,"The three-schema architecture is also called the ANSI-____ architecture.",["SPARC"],"ANSI-SPARC.","It starts with \"S\" (5 letters)."),
+  T(FILL,"The ____ level describes physical storage structures and access paths.",["internal"],"The internal schema describes how the data is stored.","It starts with \"i\" (8 letters)."),
+  T(FILL,"User views are described at the ____ level.",["external"],"One external schema per user group.","It starts with \"e\" (8 letters).")
+ ]},
+{title:"Data independence",lesson:["**Logical data independence**: change the conceptual schema (for example add an attribute) without changing external schemas or application programs.","**Physical data independence**: change the internal schema (add an index, move files to new disks) without changing the conceptual schema.","Memory aid: the level you change is the name of the independence; the level above it stays untouched."],qs:[
+  M(THEORY,"Adding an index or moving files to new disks without changing the conceptual schema shows:","Physical data independence",["Logical data independence","Redundancy","Concurrency"],"Physical data independence: only the internal schema changes.","Rule out “Logical data independence” first."),
+  M(THEORY,"Adding an attribute to the conceptual schema without changing external schemas or programs shows:","Logical data independence",["Physical data independence","Entity integrity","Normalisation"],"Logical data independence, harder to achieve than physical.","Rule out “Physical data independence” first."),
+  T(FILL,"____ data independence is the ability to change the internal schema, for example adding an index, without changing the conceptual schema.",["physical"],"Physical data independence protects the conceptual schema from storage changes.","It starts with \"p\" (8 letters).")
+ ]},
+{title:"Client/server tiers",lesson:["- **Centralised**: terminals only display; all processing happens on the mainframe.","- **Two-tier client/server**: the client talks to the DBMS server through a standard API such as **ODBC** or **JDBC**.","- **Three-tier**: a web or application server sits in the middle and holds the **business rules**, checks credentials and then talks to the database server."],qs:[
+  M(THEORY,"In a centralised architecture, the terminals:","Only display; all processing is on the mainframe",["Run the DBMS","Hold the data","Run the business logic"],"Dumb terminals had no processing power.","Rule out “Run the DBMS” first."),
+  M(THEORY,"In a two-tier client/server architecture, the client talks to the DBMS through a standard API such as:","ODBC or JDBC",["HTTP","FTP","SMTP"],"ODBC (Open Database Connectivity) or JDBC for Java.","Rule out “HTTP” first."),
+  T(FILL,"In a two-tier client/server architecture the client reaches the DBMS through a standard API such as ____ or JDBC.",["ODBC"],"ODBC / JDBC.","It starts with \"O\" (4 letters)."),
+  T(FILL,"In a ____-tier architecture, a web or application server holding the business rules sits between the client and the database server.",["three","3"],"Client, application/web server, database server.","It starts with \"t\" (5 letters).")
+ ]}
+],boss:[
+  M(THEORY,"The relational model is an example of a:","Representational (implementation) model",["Conceptual model","Physical model","Network model"],"It can be understood by users and implemented directly.","Rule out “Conceptual model” first.",{t:0}),
+  T(FILL,"A ____ data model describes how data is stored as files, using record formats, orderings and access paths.",["physical","low-level","low level"],"Physical (low-level) models describe storage details.","It starts with \"p\" (8 letters).",{"t":0}),
+  M(THEORY,"Each object in a schema, such as STUDENT or COURSE, is a:","Schema construct",["Tuple","Domain","View"],"A displayed schema is a schema diagram; each object in it is a schema construct.","Rule out “Tuple” first.",{t:1}),
+  T(FILL,"The data in a database at a particular moment is the database ____, also called a snapshot.",["state","snapshot","instance","extension"],"State (snapshot) changes with every update; the schema does not.","It starts with \"s\" (5 letters).",{"t":1}),
+  M(THEORY,"User views are described at the:","External level",["Internal level","Conceptual level","Physical level"],"Each external schema is one user group's view.","Rule out “Internal level” first.",{t:2}),
+  T(FILL,"The three schema levels are the internal level, the ____ level and the external level.",["conceptual"],"Internal = storage, conceptual = whole database, external = user views.","It starts with \"c\" (10 letters).",{"t":2}),
+  T(FILL,"Requests and results passing between schema levels are transformed by ____.",["mappings","mapping"],"The DBMS uses mappings between the three levels.","It starts with \"m\" (8 letters).",{"t":2}),
+  T(FILL,"____ data independence is the ability to change the conceptual schema without changing external schemas or application programs.",["logical"],"Logical data independence protects views and programs from conceptual changes.","It starts with \"l\" (7 letters).",{"t":3}),
+  M(THEORY,"In a three-tier architecture, the middle tier:","Holds the business rules and checks credentials",["Stores the data","Only displays pages","Is the disk"],"The application/web server sits between the client and the database server.","Rule out “Stores the data” first.",{t:4})
+]},
+
+{name:"ER Modelling",missions:[
+{title:"Design phases and entities",lesson:["Database design phases, in order: **requirements collection**, **conceptual design**, **logical design** (data model mapping), **physical design**.","An **entity** is a thing with an independent existence. An **entity type** is a collection of entities with the same attributes.","Chen notation:","- Entity type: **rectangle**","- Relationship type: **diamond**","- Attribute: **oval**"],qs:[
+  M(THEORY,"Order the phases of database design:","Requirements, conceptual, logical, physical",["Logical, conceptual, physical, requirements","Conceptual, requirements, physical, logical","Physical, logical, conceptual, requirements"],"Requirements collection & analysis → conceptual design (ER) → logical design (data model mapping) → physical design.","Rule out “Logical, conceptual, physical, requirements” first."),
+  T(FILL,"Logical design is also called data model ____.",["mapping"],"Turning the conceptual schema into the DBMS's model, usually relational.","It starts with \"m\" (7 letters)."),
+  M(THEORY,"A collection of entities that have the same attributes is an:","Entity type",["Entity instance","Attribute","Relationship"],"Entity type (its current members form the entity set).","Rule out “Entity instance” first."),
+  T(FILL,"In the ER model, a thing in the miniworld with an independent existence is an ____.",["entity"],"Examples: a particular employee, a department, a patient.","It starts with \"e\" (6 letters).")
+ ]},
+{title:"Attributes",lesson:["- **Simple (atomic)**: cannot be divided further.","- **Composite**: made of parts, for example Name = Fname + Minit + Lname.","- **Multivalued**: several values for one entity, for example phone numbers (double oval).","- **Derived**: computed from another attribute, for example Age from Birth_date (dashed oval).","- **Key attribute**: underlined in the diagram.","- **NULL**: the value is not applicable or unknown."],qs:[
+  M(THEORY,"Name made of Fname, Minit and Lname is a:","Composite attribute",["Multivalued attribute","Derived attribute","Key attribute"],"Composite: it divides into parts.","Rule out “Multivalued attribute” first."),
+  M(THEORY,"A doctor's several phone numbers form a:","Multivalued attribute",["Composite attribute","Derived attribute","Simple attribute"],"Multivalued: drawn as a double oval, {Phone}.","Rule out “Composite attribute” first."),
+  M(THEORY,"In Chen notation a key attribute is:","Underlined",["A double oval","A dashed oval","A diamond"],"Underlined name. A partial key has a dashed underline.","Rule out “A double oval” first."),
+  M(THEORY,"An attribute that cannot be divided further is:","Simple (atomic)",["Composite","Multivalued","Derived"],"Simple or atomic.","Rule out “Composite” first."),
+  T(FILL,"An attribute made of smaller parts, such as Name = Fname + Minit + Lname, is a ____ attribute.",["composite"],"Composite attributes can be divided into parts.","It starts with \"c\" (9 letters)."),
+  T(FILL,"An attribute that can hold several values for one entity, such as a doctor's phone numbers, is a ____ attribute.",["multivalued","multi-valued","multi valued"],"Drawn with a double oval.","It starts with \"m\" (11 letters)."),
+  T(FILL,"An attribute that cannot be divided any further is ____ (or atomic).",["simple"],"Simple (atomic) vs composite.","It starts with \"s\" (6 letters)."),
+  T(FILL,"A ____ attribute may be composed of several components, such as Address consisting of Apt#, House#, Street, City, State, ZipCode and Country.",["composite"],"Composite attributes can be divided into smaller parts.","It starts with \"c\" (9 letters).")
+ ]},
+{title:"Relationships and cardinality",lesson:["The **degree** of a relationship type is the number of entity types in it (2 = binary).","A **recursive** relationship relates an entity type to itself and needs **role names**.","**Cardinality ratio**: 1:1, 1:N or M:N, the maximum number of relationship instances an entity can join.","**Participation**:","- **Total** (double line): every entity must take part.","- **Partial** (single line): only some take part.","A relationship can have its own attributes, such as the Date and Diagnosis of a TREATS relationship."],qs:[
+  M(THEORY,"The number of entity types taking part in a relationship type is its:","Degree",["Cardinality","Participation","Arity of the entity"],"Degree: binary (2), ternary (3).","Rule out “Cardinality” first."),
+  M(THEORY,"A relationship between DOCTOR and DOCTOR (consultant supervises junior) is:","Recursive, with role names",["Ternary","Identifying","Derived"],"Recursive (unary) relationship; role names tell the sides apart.","Rule out “Ternary” first."),
+  M(THEORY,"Each employee works for one department; a department has many employees. WORKS_FOR (EMPLOYEE:DEPARTMENT) is:","N:1",["1:1","1:N","M:N"],"Many employees, one department.","Rule out “1:1” first."),
+  M(THEORY,"Every department must have a manager. DEPARTMENT's participation in MANAGES is:","Total, drawn as a double line",["Partial","Recursive","Derived"],"Total participation (existence dependency), a double line.","Rule out “Partial” first."),
+  T(FILL,"A relationship type of degree 2 is called ____.",["binary"],"Binary: two participating entity types.","It starts with \"b\" (6 letters)."),
+  T(FILL,"A relationship in which an entity type relates to itself, such as SUPERVISION on EMPLOYEE, is a ____ relationship.",["recursive","unary","self-referencing","self referencing","ring"],"Role names (supervisor, supervisee) are required to tell the two roles apart.","It starts with \"r\" (9 letters)."),
+  T(FILL,"____ participation, drawn as a double line, means every entity of the type must take part in the relationship.",["total","mandatory"],"Total (existence dependency).","It starts with \"t\" (5 letters)."),
+  T(FILL,"____ participation means only some of the entities take part in the relationship.",["partial","optional"],"Partial, drawn as a single line.","It starts with \"p\" (7 letters).")
+ ]},
+{title:"Weak entities",lesson:["A **weak entity type** has no key attribute of its own.","- Drawn as a **double rectangle**.","- Linked to its **owner** (identifying) entity by an **identifying relationship**, drawn as a **double diamond**.","- It always has **total participation** in that relationship.","- Its **partial key** (dashed underline) plus the owner's key identifies it.","Example: Ward 1 in Cardiology and Ward 1 in Maternity are different wards, so WARD is weak, owned by DEPARTMENT, with partial key Ward_no."],qs:[
+  M(THEORY,"An entity type with no key attribute of its own is a:","Weak entity",["Strong entity","Relationship","Composite attribute"],"Weak entity type: a double rectangle, identified through its owner.","Rule out “Strong entity” first."),
+  M(THEORY,"The relationship that links a weak entity to its owner is drawn as a:","Double diamond",["Single diamond","Double oval","Dashed oval"],"The identifying relationship: a double diamond.","Rule out “Single diamond” first."),
+  M(THEORY,"Ward 1 in Cardiology and Ward 1 in Maternity are different wards. So WARD is:","A weak entity owned by DEPARTMENT, partial key Ward_no",["A strong entity with key Ward_no","A relationship","A multivalued attribute"],"From the Hospital assignment's marking notes.","Rule out “A strong entity with key Ward_no” first."),
+  T(FILL,"A weak entity type has no ____ attribute of its own.",["key"],"It is identified by its partial key plus its owner.","It starts with \"k\" (3 letters)."),
+  T(FILL,"A weak entity type always has ____ participation in its identifying relationship.",["total"],"A weak entity cannot exist without its owner.","It starts with \"t\" (5 letters)."),
+  T(FILL,"The DEPENDENT entity type is a weak entity identified by the dependent's first name and the specific EMPLOYEE it is related to, so the Name of DEPENDENT is the ____ key.",["partial"],"A weak entity's partial key plus the owner's key identifies it.","It starts with \"p\" (7 letters).")
+ ]}
+],boss:[
+  T(FILL,"The phases of database design are requirements collection, ____ design, logical design and physical design.",["conceptual"],"Conceptual design produces the ER diagram.","It starts with \"c\" (10 letters).",{"t":0}),
+  B(FILL,"In Chen notation entity types are drawn as ____, relationship types as ____ and attributes as ovals.",[["rectangles","rectangle","boxes"],["diamonds","diamond"]],"Rectangle = entity, diamond = relationship, oval = attribute.","The blanks start with \"r\" (10 letters), \"d\" (8 letters).",{"t":0}),
+  M(THEORY,"Age, calculated from Birth_date, is a:","Derived attribute",["Key attribute","Multivalued attribute","Composite attribute"],"Derived: drawn as a dashed oval.","Rule out “Key attribute” first.",{t:1}),
+  M(THEORY,"When an attribute value is not applicable or unknown, it is:","NULL",["Zero","A derived value","A key"],"NULL. Each attribute takes values from its value set (domain).","Rule out “Zero” first.",{t:1}),
+  T(FILL,"An attribute whose value can be calculated from another, such as Age from Birth_date, is a ____ attribute.",["derived"],"Drawn with a dashed oval.","It starts with \"d\" (7 letters).",{"t":1}),
+  T(FILL,"In ER diagrams, multi-valued attributes are displayed in ____ ovals to distinguish them from simple attributes.",["double"],"Multivalued attribute = double oval.","It starts with \"d\" (6 letters).",{"t":1}),
+  M(THEORY,"A doctor treats a patient on a date with a diagnosis. Date and Diagnosis belong to:","The TREATS relationship",["DOCTOR","PATIENT","Neither: drop them"],"They describe one doctor–patient pairing, so they are attributes of the M:N relationship.","Rule out “DOCTOR” first.",{t:2}),
+  T(FILL,"The ____ of a relationship type is the number of entity types that participate in it.",["degree"],"Degree 2 = binary, degree 3 = ternary.","It starts with \"d\" (6 letters).",{"t":2}),
+  T(FILL,"The ____ ratio states the maximum number of relationship instances an entity can take part in: 1:1, 1:N or M:N.",["cardinality","cardinality ratio"],"Cardinality ratio = structural constraint on the maximum.","It starts with \"c\" (11 letters).",{"t":2}),
+  T(FILL,"The schema description of a relationship that identifies the relationship name, participating entity types and certain relationship constraints is called the relationship ____.",["type"],"A relationship type is the schema description; the relationship set is its current state.","It starts with \"t\" (4 letters).",{"t":2}),
+  T(FILL,"The attribute that distinguishes weak entities of the same owner is the ____ key.",["partial"],"Partial key (discriminator), dashed underline.","It starts with \"p\" (7 letters).",{"t":3}),
+  B(FILL,"A weak entity type is drawn as a ____ rectangle, and its identifying relationship as a ____ diamond.",[["double"],["double"]],"Weak entity: double rectangle. Identifying relationship: double diamond.","The blanks start with \"d\" (6 letters), \"d\" (6 letters).",{"t":3})
+]},
+
+{name:"Relational Model",missions:[
+{title:"Relations, tuples and domains",lesson:["A **relation** is a table. Its parts:","- **Tuple**: a row.","- **Attribute**: a column.","- **Domain**: the set of atomic values an attribute may take.","- **Degree** (arity): the number of attributes.","A **relation schema** R(A1, ..., An) has a name and an attribute list."],qs:[
+  M(THEORY,"In the relational model, a row is called a:","Tuple",["Domain","Attribute","Relation"],"Row = tuple, column header = attribute, table = relation.","Rule out “Domain” first."),
+  M(THEORY,"A set of atomic values from which an attribute takes its values is a:","Domain",["Tuple","Key","State"],"Domain, e.g. the set of valid phone numbers.","Rule out “Tuple” first."),
+  M(THEORY,"R(A₁, …, Aₙ) with a name and attribute list is a:","Relation schema",["Relation state","Tuple","Domain"],"The schema; r(R), a set of tuples, is the state.","Rule out “Relation state” first."),
+  T(FILL,"A row of a relation is called a ____.",["tuple"],"Tuple = row, attribute = column, relation = table.","It starts with \"t\" (5 letters)."),
+  T(FILL,"The set of atomic values an attribute may take is its ____.",["domain"],"Domain, for example valid 9-digit strings for Ssn.","It starts with \"d\" (6 letters)."),
+  T(FILL,"The number of attributes in a relation is its ____.",["degree","arity"],"Degree (arity).","It starts with \"d\" (6 letters)."),
+  T(FILL,"The relational model of data is based on the concept of a ____.",["relation","relations"],"A relation is the basic building block; informally a table.","It starts with \"r\" (8 letters).")
+ ]},
+{title:"Keys",lesson:["- **Superkey**: any set of attributes whose values are unique for every tuple.","- **Candidate key**: a minimal superkey.","- **Primary key**: the candidate key chosen to identify tuples. It can never be NULL.","- **Foreign key**: attributes in one relation that refer to the primary key of another."],qs:[
+  M(THEORY,"Any set of attributes whose values are unique for every tuple is a:","Superkey",["Foreign key","Domain","Partial key"],"A superkey. A minimal superkey is a key (candidate key).","Rule out “Foreign key” first."),
+  M(THEORY,"A minimal superkey is a:","Candidate key",["Foreign key","Composite attribute","Tuple"],"Remove any attribute and it is no longer unique. One candidate key is chosen as the primary key.","Rule out “Foreign key” first."),
+  T(FILL,"A ____ key is a minimal superkey: remove any attribute and it is no longer unique.",["candidate"],"Candidate key = minimal superkey.","It starts with \"c\" (9 letters)."),
+  T(FILL,"The ____ key is the candidate key chosen to identify tuples, and it can never be NULL.",["primary"],"Chosen arbitrarily when there are several candidates.","It starts with \"p\" (7 letters)."),
+  T(FILL,"The ____ key role is based on determination: knowing the value of attribute A allows you to determine the value of attribute B.",["primary","candidate","super","superkey","functional"],"A key determines every other attribute of the tuple, because its value identifies exactly one tuple. (The PDF leaves the first word of the sentence blank, so several key types are accepted.)","It starts with \"p\" (7 letters).")
+ ]},
+{title:"Integrity constraints",lesson:["- **Domain constraint**: each value must come from its attribute's domain.","- **Key constraint**: no two tuples may share a key value.","- **Entity integrity**: no primary key value may be NULL.","- **Referential integrity**: a foreign key value must match an existing primary key value in the referenced relation, or be NULL."],qs:[
+  M(THEORY,"'No primary key value can be NULL' is the:","Entity integrity constraint",["Referential integrity constraint","Domain constraint","Key constraint"],"Entity integrity.","Rule out “Referential integrity constraint” first."),
+  M(THEORY,"A foreign key value must match an existing primary key value in the referenced relation or be NULL. This is:","Referential integrity",["Entity integrity","Domain constraint","Key constraint"],"Referential integrity.","Rule out “Entity integrity” first."),
+  M(THEORY,"Two tuples with the same primary key value break the:","Key constraint",["Domain constraint","Referential integrity","Entity integrity"],"Key values must be unique.","Rule out “Domain constraint” first."),
+  T(FILL,"The ____ integrity constraint says that no primary key value may be NULL.",["entity"],"Entity integrity.","It starts with \"e\" (6 letters)."),
+  T(FILL,"The ____ constraint says that each attribute value must come from the attribute's domain.",["domain"],"Inserting '30/01/1990' into a DATE column breaks it.","It starts with \"d\" (6 letters)."),
+  T(FILL,"Constraints are conditions that must hold on ____ valid relation states.",["all"],"A valid relation state is one that satisfies every constraint.","It starts with \"a\" (3 letters).")
+ ]},
+{title:"ON DELETE actions",lesson:["What happens to referencing rows when the referenced row is deleted?","- **RESTRICT**: refuse the delete.","- **CASCADE**: delete the referencing rows too.","- **SET NULL**: set their foreign key to NULL.","$ FOREIGN KEY (Dno) REFERENCES DEPARTMENT(Dnumber)","$   ON DELETE SET NULL"],qs:[
+  M(THEORY,"Deleting a department that employees reference sets their Dno to NULL. The foreign key was declared:","ON DELETE SET NULL",["ON DELETE RESTRICT","ON DELETE CASCADE","UNIQUE"],"SET NULL. CASCADE deletes the employees; RESTRICT refuses the delete.","Rule out “ON DELETE RESTRICT” first."),
+  T(FILL,"If deleting a department should also delete its employees, the foreign key is declared ON DELETE ____.",["CASCADE"],"CASCADE propagates the delete.","It starts with \"C\" (7 letters)."),
+  T(FILL,"ON DELETE ____ NULL sets the referencing foreign keys to NULL when the referenced row is deleted.",["SET"],"ON DELETE SET NULL.","It starts with \"S\" (3 letters).")
+ ]}
+],boss:[
+  M(THEORY,"The number of attributes of a relation is its:","Degree (arity)",["Cardinality","Domain","Key"],"Degree. The number of tuples is the cardinality.","Rule out “Cardinality” first.",{t:0}),
+  T(FILL,"A column of a relation is an ____.",["attribute"],"Attribute = column header in the formal model.","It starts with \"a\" (9 letters).",{"t":0}),
+  T(FILL,"Informally, a relation looks like a table of values or, to some extent, a flat ____ of records.",["file"],"A relation resembles a flat file of records.","It starts with \"f\" (4 letters).",{"t":0}),
+  T(FILL,"Any set of attributes whose values are unique for every tuple is a ____.",["superkey","super key"],"A superkey may contain extra attributes.","It starts with \"s\" (8 letters).",{"t":1}),
+  T(FILL,"A ____ key is an attribute in one relation that refers to the primary key of another.",["foreign"],"Foreign keys carry the relationships between tables.","It starts with \"f\" (7 letters).",{"t":1}),
+  M(THEORY,"Inserting '30/01/1990' into a DATE column breaks the:","Domain constraint",["Key constraint","Entity integrity","Referential integrity"],"Each value must come from the attribute's domain.","Rule out “Key constraint” first.",{t:2}),
+  T(FILL,"The ____ constraint says that no two tuples may have the same value for a key.",["key"],"Key constraint (uniqueness).","It starts with \"k\" (3 letters).",{"t":2}),
+  T(FILL,"A special ____ value is used to represent values that are unknown or inapplicable to certain tuples.",["NULL"],"NULL means unknown, not applicable or missing.","It starts with \"N\" (4 letters).",{"t":2}),
+  T(FILL,"ON DELETE ____ refuses to delete a department that employees still reference.",["RESTRICT"],"RESTRICT blocks the delete.","It starts with \"R\" (8 letters).",{"t":3})
+]},
+
+{name:"SQL",missions:[
+{title:"SQL languages and data types",lesson:["- **DDL** (definition): CREATE, ALTER, DROP.","- **DML** (manipulation): INSERT, SELECT, UPDATE, DELETE.","- **DCL** (control): GRANT, REVOKE, DENY.","Data types:","- `CHAR(n)`: exactly n characters, padded.","- `VARCHAR(n)`: variable length, up to n.","- `INT`, `DATE`.","- `DECIMAL(p,s)`: p digits in total, s of them after the point."],qs:[
+  M(THEORY,"CREATE, ALTER and DROP belong to:","DDL",["DML","DCL","TCL"],"Data Definition Language. INSERT/SELECT/UPDATE/DELETE are DML; GRANT/REVOKE/DENY are DCL.","Rule out “DML” first."),
+  M(THEORY,"GRANT and REVOKE belong to:","DCL",["DDL","DML","None"],"Data Control Language.","Rule out “DDL” first."),
+  M(THEORY,"DECIMAL(10,2) allows:","10 digits in total, 2 after the point",["10 digits before the point","2 digits in total","Text of length 10"],"Precision 10, scale 2.","Rule out “10 digits before the point” first."),
+  T(FILL,"CREATE, ALTER and DROP are ____ statements (data definition language).",["DDL","data definition language"],"DDL defines structure.","It starts with \"D\" (3 letters)."),
+  T(FILL,"GRANT, REVOKE and DENY are ____ statements (data control language).",["DCL","data control language"],"DCL controls access.","It starts with \"D\" (3 letters)."),
+  T(FILL,"____(9) stores exactly 9 characters and pads shorter values with spaces.",["CHAR"],"CHAR(n) is fixed length; VARCHAR(n) is variable up to n.","It starts with \"C\" (4 letters)."),
+  T(FILL,"In DECIMAL(10,2) the 10 is the precision (total digits) and the 2 is the ____ (digits after the point).",["scale"],"Precision 10, scale 2: for example 12345678.90.","It starts with \"s\" (5 letters)."),
+  T(FILL,"A column holding a calendar date such as a birth date uses the ____ data type.",["DATE"],"DATE.","It starts with \"D\" (4 letters).")
+ ]},
+{title:"CREATE TABLE and constraints",lesson:["$ CREATE TABLE DEPARTMENT (","$   Dnumber INT PRIMARY KEY,","$   Dname VARCHAR(15) NOT NULL UNIQUE,","$   Mgr_ssn CHAR(9) DEFAULT NULL","$ );","- `NOT NULL`: a value is required.","- `UNIQUE`: no duplicates.","- `DEFAULT x`: used when an INSERT gives no value.","- `PRIMARY KEY`: unique and never NULL."],qs:[
+  T(STMT,"Fill in the missing keyword.",["TABLE"],"CREATE TABLE name (column definitions);","It starts with \"T\" (5 letters).",{"code":"CREATE ____ DEPARTMENT (Dnumber INT, Dname VARCHAR(15));"}),
+  T(STMT,"Fill in the missing keyword.",["KEY"],"PRIMARY KEY.","It starts with \"K\" (3 letters).",{"code":"CREATE TABLE EMPLOYEE (Ssn CHAR(9) PRIMARY ____, Salary DECIMAL(10,2));"}),
+  T(STMT,"Fill in the missing keyword.",["NOT"],"NOT NULL makes Dname required.","It starts with \"N\" (3 letters).",{"code":"CREATE TABLE DEPARTMENT (Dnumber INT, Dname VARCHAR(15) ____ NULL);"}),
+  T(STMT,"Fill in the missing keyword.",["UNIQUE"],"UNIQUE forbids duplicate Dname values.","It starts with \"U\" (6 letters).",{"code":"CREATE TABLE DEPARTMENT (Dnumber INT, Dname VARCHAR(15) NOT NULL ____);"}),
+  T(STMT,"Fill in the missing keyword.",["DEFAULT"],"DEFAULT 1: used when an INSERT gives no Dno.","It starts with \"D\" (7 letters).",{"code":"CREATE TABLE EMPLOYEE (Ssn CHAR(9), Dno INT ____ 1);"}),
+  B(STMT,"Fill in each missing keyword or value.",[["CREATE"],["KEY"],["UNIQUE"]],"CREATE TABLE ... PRIMARY KEY ... NOT NULL UNIQUE.","The blanks start with \"C\" (6 letters), \"K\" (3 letters), \"U\" (6 letters).",{"code":"____ TABLE DEPARTMENT (\n  Dnumber INT PRIMARY ____,\n  Dname VARCHAR(15) NOT NULL ____\n);"})
+ ]},
+{title:"Keys, ALTER and DROP",lesson:["$ FOREIGN KEY (Dno) REFERENCES DEPARTMENT(Dnumber)","$   ON DELETE CASCADE","$ ALTER TABLE EMPLOYEE ADD Email VARCHAR(40);  # change structure","$ DROP TABLE EMPLOYEE;                          # remove table and rows","`ALTER TABLE` changes the structure; `UPDATE` changes the data."],qs:[
+  M(THEORY,"Which declares a foreign key?","FOREIGN KEY (Dno) REFERENCES DEPARTMENT(Dnumber)",["PRIMARY KEY (Dno)","UNIQUE (Dno)","CHECK (Dno)"],"FOREIGN KEY (cols) REFERENCES table(cols), optionally with ON DELETE.","Rule out “PRIMARY KEY (Dno)” first."),
+  T(STMT,"Fill in the missing keyword.",["REFERENCES"],"FOREIGN KEY (cols) REFERENCES table(cols).","It starts with \"R\" (10 letters).",{"code":"FOREIGN KEY (Dno) ____ DEPARTMENT(Dnumber)"}),
+  B(STMT,"Fill in each missing keyword or value.",[["REFERENCES"],["DELETE"]],"REFERENCES names the parent table; ON DELETE CASCADE removes children with the parent.","The blanks start with \"R\" (10 letters), \"D\" (6 letters).",{"code":"CREATE TABLE EMPLOYEE (\n  Ssn CHAR(9) PRIMARY KEY,\n  Dno INT,\n  FOREIGN KEY (Dno) ____ DEPARTMENT(Dnumber)\n    ON ____ CASCADE\n);"}),
+  M(THEORY,"To add an Email column to EMPLOYEE:","ALTER TABLE EMPLOYEE ADD Email VARCHAR(40);",["UPDATE EMPLOYEE ADD Email;","INSERT COLUMN Email;","CREATE Email IN EMPLOYEE;"],"ALTER TABLE … ADD column.","Rule out “UPDATE EMPLOYEE ADD Email;” first."),
+  T(STMT,"Fill in the missing keyword.",["DROP"],"DROP TABLE removes the table and all its rows.","It starts with \"D\" (4 letters).",{"code":"____ TABLE EMPLOYEE;"})
+ ]},
+{title:"INSERT and SELECT",lesson:["$ INSERT INTO DEPARTMENT (Dname, Dnumber) VALUES ('Finance', 6);","$ SELECT Fname, Lname FROM EMPLOYEE;","$ SELECT * FROM EMPLOYEE WHERE Dno = 5 AND Salary > 30000;","$ SELECT * FROM EMPLOYEE WHERE Super_ssn IS NULL;","- `WHERE` keeps only rows that meet the condition.","- `AND` needs both conditions.","- NULL is never equal to anything, so test it with `IS NULL` / `IS NOT NULL`, never `= NULL`."],qs:[
+  M(THEORY,"Which adds a new row?","INSERT INTO EMPLOYEE VALUES (…);",["ADD ROW EMPLOYEE (…);","UPDATE EMPLOYEE NEW (…);","CREATE ROW (…);"],"INSERT INTO table [(cols)] VALUES (…).","Rule out “ADD ROW EMPLOYEE (…);” first."),
+  T(STMT,"Fill in the missing keyword.",["INTO"],"INSERT INTO table VALUES (...).","It starts with \"I\" (4 letters).",{"code":"INSERT ____ DEPARTMENT VALUES ('Finance', 6, NULL, NULL);"}),
+  T(STMT,"Fill in the missing keyword.",["FROM"],"SELECT columns FROM table.","It starts with \"F\" (4 letters).",{"code":"SELECT Fname, Lname ____ EMPLOYEE;"}),
+  T(FILL,"To show only the rows that meet a condition, add a ____ clause to SELECT.",["WHERE"],"SELECT columns FROM table WHERE condition.","It starts with \"W\" (5 letters)."),
+  T(STMT,"Fill in the missing keyword.",["AND"],"AND requires both conditions to be true.","It starts with \"A\" (3 letters).",{"code":"SELECT * FROM EMPLOYEE WHERE Dno = 5 ____ Salary > 30000;"}),
+  M(THEORY,"Why is WHERE Super_ssn = NULL wrong?","NULL is never equal to anything; use IS NULL",["Super_ssn can't be NULL","= is not SQL","It deletes rows"],"Comparisons with NULL are unknown. Use IS NULL / IS NOT NULL.","Rule out “Super_ssn can't be NULL” first."),
+  T(STMT,"Fill in the missing keyword.",["NOT"],"IS NOT NULL.","It starts with \"N\" (3 letters).",{"code":"SELECT * FROM EMPLOYEE WHERE Super_ssn IS ____ NULL;"}),
+  B(STMT,"Fill in each missing keyword or value.",[["FROM"],["AND"]],"SELECT ... FROM ... WHERE ... AND ...","The blanks start with \"F\" (4 letters), \"A\" (3 letters).",{"code":"SELECT Fname, Lname\n____ EMPLOYEE\nWHERE Dno = 5 ____ Salary > 30000;"})
+ ]},
+{title:"UPDATE and DELETE",lesson:["$ UPDATE EMPLOYEE SET Salary = 45000 WHERE Ssn = '123456789';","$ DELETE FROM EMPLOYEE WHERE Dno = 4;","Always add a `WHERE`. Without it, `UPDATE` changes every row and `DELETE` removes every row."],qs:[
+  M(THEORY,"Which changes existing rows?","UPDATE",["INSERT","ALTER","GRANT"],"UPDATE … SET … WHERE … changes values; ALTER changes structure.","Rule out “INSERT” first."),
+  T(STMT,"Fill in the missing keyword.",["SET"],"UPDATE table SET column = value WHERE condition.","It starts with \"S\" (3 letters).",{"code":"UPDATE EMPLOYEE ____ Salary = 45000 WHERE Ssn = '123456789';"}),
+  B(STMT,"Fill in each missing keyword or value.",[["UPDATE"],["SET"],["WHERE"]],"UPDATE ... SET ... WHERE ...","The blanks start with \"U\" (6 letters), \"S\" (3 letters), \"W\" (5 letters).",{"code":"____ EMPLOYEE\n____ Salary = 50000\n____ Ssn = '123456789';"})
+ ]},
+{title:"GRANT, REVOKE and DENY",lesson:["$ GRANT SELECT ON EMPLOYEE TO kofi;","$ GRANT SELECT ON EMPLOYEE TO PUBLIC;  # every user","$ DENY SELECT ON EMPLOYEE TO kofi;","$ REVOKE SELECT ON EMPLOYEE FROM kofi;","- **DENY overrides GRANT**, even a grant made to PUBLIC.","- **REVOKE** removes an earlier GRANT or DENY, so the PUBLIC grant applies again."],qs:[
+  T(STMT,"Fill in the missing keyword.",["TO"],"GRANT privilege ON object TO user.","It starts with \"T\" (2 letters).",{"code":"GRANT SELECT ON EMPLOYEE ____ kofi;"}),
+  T(STMT,"Fill in the missing keyword.",["REVOKE"],"REVOKE removes a previous GRANT or DENY.","It starts with \"R\" (6 letters).",{"code":"____ SELECT ON EMPLOYEE FROM kofi;"}),
+  T(FILL,"____ overrides GRANT, even a grant made to PUBLIC.",["DENY"],"DENY always wins over GRANT.","It starts with \"D\" (4 letters)."),
+  M(THEORY,"PUBLIC has SELECT on EMPLOYEE and kofi has been DENIED SELECT. Can kofi read EMPLOYEE?","No, DENY overrides the grant",["Yes, PUBLIC wins","Only on Mondays","Only with UPDATE"],"DENY beats GRANT, including grants to PUBLIC.","Rule out “Yes, PUBLIC wins” first.")
+ ]}
+],boss:[
+  M(THEORY,"Which type stores exactly 9 characters, padding if shorter?","CHAR(9)",["VARCHAR(9)","INT","DECIMAL(9)"],"CHAR(n) is fixed length; VARCHAR(n) is variable up to n.","Rule out “VARCHAR(9)” first.",{t:0}),
+  T(FILL,"INSERT, SELECT, UPDATE and DELETE are ____ statements (data manipulation language).",["DML","data manipulation language"],"DML works on the data.","It starts with \"D\" (3 letters).",{"t":0}),
+  T(FILL,"____(20) stores variable-length text of up to 20 characters.",["VARCHAR"],"VARCHAR(n).","It starts with \"V\" (7 letters).",{"t":0}),
+  M(THEORY,"Which makes Dname required and unique?","Dname VARCHAR(15) UNIQUE NOT NULL",["Dname VARCHAR(15) DEFAULT NULL","Dname KEY","Dname REQUIRED"],"NOT NULL forbids NULL; UNIQUE forbids duplicates.","Rule out “Dname VARCHAR(15) DEFAULT NULL” first.",{t:1}),
+  M(THEORY,"Dno INT DEFAULT 1 means:","If an INSERT gives no Dno, it becomes 1",["Dno must be 1","Dno is the key","Dno can't change"],"The default is used when no value is given.","Rule out “Dno must be 1” first.",{t:1}),
+  T(STMT,"Fill in the missing keyword.",["DELETE"],"ON DELETE SET NULL.","It starts with \"D\" (6 letters).",{"code":"FOREIGN KEY (Dno) REFERENCES DEPARTMENT(Dnumber) ON ____ SET NULL","t":2}),
+  T(STMT,"Fill in the missing keyword.",["ADD"],"ALTER TABLE ... ADD column.","It starts with \"A\" (3 letters).",{"code":"ALTER TABLE EMPLOYEE ____ Email VARCHAR(40);","t":2}),
+  T(STMT,"Fill in the missing keyword.",["VALUES"],"INSERT INTO table (columns) VALUES (...).","It starts with \"V\" (6 letters).",{"code":"INSERT INTO DEPARTMENT (Dname, Dnumber) ____ ('Finance', 6);","t":3}),
+  T(STMT,"Fill in the missing keyword.",["WHERE"],"WHERE keeps only the rows meeting the condition.","It starts with \"W\" (5 letters).",{"code":"SELECT * FROM EMPLOYEE ____ Salary > 30000;","t":3}),
+  T(STMT,"Fill in the missing keyword.",["NULL"],"Test for NULL with IS NULL, never = NULL.","It starts with \"N\" (4 letters).",{"code":"SELECT * FROM EMPLOYEE WHERE Super_ssn IS ____;","t":3}),
+  B(STMT,"Fill in each missing keyword or value.",[["NULL"],["5"]],"IS NULL finds employees with no supervisor; Dno = 5 narrows to department 5.","The blanks start with \"N\" (4 letters), \"5\" (1 digit).",{"code":"SELECT * FROM EMPLOYEE WHERE Super_ssn IS ____ AND Dno = ____;","t":3}),
+  T(STMT,"Fill in the missing keyword.",["DELETE"],"DELETE FROM table WHERE condition. Without WHERE, every row goes.","It starts with \"D\" (6 letters).",{"code":"____ FROM EMPLOYEE WHERE Dno = 4;","t":4}),
+  T(STMT,"Fill in the missing keyword.",["PUBLIC"],"PUBLIC means every user.","It starts with \"P\" (6 letters).",{"code":"GRANT SELECT ON EMPLOYEE TO ____;","t":5}),
+  M(THEORY,"REVOKE SELECT ON EMPLOYEE FROM kofi (after a DENY) does what?","Removes kofi's DENY entry, so the PUBLIC grant applies again",["Denies again","Deletes the table","Grants ALL"],"REVOKE removes a previous GRANT or DENY.","Rule out “Denies again” first.",{t:5})
+]},
+
+{name:"ER Case Studies",missions:[
+{title:"University: entities and keys",lesson:["Assignment 1 describes a university. Read the description, then answer questions about its entities, keys and attributes. No drawing is needed here.","- **DEPARTMENT**: name, department code, office number, office phone, college. Both name and code are unique.","- **COURSE**: course name, description, course number, semester hours, level, offering department. Course number is unique.","- **SECTION**: instructor, semester, year, course and section number. Section number (1, 2, 3, ...) only distinguishes sections of the same course in the same semester and year.","- **GRADE REPORT**: a student, a section, a letter grade and a numeric grade (0, 1, 2, 3, 4 for F, D, C, B, A).","Part (a) of the brief, which describes students, is missing from the source, so these questions avoid it."],qs:[
+  T(FILL,"DEPARTMENT has two attributes with unique values, name and code. Each of them is a ____ key, and one of them is chosen as the primary key.",["candidate"],"Both are minimal and unique, so both are candidate keys.","It starts with \"c\" (9 letters)."),
+  T(FILL,"The attributes of DEPARTMENT are name, code, office number, office phone and ____.",["college"],"From the brief: name, department code, office number, office phone and college.","It starts with \"c\" (7 letters)."),
+  M(THEORY,"Which attribute of COURSE can serve as its key?","Course number",["Course name","Level","Number of semester hours"],"Only the course number is stated to be unique.","Rule out “Course name” first."),
+  T(FILL,"Section number is unique only within the same course, semester and year. On its own it is only a ____ key of SECTION.",["partial"],"Section numbers restart for each course, semester and year, so they only distinguish sections within one group.","It starts with \"p\" (7 letters)."),
+  T(FILL,"If SECTION is treated as a weak entity type, its owner (identifying) entity type is ____.",["COURSE"],"Section number identifies a section only within its course, so COURSE is the natural owner. (Semester and year also take part in the partial key.)","It starts with \"C\" (6 letters)."),
+  T(FILL,"A grade report holds a letter grade and a numeric grade. A numeric grade of 4 corresponds to the letter grade ____.",["A"],"4, 3, 2, 1, 0 correspond to A, B, C, D, F.","It starts with \"A\" (1 letter)."),
+  T(FILL,"Since each letter grade maps to exactly one numeric grade, the numeric grade can be modelled as a ____ attribute.",["derived"],"A derived attribute is computed from another stored attribute.","It starts with \"d\" (7 letters).")
+ ]},
+{title:"University: relationships",lesson:["Reading the university brief as relationships:","- A department offers many courses; each course is offered by one department: **1:N**.","- A course has many sections; each section belongs to one course: **1:N**, with **total** participation for SECTION.","- A grade report pairs a student with a section: **M:N**, and the grades are **attributes of that relationship**.","When you list relations, an M:N relationship becomes its own relation holding foreign keys to both sides."],qs:[
+  T(FILL,"Each course is offered by one department and a department offers many courses, so the relationship between DEPARTMENT and COURSE has cardinality ratio 1:____.",["N","many"],"One department offers many courses: 1:N.","It starts with \"N\" (1 letter)."),
+  T(FILL,"Each section belongs to one course and a course can have many sections, so COURSE to SECTION is 1:____.",["N","many"],"One course has many sections: 1:N.","It starts with \"N\" (1 letter)."),
+  T(FILL,"The letter grade and numeric grade belong to neither STUDENT nor SECTION alone. They are attributes of the ____ between them.",["relationship","grade report"],"Attributes of an M:N relationship describe the pairing, not either entity.","It starts with \"r\" (12 letters)."),
+  T(FILL,"A section cannot exist without the course it belongs to, so SECTION has ____ participation in the course-section relationship.",["total"],"Every section must be related to a course: total participation (double line).","It starts with \"t\" (5 letters).")
+ ]},
+{title:"Research projects: entities",lesson:["Assignment 2 describes university research projects.","- Each project is managed by one professor, its **principal investigator**.","- It is worked on by one or more professors (**co-investigators**) and one or more graduate students (**research assistants**).","- **DEPARTMENT**: department number, department name, main office. A professor, the **chairman**, runs it.","- Each graduate student has one major department and a more senior graduate student as **student advisor**."],qs:[
+  T(FILL,"Each project is managed by one professor, known as the project's ____ investigator.",["principal"],"Principal investigator (PI).","It starts with \"p\" (9 letters)."),
+  T(FILL,"Professors who work on a project but do not manage it are its ____-investigators.",["co"],"Co-investigators.","It starts with \"c\" (2 letters)."),
+  T(FILL,"The key attribute of DEPARTMENT in this case study is the department ____.",["number"],"Departments have a department number, a name and a main office.","It starts with \"n\" (6 letters)."),
+  T(FILL,"A department's attributes are its number, its name and its main ____.",["office"],"Department number, department name and main office.","It starts with \"o\" (6 letters)."),
+  T(FILL,"A more senior graduate student who advises another on which courses to take is the student ____.",["advisor","adviser"],"The student advisor.","It starts with \"a\" (7 letters)."),
+  M(THEORY,"Which are the entity types in the research projects case study?","PROJECT, PROFESSOR, GRADUATE_STUDENT and DEPARTMENT",["PROJECT, SECTION, COURSE and DEPARTMENT","PROFESSOR, STUDENT, GRADE_REPORT and SECTION","PROJECT and DEPARTMENT only"],"Projects, professors, graduate students and departments all have their own attributes or roles.","Rule out “PROJECT, SECTION, COURSE and DEPARTMENT” first.")
+ ]},
+{title:"Research projects: relationships",lesson:["- **MANAGES** (PROFESSOR : PROJECT) is 1:N, total for PROJECT.","- **WORKS_ON** (PROFESSOR : PROJECT) is M:N, with at least one professor per project.","- **WORKS_IN** (PROFESSOR : DEPARTMENT) is M:N and carries the **time percentage** attribute.","- **CHAIRS** (PROFESSOR : DEPARTMENT) is 1:1 if you assume one chairmanship per professor.","- **MAJORS_IN** (GRADUATE_STUDENT : DEPARTMENT) is N:1.","- **SUPERVISES** links GRADUATE_STUDENT, PROJECT and PROFESSOR: a **ternary** relationship.","- **ADVISES** relates GRADUATE_STUDENT to itself: **recursive**, with roles advisor and advisee."],qs:[
+  T(FILL,"Each project has exactly one principal investigator, but a professor may manage many projects, so MANAGES from PROFESSOR to PROJECT is 1:____.",["N","many"],"One professor, many projects: 1:N.","It starts with \"N\" (1 letter)."),
+  T(FILL,"Every project must have a principal investigator, so PROJECT has ____ participation in MANAGES.",["total"],"Each project is managed by one professor: total participation.","It starts with \"t\" (5 letters)."),
+  T(FILL,"Each professor has a time percentage for every department they work in. It is an attribute of the ____ relationship between PROFESSOR and DEPARTMENT.",["WORKS_IN","works in","works for","works_for"],"Time percentage belongs to the pairing of a professor and a department, so it is a relationship attribute.","It starts with \"W\" (8 letters)."),
+  T(FILL,"Professors work in one or more departments, so PROFESSOR has ____ participation in WORKS_IN.",["total"],"At least one department per professor: total participation.","It starts with \"t\" (5 letters)."),
+  T(FILL,"Each graduate student has exactly one major department but a department has many students, so MAJORS_IN from GRADUATE_STUDENT to DEPARTMENT is N:____.",["1","one"],"Many students, one department: N:1.","It starts with \"1\" (1 digit)."),
+  T(FILL,"A graduate student working on a project is supervised by a professor, who may differ for each project. SUPERVISES therefore links three entity types, so its degree is ____.",["3","three","ternary"],"GRADUATE_STUDENT, PROJECT and PROFESSOR: a ternary relationship.","It starts with \"3\" (1 digit)."),
+  T(FILL,"In ADVISES a graduate student can play two roles: the advisee and the ____.",["advisor","adviser"],"Role names advisor and advisee distinguish the two participations of the same entity type.","It starts with \"a\" (7 letters)."),
+  T(FILL,"An M:N relationship such as WORKS_ON is mapped to its own ____ whose key combines the primary keys of both participating entity types.",["relation","table"],"M:N relationships need a separate relation with foreign keys to both sides.","It starts with \"r\" (8 letters).")
+ ]}
+],boss:[
+  T(FILL,"The value of course ____ is unique for each COURSE, so it is the key attribute of COURSE.",["number","no","num","course number","course_number"],"The brief says the course number is unique for each course.","It starts with \"n\" (6 letters).",{"t":0}),
+  M(THEORY,"Why can section number alone not identify a SECTION?","Its values 1, 2, 3, ... restart for each course in each semester and year",["It is always NULL","It is a derived attribute","It is a multivalued attribute"],"Two sections of different courses can both be section 1.","Rule out “It is always NULL” first.",{t:0}),
+  T(FILL,"Letter grade F corresponds to the numeric grade ____.",["0","zero"],"0, 1, 2, 3, 4 for F, D, C, B, A.","It starts with \"0\" (1 digit).",{"t":0}),
+  T(FILL,"A student can take many sections and a section has many students, so the relationship between STUDENT and SECTION recorded by a grade report is ____.",["M:N","many to many","many-to-many"],"Many students per section and many sections per student: M:N.","It starts with \"M\" (3 letters).",{"t":1}),
+  T(FILL,"When listing relations, the grade report becomes a relation containing foreign keys to the primary keys of STUDENT and ____.",["SECTION"],"An M:N relationship becomes its own relation with a foreign key to each participant.","It starts with \"S\" (7 letters).",{"t":1}),
+  T(FILL,"Graduate students who work on a project are known as the project's research ____.",["assistants"],"Research assistants.","It starts with \"a\" (10 letters).",{"t":2}),
+  T(FILL,"The professor who runs a department is known as its ____.",["chairman","chair","chairperson"],"The chairman of the department.","It starts with \"c\" (8 letters).",{"t":2}),
+  T(FILL,"Professors can work on many projects and each project is worked on by one or more professors, so WORKS_ON between PROFESSOR and PROJECT is ____.",["M:N","many to many","many-to-many"],"Many-to-many.","It starts with \"M\" (3 letters).",{"t":3}),
+  T(FILL,"A department has one chairman. Assuming a professor chairs at most one department, CHAIRS between PROFESSOR and DEPARTMENT is ____.",["1:1","one to one","one-to-one"],"One chairman per department and (by assumption) one department per chairman. The brief does not say a professor cannot chair two departments, so state your assumption.","It starts with \"1\" (3 letters).",{"t":3}),
+  T(FILL,"ADVISES relates GRADUATE_STUDENT to itself, so it is a ____ relationship that needs role names.",["recursive","unary","self-referencing","self referencing"],"Recursive (self-referencing) relationship.","It starts with \"r\" (9 letters).",{"t":3}),
+  M(THEORY,"Which relationship in the research case study is ternary?","SUPERVISES (graduate student, project, professor)",["MANAGES (professor, project)","CHAIRS (professor, department)","MAJORS_IN (graduate student, department)"],"The supervisor depends on the student and the project together, so three entity types are involved.","Rule out “MANAGES (professor, project)” first.",{t:3})
+]},
+
+{name:"Midsem 2026 Paper",missions:[
+{title:"Midsem: databases and file systems",lesson:["These are the fill-in questions from the 2026 midsem paper, part 1.","Revise: data, miniworld, catalog and meta-data, the DBMS, and the limits of file-based systems: incompatible file formats, ad hoc security, fixed queries, redundancy.","**Program-data independence** is the main characteristic that lets you change structures without changing the access programs."],qs:[
+  T(FILL,"Data is defined as known facts that can be recorded and that have ____ meaning.",["implicit"],"From the very first definition in the notes: data are known facts that can be recorded and that have implicit meaning.","It starts with \"i\" (8 letters)."),
+  T(FILL,"For a database to be accurate and reliable at all times, it must be a true reflection of the ____ that it represents; changes must be reflected as soon as possible.",["miniworld","mini-world","mini world","universe of discourse","UoD"],"A database represents some aspect of the real world, called the miniworld or universe of discourse (UoD).","It starts with \"m\" (9 letters)."),
+  T(FILL,"A Database Management System (DBMS) is software that allows users to create, store, manage, and ____ databases.",["manipulate","retrieve","query","access","maintain"],"The DBMS is the general-purpose software for defining, constructing, manipulating and sharing databases. Manipulating covers querying, updating and reporting.","It starts with \"m\" (10 letters)."),
+  T(FILL,"In traditional ____ processing, each user defines and implements the files needed for a specific software application as part of programming that application.",["file"],"Traditional file processing: the grade office and the accounts office each keep their own student files and programs, which leads to redundancy.","It starts with \"f\" (4 letters)."),
+  T(FILL,"In file-based systems, security requirements are added to the system in an ____ manner, making it difficult to enforce access constraints.",["ad hoc","ad-hoc","adhoc"],"With no central control, each application bolts on its own security piecemeal (ad hoc), so a consistent policy is hard to enforce.","It starts with \"a\" (6 letters)."),
+  T(FILL,"The file-based limitation where programs are written to satisfy only particular functions, requiring a new program for every new requirement, is called ____ queries or proliferation of application programs.",["fixed"],"Fixed queries: every new question needs a new program, so the number of programs keeps growing.","It starts with \"f\" (5 letters).")
+ ]},
+{title:"Midsem: DBMS functions and history",lesson:["Part 2 of the midsem paper.","Revise: consistency and integrity, declarative query languages, concurrent multi-user access, concurrency control, transaction isolation, active processing, the hierarchical and network models (mid 1960s) and the logical view of the relational model."],qs:[
+  T(FILL,"____ is a state where every relation in a database remains consistent, and a DBMS provides methods and techniques to detect attempts to leave the database in an inconsistent state.",["consistency"],"Consistency is one of the DBMS characteristics: the system can detect and refuse changes that would break its rules.","It starts with \"c\" (11 letters)."),
+  T(FILL,"Integrity refers to the maintenance and assurance that the data in a database are correct and ____.",["consistent"],"Integrity: the data are correct and consistent. Constraints are how a DBMS enforces it.","It starts with \"c\" (10 letters)."),
+  T(FILL,"DBMS supports a multi-user environment and allows users to access and manipulate data in ____.",["parallel","concurrently","concurrency"],"Multi-user and concurrent access: many users work on the same data at the same time, with concurrency control keeping it correct.","It starts with \"p\" (8 letters)."),
+  T(FILL,"____ control within the DBMS guarantees that each transaction is correctly executed or aborted.",["concurrency"],"Concurrency control makes sure each transaction either runs correctly or is aborted, as in the airline-seat example: one seat, one clerk at a time.","It starts with \"c\" (11 letters)."),
+  T(FILL,"The DBMS feature that takes internal actions on data is referred to as ____ processing.",["active"],"Active processing: triggers and active rules let the DBMS act on data by itself when events happen.","It starts with \"a\" (6 letters)."),
+  T(FILL,"The Hierarchical and Network Models were introduced in the mid ____ and dominated database processing during the 1970s.",["1960s","1960's","60s","1960"],"1960s: IMS (hierarchical) and CODASYL (network). Codd's relational model came in 1970.","It starts with \"1\" (5 letters).")
+ ]},
+{title:"Midsem: design and ER model",lesson:["Part 3 of the midsem paper.","Revise: initial state, requirements collection (interviews), the ER model as a **conceptual** schema, entity types and sets, multivalued attributes, underlined key attributes, value sets, relationship types and sets, MANAGES, and the **partial key** of a weak entity."],qs:[
+  T(FILL,"The ____ database state refers to the database state when it is initially loaded into the system.",["initial"],"Empty state → initial state (first load) → current state after each update. Each valid state satisfies the schema.","It starts with \"i\" (7 letters)."),
+  T(FILL,"During the requirements collection and analysis step, database designers ____ prospective database users to understand and document their data requirements.",["interview"],"Step 1 of database design: designers interview prospective users to understand and document their data requirements.","It starts with \"i\" (9 letters)."),
+  T(FILL,"A collection of similar entities grouped together is called an entity ____, similar to a class in object-oriented languages.",["type","set"],"Entity type (the class-like definition) / entity set (its current collection). Both words are used for a group of similar entities.","It starts with \"t\" (4 letters)."),
+  T(FILL,"A ____ attribute allows an entity to have multiple values for that attribute, such as Color of a CAR or PreviousDegrees of a STUDENT.",["multivalued","multi-valued","multi valued"],"Multivalued attributes are drawn as a double oval: {Color}, {PreviousDegrees}.","It starts with \"m\" (11 letters)."),
+  T(FILL,"Each attribute has a ____ set, also known as a data type, associated with it, such as integer, string, subrange, or enumerated type.",["value"],"The value set (domain) of an attribute lists the values it may take.","It starts with \"v\" (5 letters)."),
+  T(FILL,"Relationships of the same type are grouped or typed into a ____ type, such as WORKS_ON or MANAGES.",["relationship"],"A relationship type groups relationship instances of the same kind, such as all the WORKS_ON pairs.","It starts with \"r\" (12 letters)."),
+  T(FILL,"The relationship type connecting EMPLOYEE to DEPARTMENT for management purposes is called ____.",["MANAGES"],"In COMPANY, MANAGES is 1:1 between EMPLOYEE and DEPARTMENT, with the attribute Start_date. WORKS_FOR is the N:1 membership link.","It starts with \"M\" (7 letters)."),
+  T(FILL,"Entities of a weak entity type are identified by the combination of a ____ key of the weak entity type and the particular entity they are related to in the identifying entity type.",["partial"],"A weak entity has only a partial key (dashed underline), such as DEPENDENT's Dependent_name. It is unique only together with its owner's key.","It starts with \"p\" (7 letters).")
+ ]},
+{title:"Midsem: relational model",lesson:["Part 4 of the midsem paper.","Revise: relations as sets, attribute names, n-tuples, relation state vs Cartesian product of domains, primary keys, surrogate keys, the three constraint types (key, entity, **referential**) and the COMPANY schema, which has six relation schemas."],qs:[
+  T(FILL,"A relation is a mathematical concept based on the ideas of ____.",["sets","set","set theory"],"A relation is a set of tuples, so rows have no inherent order and no duplicates.","It starts with \"s\" (4 letters)."),
+  T(FILL,"In the formal model, the column header is called an ____ name.",["attribute"],"Informal → formal: table → relation, column header → attribute, row → tuple, set of allowed values → domain.","It starts with \"a\" (9 letters)."),
+  T(FILL,"The ____ state is a subset of the Cartesian product of the domains of its attributes.",["relation"],"r(R) ⊆ dom(A1) × dom(A2) × … × dom(An): a relation state picks some of all the possible combinations.","It starts with \"r\" (8 letters)."),
+  T(FILL,"If a relation has several candidate keys, one is chosen arbitrarily to be the ____ key.",["primary"],"One candidate key becomes the primary key (underlined); the rest stay unique keys.","It starts with \"p\" (7 letters)."),
+  T(FILL,"There are three main types of constraints in the relational model: key constraints, entity integrity constraints, and ____ integrity constraints.",["referential"],"Key, entity integrity (no NULL primary key) and referential integrity (foreign keys must match an existing row or be NULL).","It starts with \"r\" (11 letters)."),
+  T(FILL,"The ____ integrity constraint is specified between two relations and is used to maintain the consistency among tuples in the two relations.",["referential"],"Referential integrity works across two relations: a foreign key in one must refer to an existing primary key in the other.","It starts with \"r\" (11 letters).")
+ ]}
+],boss:[
+  T(FILL,"The database definition and descriptive information stored in the database in the form of a catalog or dictionary is called ____.",["meta-data","metadata","meta data"],"The DBMS catalog stores the structure of each file, data types and constraints. That description of the data is meta-data.","It starts with \"m\" (9 letters).",{"t":0}),
+  T(FILL,"Programs written in different languages that cannot easily access each other's files suffer from ____ file formats.",["incompatible"],"Incompatible file formats are one of the limitations of the file-based approach: a COBOL program cannot easily read a C program's files.","It starts with \"i\" (12 letters).",{"t":0}),
+  T(FILL,"The main characteristic of a database that allows changing data structures and storage organization without changing the DBMS access programs is called program-data ____.",["independence"],"Program-data independence: the structure lives in the catalog, not in the programs, so it can change without rewriting them.","It starts with \"i\" (12 letters).",{"t":0}),
+  T(FILL,"A DBMS provides a ____ query language as one of its key functions, as opposed to procedural programming.",["declarative","non-procedural","nonprocedural","high-level"],"With a declarative language such as SQL you say what you want, not how to fetch it. The DBMS works out the how.","It starts with \"d\" (11 letters).",{"t":1}),
+  T(FILL,"____ isolation is a property that determines when and how changes made by one operation become visible to other concurrent users and systems.",["transaction"],"Transaction isolation (the I in ACID) decides when one transaction's changes become visible to others.","It starts with \"t\" (11 letters).",{"t":1}),
+  T(FILL,"The relational model enables programmers to view data ____ rather than physically.",["logically","logical"],"Codd separated the logical organisation (schema) from the physical storage methods.","It starts with \"l\" (9 letters).",{"t":1}),
+  T(FILL,"An entity-relationship (ER) model is a ____ schema that describes how entities are related in a database and serves as a blueprint for database implementation.",["conceptual"],"Taken word for word from the ER lecture notes: the ER model is a conceptual schema and a blueprint for the physical database.","It starts with \"c\" (10 letters).",{"t":2}),
+  T(FILL,"In ER diagrams, each key attribute is ____ to distinguish it from other attributes.",["underlined"],"Key attributes have their names underlined inside the oval.","It starts with \"u\" (10 letters).",{"t":2}),
+  T(FILL,"The current set of relationship instances represented in the database, reflecting the current state of a relationship type, is called the relationship ____.",["set"],"Relationship type = the schema-level definition; relationship set = the instances that exist right now.","It starts with \"s\" (3 letters).",{"t":2}),
+  T(FILL,"A row in the CUSTOMER relation consisting of four values is called a ____-tuple.",["4","four"],"A tuple of n values is an n-tuple, so four values make a 4-tuple.","It starts with \"4\" (1 digit).",{"t":3}),
+  T(FILL,"Sometimes ____ or sequential numbers are assigned as keys to identify the rows in a table.",["row-ids","row ids","rowids","row-id","artificial keys","surrogate keys"],"When no natural key is convenient, a row-id or sequence number is used as an artificial (surrogate) key.","It starts with \"r\" (7 letters).",{"t":3}),
+  T(FILL,"The COMPANY database schema shown in the presentation contains ____ relation schemas.",["6","six"],"EMPLOYEE, DEPARTMENT, DEPT_LOCATIONS, PROJECT, WORKS_ON and DEPENDENT: six relation schemas.","It starts with \"6\" (1 digit).",{"t":3})
+]}
+];
+
+/* ===================== INDEX THE BANK ===================== */
+const Q = {};
+LEVELS.forEach((L, li) => {
+  L.missions.forEach((m, mi) => {
+    m.ids = m.qs.map((q, qi) => addQ(`${li}m${mi}.${qi}`, q, li, mi));
+  });
+  L.bossIds = L.boss.map((q, qi) => addQ(`${li}b.${qi}`, q, li, q.t));
+});
+function addQ(id, q, li, mi) {
+  q.id = id; q.level = li; q.topic = `${li}-${mi}`; Q[id] = q; return id;
+}
+const topicName = t => { const [l, m] = t.split("-").map(Number); return LEVELS[l].missions[m].title; };
+
+/* ===================== ANSWER CHECKING ===================== */
+const clean = s => String(s).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').trim().replace(/\s+/g, " ");
+function normCmd(s) {
+  return clean(s)
+    .replace(/["']/g, "")
+    .replace(/^\$\s+/, "")
+    .replace(/\s*(&&|>>|[|;<>])\s*/g, "$1")
+    .replace(/([^\s])\/(?=\s|$|[|;<>&])/g, "$1");
+}
+function normText(s) {
+  let t = clean(s).toLowerCase().replace(/["'`]/g, "");
+  if (!/[a-z0-9]/.test(t)) return t.replace(/\s/g, "");   // symbol answers: ~ .. ? && []
+  return t.replace(/[.,!]+$/, "").replace(/^(the|a|an) /, "").replace(/(\w)-(?=\w)/g, "$1 ");
+}
+function matchOne(input, accepted, isCmd) {
+  const norm = isCmd ? s => normCmd(s).toLowerCase() : normText;
+  const v = norm(input);
+  return v !== "" && accepted.some(a => norm(a) === v);
+}
+/** returns {ok, note} */
+function check(q, given) {
+  if (q.type === "mc") return {ok: given === q.right};
+  if (q.type === "text") return {ok: matchOne(given, q.a, false)};
+  if (q.type === "cmd") {
+    const ok = matchOne(given, q.a, true);
+    const caseSlip = ok && !q.a.some(a => normCmd(a) === normCmd(given));
+    return {ok, note: caseSlip ? "Accepted, but type it as `" + q.a[0] + "`." : ""};
+  }
+  if (q.type === "blanks") {
+    if (!q.anyOrder) return {ok: q.blanks.every((acc, i) => matchOne(given[i] || "", acc, false))};
+    const left = q.blanks.slice();
+    const ok = given.every(g => {
+      const i = left.findIndex(acc => matchOne(g, acc, false));
+      if (i < 0) return false;
+      left.splice(i, 1); return true;
+    });
+    return {ok: ok && left.length === 0};
+  }
+  // short answer: enough key ideas present
+  const text = " " + clean(given).toLowerCase() + " ";
+  const hits = q.keys.filter(group => group.some(k => k.length <= 3 ? new RegExp("\\b" + k + "\\b").test(text) : text.includes(k))).length;
+  return {ok: text.trim().length > 7 && hits >= (q.need || q.keys.length)};
+}
+function answerText(q) {
+  if (q.type === "mc") return q.right;
+  if (q.type === "blanks") return q.blanks.map(b => b[0]).join(" , ");
+  if (q.type === "short") return q.model;
+  return q.a[0];
+}
+
+/* ===================== STATE ===================== */
+const KEY = "databaseQuest.v1";
+const PASS = 80, BOSS_SIZE = 10, FINAL_SIZE = 20, EXAM_SIZE = 50;
+const fresh = () => ({xp:0, correct:0, incorrect:0, streak:0, best:0, done:{}, perfect:{}, boss:{}, finalBest:null, examBest:null,
+                      earned:{}, weak:{}, tstats:{}, badges:{}, session:null});
+let S_ = load();
+function load() {
+  try { return Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY)) || {}); }
+  catch (e) { return fresh(); }
+}
+let saveFailed = false;
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S_)); }
+  catch (e) { saveFailed = true; }
+}
+// drop a saved session that points at questions which no longer exist
+if (S_.session && !(S_.session.ids || []).every(id => Q[id])) S_.session = null;
+
+let viewLevel = null;     // level whose mission list is open
+let paused = false;       // map shown while a round is kept
+let resetArmed = false;
+
+const missionDone = (li, mi) => !!S_.done[`${li}-${mi}`];
+const allCleared = () => LEVELS.every((_, li) => (S_.boss[li] || 0) >= PASS);
+const currentLevel = () => { const i = LEVELS.findIndex((_, li) => (S_.boss[li] || 0) < PASS); return i < 0 ? LEVELS.length - 1 : i; };
+const accuracy = () => { const n = S_.correct + S_.incorrect; return n ? Math.round(100 * S_.correct / n) : 0; };
+const weakTopics = () => {
+  const set = new Set(Object.keys(S_.weak).filter(t => S_.weak[t] > 0));
+  Object.entries(S_.tstats).forEach(([t, s]) => { if (s.a >= 3 && s.c / s.a < 0.8) set.add(t); });
+  return [...set];
+};
+const masteredTopics = () => {
+  const weak = new Set(weakTopics());
+  return Object.keys(S_.tstats).filter(t => S_.tstats[t].a >= 3 && !weak.has(t));
+};
+function levelProgress(li) {
+  const total = LEVELS[li].missions.length + 1;
+  const done = LEVELS[li].missions.filter((_, mi) => missionDone(li, mi)).length + ((S_.boss[li] || 0) >= PASS ? 1 : 0);
+  return {done, total};
+}
+function overallProgress() {
+  let d = 0, t = 0;
+  LEVELS.forEach((_, li) => { const p = levelProgress(li); d += p.done; t += p.total; });
+  t += 2; if ((S_.finalBest || 0) >= PASS) d++; if (S_.examBest !== null) d++;
+  return Math.round(100 * d / t);
+}
+const RANKS = ["Data Apprentice","Schema Scout","Diagram Designer","Table Architect","Query Craftsman","Case Analyst","Midsem Challenger"];
+const rank = () => (S_.finalBest || 0) >= PASS ? "Database Master" : RANKS[currentLevel()];
+
+const BADGES = [
+  ["first","First Answer", () => S_.correct >= 1],
+  ["s5","5 Streak", () => S_.best >= 5],
+  ["s10","10 Streak", () => S_.best >= 10],
+  ["perfect","Flawless Mission", () => Object.keys(S_.perfect).length >= 1],
+  ["boss","Boss Slayer", () => Object.values(S_.boss).some(v => v >= PASS)],
+  ["half","Diagram Designer", () => (S_.boss[2] || 0) >= PASS],
+  ["perm","Key Keeper", () => (S_.boss[3] || 0) >= PASS],
+  ["sql","SQL Scribe", () => (S_.boss[4] || 0) >= PASS],
+  ["all","Seven Realms", () => allCleared()],
+  ["lect","Lecturer Defeated", () => (S_.finalBest || 0) >= PASS],
+  ["ready","Exam Ready", () => (S_.examBest || 0) >= PASS]
+];
+function awardBadges() {
+  BADGES.forEach(([id, name, test]) => {
+    if (!S_.badges[id] && test()) { S_.badges[id] = true; toast("Badge unlocked: " + name); }
+  });
+}
+
+/* ===================== SCORING ===================== */
+/** XP is paid once per question; replaying can only top a 5 up to 10. */
+function pay(id, amount) {
+  const gain = Math.max(0, amount - (S_.earned[id] || 0));
+  if (gain) { S_.earned[id] = amount; S_.xp += gain; }
+  return gain;
+}
+function recordAttempt(q, ok, isFirst, hinted) {
+  if (ok) { S_.correct++; S_.streak++; S_.best = Math.max(S_.best, S_.streak); }
+  else { S_.incorrect++; S_.streak = 0; }
+  if (isFirst) {
+    const t = S_.tstats[q.topic] || (S_.tstats[q.topic] = {a:0, c:0});
+    t.a++; if (ok && !hinted) t.c++;
+  }
+  if (!ok && isFirst) S_.weak[q.topic] = Math.min(3, (S_.weak[q.topic] || 0) + 1);
+  if (ok && isFirst && !hinted && S_.weak[q.topic]) S_.weak[q.topic]--;
+}
+
+/* ===================== SESSIONS ===================== */
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function questionsForTopics(topics, exclude, n) {
+  const pool = shuffle(Object.values(Q).filter(q => topics.includes(q.topic) && !exclude.includes(q.id)));
+  const out = [], seen = new Set();
+  pool.forEach(q => { if (out.length < n && !seen.has(q.topic)) { out.push(q.id); seen.add(q.topic); } });
+  pool.forEach(q => { if (out.length < n && !out.includes(q.id)) out.push(q.id); });
+  return out;
+}
+function blankQ() { return {attempts:0, hinted:false, status:"open", given:null, order:null, note:""}; }
+function startSession(mode, extra) {
+  S_.session = Object.assign({mode, i:0, results:[], review:[], phase:"q", q:blankQ(), gained:0}, extra);
+  viewLevel = null; paused = false; save(); render(); goToPanel();
+}
+function startMission(li, mi) {
+  const m = LEVELS[li].missions[mi];
+  // spaced repetition: bring back up to 2 questions on earlier weak topics
+  const weak = weakTopics().filter(t => t !== `${li}-${mi}` && Number(t.split("-")[0]) <= li);
+  const review = questionsForTopics(weak, m.ids, Math.min(2, weak.length));
+  startSession("mission", {level:li, mission:mi, ids:m.ids.concat(review), review, phase:"lesson"});
+}
+function startBoss(li) {
+  startSession("boss", {level:li, ids:shuffle(LEVELS[li].bossIds).slice(0, BOSS_SIZE)});
+}
+function startFinal() {
+  let ids = [];
+  LEVELS.forEach(L => ids.push(...shuffle(L.bossIds).slice(0, 2)));
+  const weakIds = questionsForTopics(weakTopics(), ids, 2);
+  ids.push(...weakIds);
+  const permIds = shuffle(Object.values(Q).filter(q => q.type !== "mc" && !ids.includes(q.id)).map(q => q.id));
+  ids.push(...permIds.slice(0, FINAL_SIZE - ids.length));
+  startSession("final", {ids:shuffle(ids)});
+}
+function startExam() {
+  const ids = [];
+  LEVELS.forEach((L, li) => {
+    const all = Object.values(Q).filter(q => q.level === li);
+    const shorts = shuffle(all.filter(q => q.type === "short")).slice(0, 1);
+    const rest = shuffle(all.filter(q => q.type !== "short")).slice(0, 6 - shorts.length);
+    ids.push(...shorts.concat(rest).map(q => q.id));
+  });
+  const perm = shuffle(Object.values(Q).filter(q => q.type !== "mc" && !ids.includes(q.id)).map(q => q.id));
+  ids.push(...perm.slice(0, EXAM_SIZE - ids.length));
+  startSession("exam", {ids:shuffle(ids)});
+}
+function startRevision() {
+  const weak = weakTopics();
+  if (!weak.length) return;
+  startSession("revision", {ids:questionsForTopics(weak, [], Math.min(10, Math.max(5, weak.length)))});
+}
+const isTest = s => s.mode === "boss" || s.mode === "final" || s.mode === "exam";
+
+function submit(given) {
+  const s = S_.session, st = s.q, q = Q[s.ids[s.i]];
+  if (!(st.status === "open" || st.status === "retry")) return;
+  const res = check(q, given);
+  st.given = given; st.attempts++; st.note = res.note || "";
+  if (isTest(s)) {                       // no marking is shown until the end
+    s.results[s.i] = {id:q.id, given, ok:res.ok};
+    st.status = "locked";
+  } else {
+    const first = st.attempts === 1;
+    recordAttempt(q, res.ok, first, st.hinted);
+    if (first) s.results[s.i] = {id:q.id, given, ok:res.ok, clean:res.ok && !st.hinted};
+    if (res.ok) {
+      const gain = pay(q.id, first && !st.hinted ? 10 : 5);
+      s.gained += gain; st.gain = gain; st.status = "right";
+      if (s.results[s.i]) s.results[s.i].solved = true;
+    } else {
+      st.status = st.attempts >= 2 ? "wrong" : "retry";
+    }
+    awardBadges();
+  }
+  save(); render(); focusPrimary();
+}
+function useHint() {
+  const s = S_.session;
+  if (!s || isTest(s) || !["open","retry"].includes(s.q.status)) return;
+  s.q.hinted = true; save(); render(); focusPrimary();
+}
+function next() {
+  const s = S_.session;
+  if (!["right","wrong","locked"].includes(s.q.status)) return;
+  if (s.i + 1 < s.ids.length) { s.i++; s.q = blankQ(); }
+  else finish();
+  save(); render(); focusPrimary(); goToPanel();
+}
+function finish() {
+  const s = S_.session;
+  s.phase = "summary";
+  if (isTest(s)) {
+    s.results.forEach(r => {
+      recordAttempt(Q[r.id], r.ok, true, false);
+      if (r.ok) s.gained += pay(r.id, 10);
+    });
+    scoreTest(s);
+  } else if (s.mode === "mission") {
+    const key = `${s.level}-${s.mission}`;
+    S_.done[key] = true;
+    const mainCount = s.ids.length - s.review.length;
+    s.perfect = s.results.slice(0, mainCount).every(r => r && r.clean);
+    if (s.perfect && !S_.perfect[key]) { S_.perfect[key] = true; S_.xp += 20; s.gained += 20; s.bonus = 20; }
+  }
+  awardBadges();
+}
+function scoreTest(s) {
+  s.pct = Math.round(100 * s.results.filter(r => r.ok).length / s.results.length);
+  if (s.mode === "boss") {
+    S_.boss[s.level] = Math.max(S_.boss[s.level] || 0, s.pct);
+    if (s.pct === 100 && !S_.perfect["boss" + s.level]) { S_.perfect["boss" + s.level] = true; S_.xp += 20; s.gained += 20; s.bonus = 20; }
+  }
+  if (s.mode === "final") S_.finalBest = Math.max(S_.finalBest || 0, s.pct);
+  if (s.mode === "exam") S_.examBest = Math.max(S_.examBest || 0, s.pct);
+}
+/** Keyword marking can miss a correct sentence, so short answers can be self-marked after seeing the model answer. */
+function selfMark(i) {
+  const s = S_.session;
+  const r = s.results[i], q = r && Q[r.id];
+  if (!r || r.ok || r.self || q.type !== "short") return;
+  r.self = true;
+  S_.incorrect = Math.max(0, S_.incorrect - 1); S_.correct++;
+  if (S_.weak[q.topic]) S_.weak[q.topic]--;
+  const t = S_.tstats[q.topic]; if (t && t.c < t.a) t.c++;
+  s.gained += pay(q.id, 5);
+  if (isTest(s)) { r.ok = true; scoreTest(s); }
+  else { r.solved = true; s.q.status = "right"; s.q.gain = 5; s.q.self = true; }
+  awardBadges(); save(); render();
+}
+
+/* ===================== RENDERING ===================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = s => esc(s).replace(/`([^`]+)`/g, '<code translate="no">$1</code>').replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+const icon = d => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const ICON = {
+  lock: icon("M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"),
+  check: icon("M5 13l4.5 4.5L19 7"),
+  cross: icon("M6 6l12 12M18 6L6 18"),
+  star: icon("M12 4l2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.8-5 2.8 1.1-5.5L4 9.7 9.6 9z")
+};
+const sentence = s => s.charAt(0) + s.slice(1).toLowerCase();
+const busy = () => !!S_.session && S_.session.phase !== "summary";
+const onMap = () => !S_.session || paused;
+const meter = (pct, label) => `<div class="bar" role="progressbar" aria-label="${label}" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>`;
+
+function lessonHTML(lines) {
+  let out = "", code = [], list = [];
+  const codeLine = l => {
+    const m = l.match(/^(.*?)(\s+#\s.*)$/);
+    return `<span class="ln">${m ? `${esc(m[1])}<span class="cm">${esc(m[2])}</span>` : esc(l)}</span>`;
+  };
+  const flush = () => {
+    if (code.length) { out += `<pre translate="no">${code.map(codeLine).join("")}</pre>`; code = []; }
+    if (list.length) { out += `<ul>${list.map(x => `<li>${fmt(x)}</li>`).join("")}</ul>`; list = []; }
+  };
+  lines.forEach(l => {
+    if (l.startsWith("$ ")) { if (list.length) flush(); code.push(l.slice(2)); }
+    else if (l.startsWith("- ")) { if (code.length) flush(); list.push(l.slice(2)); }
+    else { flush(); out += `<p>${fmt(l)}</p>`; }
+  });
+  flush();
+  return out;
+}
+
+function renderHeader() {
+  const li = currentLevel(), p = overallProgress();
+  $("hud").innerHTML =
+    `<span>Level ${li + 1}, <b>${esc(rank())}</b></span>` +
+    `<span>XP <b id="xp">${S_.xp}</b></span>` +
+    `<span>Streak <b>${S_.streak}</b></span>` +
+    `<span>Quest <b>${p}%</b></span>`;
+  $("overall").innerHTML = meter(p, "Quest progress");
+  $("notice").textContent = saveFailed ? "Your browser blocked saving, so progress will be lost on refresh." : "";
+  $("notice").hidden = !saveFailed;
+  renderFocusBar();
+}
+function renderFocusBar() {
+  const s = S_.session, el = $("focusbar");
+  if (onMap()) { el.innerHTML = ""; return; }
+  const step = s.phase === "lesson" ? "Briefing" : s.phase === "summary" ? "Results" : `Question ${s.i + 1} of ${s.ids.length}`;
+  const where = s.mode === "mission" ? `Level ${s.level + 1} · Mission ${s.mission + 1}` : title(s);
+  const answered = s.phase === "q" && !["open","retry"].includes(s.q.status);
+  const pct = s.phase === "summary" ? 100 : s.phase === "lesson" ? 0 : Math.round(100 * (s.i + (answered ? 1 : 0)) / s.ids.length);
+  const links = s.phase === "summary" ? "" :
+    `<div class="row"><button type="button" class="link" data-act="pause">Pause</button><button type="button" class="link" data-act="quit">${s.phase === "q" && isTest(s) ? "Abandon" : "Back to map"}</button></div>`;
+  el.innerHTML =
+    `<div class="head"><h1>${esc(where)} · ${step}</h1>${s.mode === "mission" ? `<p class="sub">${esc(LEVELS[s.level].missions[s.mission].title)}</p>` : ""}${links}</div>` +
+    meter(pct, "Round progress");
+}
+const lockedAttr = locked => locked ? 'aria-disabled="true"' : "";
+function levelRow({attrs, num, name, status, pct, locked}) {
+  return `<button type="button" class="lv" ${attrs} ${lockedAttr(locked)}>
+    <span class="n">${num}</span><span class="t">${esc(name)}</span><span class="st">${esc(status)}</span>
+    <span class="bar" aria-hidden="true"><i style="width:${pct}%"></i></span></button>`;
+}
+function renderLevels() {
+  if (!onMap()) { $("levels").innerHTML = ""; return; }
+  const rows = LEVELS.map((L, li) => {
+    const p = levelProgress(li), passed = (S_.boss[li] || 0) >= PASS, shown = viewLevel === li;
+    return `<li>${levelRow({
+      attrs: `id="level${li}" data-act="level" data-li="${li}" aria-expanded="${shown}"`,
+      num: li + 1, name: L.name, locked: false,
+      status: passed ? `Mastered ${S_.boss[li]}%` : p.done ? `${p.done} of ${p.total} done` : "Available",
+      pct: Math.round(100 * p.done / p.total)
+    })}${shown ? levelHTML(li) : ""}</li>`;
+  });
+  const finalRow = (act, name, best, bestText, intro) => `<li>${levelRow({
+    attrs: `data-act="${act}"`, num: ICON.star, name, locked: false,
+    status: best !== null ? bestText : intro, pct: best || 0
+  })}</li>`;
+  rows.push(finalRow("final", "Final Boss: The Lecturer", S_.finalBest, `Best ${S_.finalBest}%`, `${FINAL_SIZE} mixed questions, no hints`));
+  rows.push(finalRow("exam", "Final Mock Examination", S_.examBest, `Best ${S_.examBest}/100`, `${EXAM_SIZE} questions, marked out of 100`));
+  $("levels").innerHTML = `<ol class="levels">${rows.join("")}</ol>`;
+}
+function progressRows() {
+  return [
+    ["Accuracy", accuracy() + "%"], ["Correct", S_.correct], ["Incorrect", S_.incorrect], ["Best streak", S_.best],
+    ["Mastered topics", masteredTopics().length], ["Needing revision", weakTopics().length], ["Availability", "All levels, bosses, and exams are open"]
+  ];
+}
+function renderStats() {
+  const weak = weakTopics(), mastered = masteredTopics(), el = $("stats");
+  const earned = BADGES.filter(([id]) => S_.badges[id]).length;
+  const list = ts => `<ul>${ts.map(t => `<li>${esc(topicName(t))}</li>`).join("")}</ul>`;
+  const focused = el.contains(document.activeElement) ? document.activeElement.dataset.focus : null;
+  const badgesOpen = !!el.querySelector("details[open]");
+  el.innerHTML =
+    `<div class="head"><h2 id="progressTitle">Progress</h2><button type="button" data-act="close-progress" data-focus="close">Close</button></div>` +
+    `<dl>${progressRows().map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` +
+    `<h3>Topics to revise</h3>` +
+    (weak.length ? list(weak) + `<button type="button" data-act="revise" data-focus="revise" ${busy() ? 'aria-disabled="true" aria-describedby="reviseWhy"' : ""}>Revise weak spots</button>` +
+                   (busy() ? `<p class="small muted" id="reviseWhy">Finish or leave the round in progress first.</p>` : "")
+                 : `<p class="muted">Nothing to revise. Topics you miss will show up here.</p>`) +
+    `<h3>Mastered topics</h3>` +
+    (mastered.length ? list(mastered) : `<p class="muted">None yet. Answer a topic well at least 3 times to master it.</p>`) +
+    `<details ${badgesOpen ? "open" : ""}><summary data-focus="badges">Badges: ${earned} of ${BADGES.length} earned</summary><ul class="badges">${BADGES.map(([id, n]) => `<li class="${S_.badges[id] ? "on" : ""}"><span>${n}</span><span>${S_.badges[id] ? "Earned" : "Not earned"}</span></li>`).join("")}</ul></details>` +
+    `<p class="reset"><button type="button" class="link ${resetArmed ? "warn-text" : ""}" data-act="reset" data-focus="reset">${resetArmed ? "Click again to erase ALL progress" : "Restart / reset game"}</button></p>`;
+  if (focused) { const f = el.querySelector(`[data-focus="${focused}"]`); if (f) f.focus({preventScroll:true}); }
+}
+
+let lastFb = "";
+function setRegion(panel, fb = "", actions = "") {
+  $("panel").innerHTML = panel;
+  if (fb !== lastFb) { $("fb").innerHTML = fb; lastFb = fb; }
+  $("actions").innerHTML = actions;
+}
+function renderPanel() {
+  const s = S_.session;
+  if (onMap()) setRegion(homeHTML());
+  else if (s.phase === "lesson") setRegion(lessonScreen(s));
+  else if (s.phase === "summary") setRegion(summaryHTML(s));
+  else setRegion(...questionHTML(s));
+}
+function recommended() {
+  for (let li = 0; li < LEVELS.length; li++) {
+    if ((S_.boss[li] || 0) >= PASS) continue;
+    const mi = LEVELS[li].missions.findIndex((_, i) => !missionDone(li, i));
+    return mi >= 0
+      ? {act:"mission", li, mi, label:`Level ${li + 1}, Mission ${mi + 1}: ${LEVELS[li].missions[mi].title}`}
+      : {act:"boss", li, label:`Level ${li + 1} Boss Battle`};
+  }
+  return (S_.finalBest || 0) >= PASS ? {act:"exam", label:"Final Mock Examination"} : {act:"final", label:"Final Boss: The Lecturer"};
+}
+const recButton = (r, prefix) => `<button type="button" class="primary cta" id="primary" data-act="${r.act}" data-li="${r.li}" data-mi="${r.mi}">${prefix} ${esc(r.label)}</button>`;
+function homeHTML() {
+  const started = S_.correct + S_.incorrect > 0;
+  const main = busy()
+    ? `<p>Round paused: <b>${esc(title(S_.session))}</b></p><button type="button" class="primary cta" id="primary" data-act="resume">Resume round</button>`
+    : recButton(recommended(), started ? "Continue:" : "Start:");
+  return `<h2>${started ? "Welcome back" : "Your quest begins"}</h2>
+    <p>Every level, mission, boss, the Final Boss, and the Mock Exam is available from the map. Choose what you want to practise in any order.</p>
+    <p class="small muted">Most questions are fill-in-the-blank. Questions are adapted from the Course Rundown practice room, plus extra drills. XP: +10 first try, +5 after a hint or retry, +20 for a perfect mission. Boss battles and exams have no hints and show marks only at the end.</p>
+    ${main}`;
+}
+function levelHTML(li) {
+  const L = LEVELS[li];
+  const item = (attrs, name, status, cls, locked) => `<li><button type="button" class="mission" ${attrs} ${lockedAttr(locked)}><span>${esc(name)}</span><span class="st ${cls}">${status}</span></button></li>`;
+  const missions = L.missions.map((m, mi) => item(`data-act="mission" data-li="${li}" data-mi="${mi}"`, `Mission ${mi + 1}: ${m.title}`,
+    S_.perfect[`${li}-${mi}`] ? ICON.star + "Perfect" : missionDone(li, mi) ? ICON.check + "Done" : "Start",
+    missionDone(li, mi) ? "ok" : "", false)).join("");
+  const best = S_.boss[li];
+  const boss = item(`data-act="boss" data-li="${li}"`, `Boss Battle (${BOSS_SIZE} questions, no hints)`,
+    best !== undefined ? `Best ${best}%` : "Available",
+    best >= PASS ? "ok" : "", false);
+  return `<div class="missions">
+    ${busy() ? `<p class="small warn-text">Starting something here replaces the round you have in progress. <button type="button" class="link" data-act="resume">Resume it instead</button></p>` : ""}
+    <ul>${missions}${boss}</ul></div>`;
+}
+function title(s) {
+  if (s.mode === "mission") return `Level ${s.level + 1} · Mission ${s.mission + 1}: ${LEVELS[s.level].missions[s.mission].title}`;
+  if (s.mode === "boss") return `Level ${s.level + 1} Boss Battle`;
+  if (s.mode === "final") return "Final Boss: The Lecturer";
+  if (s.mode === "exam") return "Final Mock Examination";
+  return "Revision Arena";
+}
+function lessonScreen(s) {
+  return `<article class="lesson"><h2>${esc(LEVELS[s.level].missions[s.mission].title)}</h2>
+    ${lessonHTML(LEVELS[s.level].missions[s.mission].lesson)}
+    <button type="button" class="primary cta" data-act="begin" id="primary">Start challenge (${s.ids.length} questions)</button></article>`;
+}
+const note = (cls, head, body = "") => `<div class="note ${cls}"><b>${head}</b>${body}</div>`;
+/** returns [question, feedback, actions] */
+function questionHTML(s) {
+  const q = Q[s.ids[s.i]], st = s.q, test = isTest(s);
+  const open = st.status === "open" || st.status === "retry";
+  const isReview = s.review.includes(q.id);
+  const dis = open ? "" : "disabled";
+  const field = 'autocomplete="off" autocapitalize="off" spellcheck="false"';
+  const codeBlock = q.code ? `<pre translate="no">${esc(q.code)}</pre>` : "";
+  let input;
+  if (q.type === "mc") {
+    if (!st.order) { st.order = shuffle([q.right, ...q.wrong]); save(); }
+    input = `<fieldset><legend class="prompt">${fmt(q.q)}</legend>${codeBlock}<div class="opts">${st.order.map(o => `<label class="opt"><input type="radio" name="opt" value="${esc(o)}" ${st.given === o ? "checked" : ""} ${dis}><span>${fmt(o)}</span></label>`).join("")}</div></fieldset>`;
+  } else if (q.type === "blanks") {
+    input = `<fieldset><legend class="prompt">${fmt(q.q)}</legend>${codeBlock}<div>${q.blanks.map((_, i) => `<div class="blank"><label for="b${i}">Blank ${i + 1}</label><input type="text" id="b${i}" name="blank${i}" class="blankin" ${field} value="${esc((st.given || [])[i] || "")}" ${dis}></div>`).join("")}</div></fieldset>`;
+  } else {
+    const label = `<label class="prompt" for="ans">${fmt(q.q)}</label>${codeBlock}`;
+    input = q.type === "short"
+      ? `${label}<textarea id="ans" name="answer" autocomplete="off" placeholder="Answer in your own words, then press Enter…" ${dis}>${esc(st.given || "")}</textarea>`
+      : `${label}<input type="text" id="ans" name="answer" placeholder="${q.type === "cmd" ? "$ type your command or path…" : "Type your answer…"}" ${field} value="${esc(st.given || "")}" ${dis}>`;
+  }
+  let fb = "";
+  if (st.hinted && open) fb += note("warn", "Hint", `<p>${fmt(q.hint)}</p>`);
+  if (st.status === "retry") fb += note("bad", ICON.cross + "Not quite. No XP yet.", `<p>${st.hinted ? "Re-read the question and the hint." : "Here is a clue: " + fmt(q.hint)} You have one more try.</p>`);
+  if (st.status === "right") fb += note("good", `${ICON.check}Correct${st.gain ? `, +${st.gain} XP` : ". XP already earned for this one"}`, `<p>${fmt(q.why)}</p>${q.type === "short" ? `<p class="small muted">Model answer: ${fmt(q.model)}</p>` : ""}${st.note ? `<p class="small warn-text">${fmt(st.note)}</p>` : ""}`);
+  if (st.status === "wrong") fb += note("bad", ICON.cross + "Incorrect", `<p>Correct answer: <b>${fmt(answerText(q))}</b></p><p>${fmt(q.why)}</p><p class="small muted">This topic will come back later.</p>${q.type === "short" ? `<p><button type="button" data-act="selfmark" data-i="${s.i}">My answer means the same (+5 XP)</button></p>` : ""}`);
+  if (st.status === "locked") fb += note("", ICON.lock + "Answer locked in", `<p>Marks are revealed at the end.</p>`);
+  const panel = `<p class="meta"><span>${esc(sentence(q.kind))}</span>${isReview ? `<span class="review">Review</span>` : ""}</p>
+    <form id="form" autocomplete="off" novalidate>${input}</form>`;
+  const actions = open
+    ? `<button type="submit" form="form" class="primary" id="submit">Submit</button>` +
+      (test ? `<span class="small muted">No hints in this test</span>` : st.hinted ? `<span class="small muted">Hint shown</span>` : `<button type="button" class="link" data-act="hint">Hint</button>`)
+    : `<button type="button" class="primary" data-act="next" id="next">${s.i + 1 === s.ids.length ? "See results" : "Next question"}</button>`;
+  return [panel, fb, actions];
+}
+function missedHTML(s) {
+  return s.results.map((r, i) => {
+    const q = Q[r.id];
+    if (r.ok && !r.self) return "";
+    if (r.self) return `<div class="miss self"><div class="q"><b>Q${i + 1}.</b> ${fmt(q.q)}</div><div class="small muted">Counted as correct by you</div></div>`;
+    const given = Array.isArray(r.given) ? r.given.join(" , ") : r.given;
+    return `<div class="miss"><div class="q"><b>Q${i + 1}.</b> ${fmt(q.q)}</div>${q.code ? `<pre translate="no">${esc(q.code)}</pre>` : ""}
+      <div class="small">Your answer: <code translate="no">${esc(given)}</code></div>
+      <div class="small">Correct answer: <b>${fmt(answerText(q))}</b></div>
+      <div class="small muted">${fmt(q.why)} (${esc(topicName(q.topic))})</div>
+      ${q.type === "short" ? `<button type="button" data-act="selfmark" data-i="${i}">My answer means the same</button>` : ""}</div>`;
+  }).join("");
+}
+function breakdownHTML(s) {
+  const by = {};
+  s.results.forEach(r => { const l = Q[r.id].level; by[l] = by[l] || {c:0, n:0}; by[l].n++; if (r.ok) by[l].c++; });
+  const rows = Object.entries(by).map(([l, v]) => ({name:LEVELS[l].name, pct:Math.round(100 * v.c / v.n), v}));
+  const line = x => `<li>${esc(x.name)}: ${x.v.c}/${x.v.n}</li>`;
+  const good = rows.filter(x => x.pct >= PASS), bad = rows.filter(x => x.pct < PASS);
+  const topics = [...new Set(s.results.filter(r => !r.ok).map(r => Q[r.id].topic))];
+  return `<h3>Topics you understand well</h3><ul>${good.map(line).join("") || "<li>None yet</li>"}</ul>
+    <h3>Topics to revise</h3><ul>${bad.map(line).join("") || "<li>No weak levels</li>"}</ul>
+    ${topics.length ? `<p class="small muted">Go back over: ${topics.map(t => esc(topicName(t))).join(", ")}.</p>` : ""}`;
+}
+function verdict(pct) {
+  if (pct >= 80) return "**Ready.** You are in good shape for the real examination. Skim your missed questions once more.";
+  if (pct >= 65) return "**Almost ready.** Revise the weak topics above, then take another mock exam.";
+  return "**Not ready yet.** Replay the missions for your weak topics, then try again.";
+}
+function summaryHTML(s) {
+  const xpLine = `<p>XP gained this round: <b>+${s.gained}</b>${s.bonus ? ` (includes +${s.bonus} perfect bonus)` : ""}</p>`;
+  const again = s.mode === "boss" ? `<button type="button" data-act="boss" data-li="${s.level}">Rematch</button>`
+    : s.mode === "mission" ? `<button type="button" data-act="mission" data-li="${s.level}" data-mi="${s.mission}">Replay mission</button>`
+    : s.mode === "exam" ? `<button type="button" data-act="exam">New mock exam</button>`
+    : s.mode === "final" ? `<button type="button" data-act="final">Fight again</button>` : "";
+  const actions = `<div class="row actions">${recButton(recommended(), "Next:")}${again}<button type="button" class="link" data-act="quit">Back to map</button></div>`;
+  if (!isTest(s)) {
+    const first = s.results.filter(r => r && r.clean).length;
+    return `<div class="summary"><h2 tabindex="-1">${s.mode === "mission" ? "Mission complete" : "Revision complete"}</h2>
+      <p class="muted">${esc(title(s))}</p><p>${first} of ${s.ids.length} right first time without a hint.</p>${xpLine}${actions}</div>`;
+  }
+  const right = s.results.filter(r => r.ok).length, pass = s.pct >= PASS;
+  const score = s.mode === "exam" ? `${s.pct}/100` : `${s.pct}%`;
+  let msg = "";
+  if (s.mode === "boss") msg = pass
+    ? "Boss defeated! All levels and final challenges remain available from the map."
+    : "All levels and final challenges remain available. Review and rematch this boss whenever you like.";
+  if (s.mode === "final") msg = pass ? "The Lecturer is defeated. You are a Database Master!" : "You can retry any time; every level and the Mock Exam remain available.";
+  return `<div class="summary"><h2 tabindex="-1">${esc(title(s))}: results</h2><div class="score ${pass ? "" : "low"}" id="score">${score}</div>
+    <p>${right} of ${s.results.length} correct. ${esc(msg)}</p>${xpLine}
+    ${s.mode === "exam" ? `<div class="note ${pass ? "good" : "warn"}">${fmt(verdict(s.pct))}</div>` : ""}
+    ${actions}
+    ${s.mode !== "boss" ? breakdownHTML(s) : ""}
+    ${s.results.some(r => !r.ok || r.self) ? `<h3>Questions you got wrong</h3>${missedHTML(s)}` : "<p>Flawless: nothing to review.</p>"}</div>`;
+}
+
+function render() {
+  const map = onMap();
+  document.body.dataset.screen = map ? "map" : "focus";
+  $("top").hidden = !map; $("focusbar").hidden = map; $("levels").hidden = !map;
+  renderHeader(); renderPanel(); renderLevels(); renderStats(); window.syncCoursesTheme();
+}
+
+/* ===================== EVENTS ===================== */
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const scrollMode = () => calm.matches ? "auto" : "smooth";
+function goToPanel() {
+  if (window.scrollY > 0) window.scrollTo({top:0, behavior:scrollMode()});
+}
+function focusPrimary() {
+  const s = S_.session;
+  let el = null;
+  if (!onMap() && s.phase === "q") {
+    el = ["open","retry"].includes(s.q.status) ? document.querySelector("#panel input:not(:disabled), #panel textarea:not(:disabled)") : $("next");
+  } else if (!onMap() && s.phase === "summary") el = document.querySelector("#panel h2");
+  else el = $("primary");
+  if (el) el.focus({preventScroll:true});
+  if ($("fb").firstChild) $("fb").scrollIntoView({block:"nearest", behavior:scrollMode()});
+}
+let toastQueue = [], toasting = false;
+function toast(msg) {
+  toastQueue.push(msg);
+  if (!toasting) showToast();
+}
+function showToast() {
+  const msg = toastQueue.shift(), t = $("toast");
+  if (!msg) { toasting = false; return; }
+  toasting = true; t.textContent = msg; t.classList.add("show");
+  setTimeout(() => { t.classList.remove("show"); setTimeout(showToast, 300); }, 2200);
+}
+function readAnswer() {
+  const q = Q[S_.session.ids[S_.session.i]];
+  if (q.type === "mc") { const c = document.querySelector("input[name=opt]:checked"); return c ? c.value : null; }
+  if (q.type === "blanks") { const v = [...document.querySelectorAll(".blankin")].map(i => i.value.trim()); return v.every(Boolean) ? v : null; }
+  const v = $("ans").value.trim();
+  return v || null;
+}
+function warnEmpty() {
+  const fields = [...document.querySelectorAll("#form input, #form textarea")];
+  const first = fields.find(f => f.type === "radio" || !f.value.trim());
+  const text = first && first.type === "radio" ? "Choose an option first." : "Enter an answer first (fill every blank).";
+  if (!$("warn")) $("fb").insertAdjacentHTML("beforeend", `<div class="note warn" id="warn"></div>`);
+  $("warn").innerHTML = `<b>${text}</b>`; lastFb = null;
+  if (first) { if (first.type !== "radio") first.setAttribute("aria-invalid", "true"); first.focus(); }
+}
+/** a hint re-renders the question, so carry over anything typed but not yet submitted */
+function keepDraft(fn) {
+  const read = () => [...document.querySelectorAll("#form input, #form textarea")];
+  const draft = read().map(f => f.type === "radio" ? f.checked : f.value);
+  fn();
+  read().forEach((f, i) => { if (f.type === "radio") f.checked = draft[i]; else f.value = draft[i]; });
+}
+
+const drawer = $("progress");
+function openProgress() { renderStats(); drawer.showModal(); drawer.scrollTop = 0; }
+drawer.addEventListener("close", () => {
+  resetArmed = false; renderStats();
+  if (onMap()) $("progressBtn").focus();
+});
+drawer.addEventListener("click", e => { if (e.target === drawer) drawer.close(); });   // backdrop
+drawer.addEventListener("keydown", e => {
+  if (e.key !== "Tab") return;
+  const f = [...drawer.querySelectorAll("button, summary")];
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+
+document.addEventListener("submit", e => {
+  e.preventDefault();
+  const s = S_.session;
+  if (!s || s.phase !== "q" || !["open","retry"].includes(s.q.status)) return;
+  const given = readAnswer();
+  if (given === null) { warnEmpty(); return; }
+  submit(given);
+});
+document.addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  if (e.repeat) { e.preventDefault(); return; }
+  if (e.target.tagName === "TEXTAREA" && !e.shiftKey) { e.preventDefault(); $("form").requestSubmit(); }
+});
+document.addEventListener("input", e => e.target.removeAttribute("aria-invalid"));
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]");
+  if (!b || b.disabled || b.getAttribute("aria-disabled") === "true") return;
+  const act = b.dataset.act, li = Number(b.dataset.li), mi = Number(b.dataset.mi);
+  if (act !== "reset" && resetArmed) { resetArmed = false; renderStats(); }
+  const s = S_.session, inTest = s && s.phase === "q" && isTest(s);
+  // clicking the battle or exam you are already in resumes it instead of wiping it
+  if (inTest && s.mode === act && (act !== "boss" || s.level === li)) { viewLevel = null; paused = false; render(); focusPrimary(); goToPanel(); return; }
+  // leaving a test half way needs a second click
+  if (inTest && act === "quit" && !b.dataset.armed) { b.dataset.armed = "1"; b.classList.add("warn-text"); b.textContent = "Click again to abandon (answers are lost)"; return; }
+  switch (act) {
+    case "level": viewLevel = viewLevel === li ? null : li; renderLevels(); $("level" + li).focus({preventScroll:true}); break;
+    case "pause": paused = true; viewLevel = null; render(); focusPrimary(); goToPanel(); break;
+    case "resume": viewLevel = null; paused = false; render(); focusPrimary(); goToPanel(); break;
+    case "mission": startMission(li, mi); focusPrimary(); break;
+    case "boss": startBoss(li); focusPrimary(); break;
+    case "final": startFinal(); focusPrimary(); break;
+    case "exam": startExam(); focusPrimary(); break;
+    case "progress": openProgress(); break;
+    case "theme": window.toggleCoursesTheme(); render(); break;
+    case "close-progress": drawer.close(); break;
+    case "revise": drawer.close(); startRevision(); focusPrimary(); break;
+    case "begin": S_.session.phase = "q"; save(); render(); focusPrimary(); goToPanel(); break;
+    case "hint": keepDraft(useHint); break;
+    case "next": next(); break;
+    case "selfmark": selfMark(Number(b.dataset.i)); if (S_.session.phase === "q") focusPrimary(); else document.querySelector("#panel h2").focus({preventScroll:true}); break;
+    case "quit": S_.session = null; viewLevel = null; paused = false; save(); render(); focusPrimary(); goToPanel(); break;
+    case "reset":
+      if (!resetArmed) { resetArmed = true; renderStats(); break; }
+      resetArmed = false; viewLevel = null; paused = false; S_ = fresh(); save(); drawer.close(); render(); toast("Progress reset. New quest!"); break;
+  }
+});
+// keep two open tabs from overwriting each other's progress
+window.addEventListener("storage", e => { if (e.key === KEY) { S_ = load(); render(); } });
+
+render();
+</script>
+</body>
+</html>
